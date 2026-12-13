@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasarım 2 · Kuzey Minimal — Atanırsın 2.0 (102 Ekran)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* ================================================================
+       TASARIM 2: KUZEY MİNMAL (NORDIC CRISP — Mavi & Beyaz Varsayılan)
+       Zero shadows, porcelain white surfaces, 1px surgical hairlines,
+       airy light-surface metric hero, edge-to-edge top-indicator nav.
+    ================================================================ */
+    .app-surface {
+      --a-bg: #FFFFFF;
+      --a-card: #F8FAFD;
+      --a-card-pure: #FFFFFF;
+      --a-well: #F1F5FA;
+      --a-well-2: #E4ECF7;
+      --a-ink: #0F172A;
+      --a-muted: #526074;
+      --a-border: #E2E9F2;
+      --a-border-strong: #C3D0E2;
+
+      --a-primary: #175CD3;
+      --a-on-primary: #FFFFFF;
+      --a-primary-soft: #EAF2FF;
+      --a-on-primary-soft: #0F3D91;
+
+      --a-accent: #0369A1;
+      --a-on-accent: #FFFFFF;
+      --a-accent-soft: #E0F2FE;
+      --a-on-accent-soft: #075985;
+
+      --a-hero-bg: linear-gradient(180deg, #F0F6FF 0%, #FFFFFF 100%);
+      --a-hero-ink: #0F172A;
+      --a-hero-border: #D0E1FA;
+
+      --a-success: #0F7652;
+      --a-on-success: #FFFFFF;
+      --a-success-soft: #E3F6EE;
+      --a-warning: #925407;
+      --a-warning-soft: #FEF3DC;
+      --a-error: #B4233C;
+      --a-on-error: #FFFFFF;
+      --a-error-soft: #FEE8EC;
+      --a-premium: #855800;
+      --a-premium-soft: #FDF2D6;
+      --a-premium-border: #E7CE8A;
+
+      --a-note-bg: #FAF7F0;
+      --a-note-ink: #23262E;
+      --a-note-rule: #E4DCCB;
+      --a-note-dim: 1;
+
+      --a-sub-tur: #84335B; --a-sub-mat: #4B6816; --a-sub-tar: #8D5324;
+      --a-sub-cog: #0E7068; --a-sub-vat: #175CD3; --a-sub-gun: #475569;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--a-ink);
+      background: var(--a-bg);
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "liga" 0;
+    }
+
+    .app-surface[data-theme="dark"] {
+      --a-bg: #0B0F15;
+      --a-card: #121822;
+      --a-card-pure: #121822;
+      --a-well: #1A2230;
+      --a-well-2: #232E40;
+      --a-ink: #F1F5F9;
+      --a-muted: #94A3B8;
+      --a-border: #1F2A3A;
+      --a-border-strong: #324258;
+
+      --a-primary: #7AB0FF;
+      --a-on-primary: #071428;
+      --a-primary-soft: #142540;
+      --a-on-primary-soft: #D9E9FF;
+
+      --a-accent: #38BDF8;
+      --a-on-accent: #062030;
+      --a-accent-soft: #102B3D;
+      --a-on-accent-soft: #BAE6FD;
+
+      --a-hero-bg: linear-gradient(180deg, #111D30 0%, #0D1420 100%);
+      --a-hero-ink: #F1F5F9;
+      --a-hero-border: #20324D;
+
+      --a-success: #34D399; --a-on-success: #052217; --a-success-soft: #0E2B21;
+      --a-warning: #FBBF24; --a-warning-soft: #2D2107;
+      --a-error: #FB7185; --a-on-error: #260910; --a-error-soft: #33131A;
+      --a-premium: #F5C451; --a-premium-soft: #2B2107; --a-premium-border: #5C4612;
+      --a-note-dim: 0.9;
+      --a-sub-tur: #E495BC; --a-sub-mat: #B8DC6F; --a-sub-tar: #E5AC7A;
+      --a-sub-cog: #3DD9CC; --a-sub-vat: #7AB0FF; --a-sub-gun: #94A3B8;
+    }
+
+    .app-surface[data-theme="oled"] {
+      --a-bg: #000000;
+      --a-card: #0A0D12;
+      --a-card-pure: #0A0D12;
+      --a-well: #12161E;
+      --a-well-2: #1B212C;
+      --a-ink: #F8FAFC;
+      --a-muted: #94A3B8;
+      --a-border: #1C2330;
+      --a-border-strong: #2E394B;
+      --a-primary: #7AB0FF; --a-on-primary: #061224; --a-primary-soft: #102038; --a-on-primary-soft: #DCEBFF;
+      --a-accent: #38BDF8; --a-on-accent: #062030; --a-accent-soft: #0D2636; --a-on-accent-soft: #BAE6FD;
+      --a-hero-bg: #09101C; --a-hero-ink: #F8FAFC; --a-hero-border: #1D2B42;
+      --a-success: #34D399; --a-on-success: #052217; --a-success-soft: #0B241B;
+      --a-warning: #FBBF24; --a-warning-soft: #261B05;
+      --a-error: #FB7185; --a-on-error: #260910; --a-error-soft: #2B1016;
+      --a-premium: #F5C451; --a-premium-soft: #241C06; --a-premium-border: #4D3B0F;
+      --a-note-dim: 0.88;
+      --a-sub-tur: #E495BC; --a-sub-mat: #B8DC6F; --a-sub-tar: #E5AC7A;
+      --a-sub-cog: #3DD9CC; --a-sub-vat: #7AB0FF; --a-sub-gun: #94A3B8;
+    }
+
+    /* 6 Palettes including Mavi & Beyaz (default) */
+    .app-surface[data-palette="saf_mavi"][data-theme="light"] {
+      --a-primary: #155EEF; --a-accent: #155EEF; --a-primary-soft: #E8F0FF; --a-accent-soft: #E8F0FF;
+      --a-hero-bg: #FFFFFF; --a-hero-border: #155EEF;
+    }
+    .app-surface[data-palette="gece_lacivert"][data-theme="light"] {
+      --a-primary: #132A46; --a-accent: #C94A17; --a-primary-soft: #E6EDF5; --a-on-primary-soft: #132A46;
+      --a-accent-soft: #FCECE4; --a-on-accent-soft: #6E2408; --a-hero-bg: #F6F8FB; --a-hero-border: #D5DFEC;
+    }
+    .app-surface[data-palette="gece_lacivert"]:not([data-theme="light"]) {
+      --a-primary: #93B4E8; --a-accent: #F37F49; --a-accent-soft: #381F15; --a-on-accent-soft: #FFD3BC;
+    }
+    .app-surface[data-palette="zumrut"][data-theme="light"] {
+      --a-primary: #0F6B4E; --a-accent: #0D9488; --a-primary-soft: #E2F5EE; --a-on-primary-soft: #073828;
+      --a-accent-soft: #E0F5F2; --a-on-accent-soft: #0A4F49; --a-hero-bg: #F3FBF8; --a-hero-border: #C6E7DB;
+    }
+    .app-surface[data-palette="zumrut"]:not([data-theme="light"]) {
+      --a-primary: #5EEAD4; --a-accent: #34D399; --a-primary-soft: #10332A; --a-on-primary-soft: #CCFBF1;
+    }
+    .app-surface[data-palette="kum"][data-theme="light"] {
+      --a-bg: #FAF9F6; --a-card: #FFFFFF; --a-primary: #3D352E; --a-accent: #B45309;
+      --a-primary-soft: #EFECE6; --a-on-primary-soft: #26201B; --a-accent-soft: #FEF2DE; --a-on-accent-soft: #6C3205;
+      --a-hero-bg: #F5F2EC; --a-hero-border: #DFD9CE;
+    }
+    .app-surface[data-palette="monokrom"][data-theme="light"] {
+      --a-primary: #111827; --a-accent: #111827; --a-primary-soft: #ECEFF3; --a-on-primary-soft: #111827;
+      --a-accent-soft: #ECEFF3; --a-on-accent-soft: #111827; --a-hero-bg: #F8F9FA; --a-hero-border: #D5DADF;
+    }
+    .app-surface[data-palette="monokrom"]:not([data-theme="light"]) {
+      --a-primary: #E2E8F0; --a-accent: #E2E8F0; --a-on-primary: #0F172A; --a-on-accent: #0F172A;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+    .app-scale-lg { font-size: 118%; }
+
+    .phone-bezel {
+      width: 375px; height: 808px; border-radius: 44px; padding: 10px;
+      background: linear-gradient(145deg, #27303d, #12171f);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.30), 0 0 0 1px rgba(255,255,255,0.10) inset;
+      flex-shrink: 0;
+    }
+    .phone-viewport {
+      width: 100%; height: 100%; border-radius: 35px; overflow: hidden;
+      position: relative; display: flex; flex-direction: column; background: var(--a-bg);
+    }
+    .phone-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+    .phone-scroll::-webkit-scrollbar { display: none; }
+
+    /* Nordic Crisp Primitives: ZERO shadows, surgical 1px hairlines, airy spacing */
+    .a-card {
+      background: var(--a-card);
+      border: 1px solid var(--a-border);
+      border-radius: 14px;
+    }
+    .a-hero {
+      background: var(--a-hero-bg);
+      color: var(--a-hero-ink);
+      border: 1px solid var(--a-hero-border);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .a-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 10px 16px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      border: 1px solid transparent; transition: opacity 0.12s;
+    }
+    .a-btn:active { opacity: 0.82; }
+    .a-btn-accent { background: var(--a-primary); color: var(--a-on-primary); }
+    .a-btn-primary { background: var(--a-primary); color: var(--a-on-primary); }
+    .a-btn-soft { background: var(--a-primary-soft); color: var(--a-on-primary-soft); }
+    .a-btn-outline { background: var(--a-card-pure); color: var(--a-ink); border-color: var(--a-border-strong); }
+    .a-btn-ghost { background: transparent; color: var(--a-primary); min-height: 36px; padding: 6px 8px; }
+    .a-btn-sm { min-height: 35px; padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    .a-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px;
+      border-radius: 6px; font-size: 10.5px; font-weight: 700; line-height: 1.3; white-space: nowrap;
+    }
+    .a-row {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 52px; cursor: pointer;
+    }
+    .a-row:hover { background: var(--a-well); }
+    .a-div { height: 1px; background: var(--a-border); margin-left: 50px; }
+    .a-div-full { height: 1px; background: var(--a-border); }
+    .a-icon-box {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .a-sec-label {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--a-muted); margin: 16px 0 7px 2px;
+    }
+    .a-opt {
+      display: flex; align-items: flex-start; gap: 11px; padding: 12px;
+      border-radius: 12px; border: 1px solid var(--a-border); background: var(--a-card-pure); cursor: pointer;
+    }
+    .a-opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--a-well);
+      color: var(--a-ink); font-weight: 700; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .a-opt.selected { border-color: var(--a-primary); background: var(--a-primary-soft); }
+    .a-opt.selected .a-opt-letter { background: var(--a-primary); color: var(--a-on-primary); }
+    .a-opt.correct { border-color: var(--a-success); background: var(--a-success-soft); }
+    .a-opt.correct .a-opt-letter { background: var(--a-success); color: var(--a-on-success); }
+    .a-opt.wrong { border-color: var(--a-error); background: var(--a-error-soft); }
+    .a-opt.wrong .a-opt-letter { background: var(--a-error); color: var(--a-on-error); }
+
+    /* SIGNATURE NORDIC EDGE-TO-EDGE TOP-LINE BOTTOM BAR (NO FLOATING PILL) */
+    .a-nordic-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--a-bg); border-top: 1px solid var(--a-border);
+      padding-bottom: 8px; flex-shrink: 0;
+    }
+    .a-nordic-tab {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 2px 4px; cursor: pointer; color: var(--a-muted);
+      font-size: 10.5px; font-weight: 600; position: relative;
+    }
+    .a-nordic-tab.active { color: var(--a-primary); font-weight: 800; }
+    .a-nordic-tab.active::before {
+      content: ""; position: absolute; top: -1px; left: 22%; right: 22%;
+      height: 2.5px; border-radius: 0 0 3px 3px; background: var(--a-primary);
+    }
+
+    .a-sheet-scrim { position: absolute; inset: 0; background: rgba(10,16,28,0.48); display: flex; flex-direction: column; justify-content: flex-end; z-index: 20; }
+    .a-sheet { background: var(--a-bg); border-top-left-radius: 22px; border-top-right-radius: 22px; max-height: 86%; display: flex; flex-direction: column; overflow: hidden; border-top: 1px solid var(--a-border); }
+    .a-sheet-handle { width: 36px; height: 3.5px; border-radius: 99px; background: var(--a-border-strong); margin: 10px auto 6px; flex-shrink: 0; }
+
+    .gallery-thumb-box { width: 225px; height: 448px; border-radius: 24px; overflow: hidden; position: relative; border: 1px solid var(--border); background: var(--a-bg); transition: transform .15s; }
+    .gallery-card:hover .gallery-thumb-box { transform: translateY(-3px); }
+    .gallery-scaler { width: 375px; height: 746px; transform: scale(0.6); transform-origin: top left; pointer-events: none; display: flex; flex-direction: column; overflow: hidden; }
+    .note-paper { background: var(--a-note-bg); color: var(--a-note-ink); filter: brightness(var(--a-note-dim)); position: relative; overflow: hidden; }
+    .note-wm { position: absolute; inset: -40px; pointer-events: none; opacity: 0.08; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #23262E; transform: rotate(-24deg); display: grid; grid-template-columns: repeat(3,1fr); gap: 38px 24px; align-items: center; justify-items: center; }
+    .hide-sb { scrollbar-width: none; } .hide-sb::-webkit-scrollbar { display: none; }
+  </style>
+
+<style id="public-web-tokens">
+:root {
+  --background: #F4F6FA;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #155EEF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8EEF7;
+  --secondary-foreground: #1E293B;
+  --muted: #EEF2F7;
+  --muted-foreground: #475569;
+  --border: #DCE3EE;
+}
+.vitrin-back {
+  position: fixed; bottom: 16px; right: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px; border-radius: 999px;
+  background: #0F172A; color: #FFFFFF; text-decoration: none;
+  font-size: 12px; font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15,23,42,0.28);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vitrin-back:hover { background: #155EEF; }
+</style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <header class="sticky top-0 z-40 bg-[var(--card)] border-b border-[var(--border)]">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#175CD3] text-white flex items-center justify-center font-black text-base shrink-0">2</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-sm sm:text-base font-bold truncate">Tasarım 2 · Kuzey Minimal (Nordic Crisp)</h1>
+            <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">102 Ekran · Mavi &amp; Beyaz Varsayılan</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">Sıfır gölge · Saf porselen beyaz · İnce saç teli çizgiler · Üst çizgili uçtan uca alt menü · Ferah metrik hero</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto">
+        <button id="tab-proto" onclick="setStudioView('proto')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Etkileşimli Telefon</button>
+        <button id="tab-gallery" onclick="setStudioView('gallery')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">102 Ekran Galerisi</button>
+        <button id="tab-system" onclick="setStudioView('system')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">Tasarım Sistemi</button>
+      </nav>
+    </div>
+    <div class="border-t border-[var(--border)] bg-[var(--background)]">
+      <div class="max-w-[1600px] mx-auto px-4 py-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-medium">Tema:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+            <button data-ctrl-theme="light" onclick="setTheme('light')" class="px-2 py-1 rounded-md font-semibold">Açık</button>
+            <button data-ctrl-theme="dark" onclick="setTheme('dark')" class="px-2 py-1 rounded-md font-semibold">Koyu</button>
+            <button data-ctrl-theme="oled" onclick="setTheme('oled')" class="px-2 py-1 rounded-md font-semibold">OLED</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5"><span class="text-[var(--muted-foreground)] font-medium">Palet:</span><div id="palette-strip" class="inline-flex items-center gap-1"></div></div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-medium">Rol:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+            <button data-ctrl-role="premium" onclick="setRole('premium')" class="px-2 py-1 rounded-md font-semibold">Premium</button>
+            <button data-ctrl-role="free" onclick="setRole('free')" class="px-2 py-1 rounded-md font-semibold">Ücretsiz</button>
+            <button data-ctrl-role="guest" onclick="setRole('guest')" class="px-2 py-1 rounded-md font-semibold">Misafir</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[var(--muted-foreground)] font-medium">Yazı:</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5">
+            <button data-ctrl-scale="normal" onclick="setScale('normal')" class="px-2 py-1 rounded-md font-semibold">%100</button>
+            <button data-ctrl-scale="lg" onclick="setScale('lg')" class="px-2 py-1 rounded-md font-semibold">%120</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-proto" class="max-w-[1600px] mx-auto px-4 py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-[310px_minmax(0,1fr)_330px] gap-5 items-start">
+      <aside class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col max-h-[820px]">
+        <div class="p-3 border-b border-[var(--border)] space-y-2">
+          <input id="proto-search" type="text" oninput="renderSidebar()" placeholder="Ekran ara (BUG-01, ilan, soru)..."
+            class="w-full px-3 py-2 rounded-xl text-xs bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus:outline-none" />
+          <div id="proto-group-pills" class="flex gap-1 overflow-x-auto hide-sb pb-0.5"></div>
+        </div>
+        <div id="proto-screen-list" class="overflow-y-auto p-2 space-y-1 flex-1"></div>
+      </aside>
+      <section class="flex flex-col items-center gap-3">
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] flex-wrap justify-center">
+          <button onclick="goPrev()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-semibold">← Önceki</button>
+          <span id="proto-counter" class="font-mono font-semibold text-[var(--foreground)]">1 / 102</span>
+          <button onclick="goNext()" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-semibold">Sonraki →</button>
+        </div>
+        <div class="phone-bezel"><div id="phone-root" class="phone-viewport app-surface" data-theme="light" data-palette="mavi_beyaz"></div></div>
+      </section>
+      <aside id="proto-inspector" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4 lg:sticky lg:top-[116px]"></aside>
+    </div>
+  </main>
+
+  <section id="view-gallery" class="hidden max-w-[1600px] mx-auto px-4 py-5 space-y-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div><h2 class="text-base font-bold">Tasarım 2 · 102 Ekranın Canlı Duvarı (Kuzey Minimal)</h2><p class="text-xs text-[var(--muted-foreground)]">Herhangi bir ekrana tıklayarak etkileşimli telefonda inceleyebilirsiniz.</p></div>
+      <input id="gallery-search" type="text" oninput="renderGallery()" placeholder="Galeride ara..." class="w-full sm:w-64 px-3 py-2 rounded-xl text-xs bg-[var(--background)] border border-[var(--border)]" />
+    </div>
+    <div id="gallery-group-tabs" class="flex gap-1.5 overflow-x-auto hide-sb pb-1"></div>
+    <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 justify-items-center"></div>
+  </section>
+
+  <section id="view-system" class="hidden max-w-[1400px] mx-auto px-4 py-5 space-y-6"></section>
+
+<script>
+const DESIGN_META = {
+  num: 2, name: 'Kuzey Minimal (Nordic Crisp)',
+  tagline: 'Sıfır gölge · Saf porselen beyaz · Saç teli çizgiler · Ferah açık metrik hero · Üst çizgili uçtan uca alt menü',
+  compareTitle: 'Stockholm / Cupertino Porselen Minimalizmi',
+  compareBullets: [
+    '• <strong>Sıfır Gölge, Saf Beyaz Zemin (<code class="font-mono">#FFFFFF</code>):</strong> Göz yormayan buz beyazı yüzeyler ve <code class="font-mono">1px #E2E9F2</code> cerrahi saç teli çizgiler.',
+    '• <strong>Ağır Koyu Kutu Yok — Ferah Açık Hero:</strong> Bugün ve Atama başlıkları ağır koyu blok yerine dev 46px tipografi + sağda dairesel ilerleme halkasıyla açılır.',
+    '• <strong>Üst Çizgili Uçtan Uca Alt Menü:</strong> Yüzen kapsül yerine ekran genişliğinde ince üst çizgili klasik Nordic gezinme çubuğu.',
+    '• <strong>Mavi &amp; Beyaz Varsayılan:</strong> Kraliyet Kobalt (<code class="font-mono">#175CD3</code>, 5.99:1 AA+) ve buz beyazı dengesiyle en temiz kurumsal güven hissi.'
+  ]
+};
+const PALETTES = [
+  { id: 'mavi_beyaz', name: 'Mavi & Beyaz', desc: 'Kuzey Buzul (Varsayılan)', p: '#175CD3', a: '#FFFFFF' },
+  { id: 'saf_mavi', name: 'Saf Mavi', desc: 'İki Ton Saf Beyaz & Mavi', p: '#155EEF', a: '#E8F0FF' },
+  { id: 'gece_lacivert', name: 'Lacivert & Bakır', desc: 'Klasik Derin Çini', p: '#132A46', a: '#C94A17' },
+  { id: 'zumrut', name: 'İskandinav Yeşil', desc: 'Zümrüt & Beyaz', p: '#0F6B4E', a: '#0D9488' },
+  { id: 'kum', name: 'Kuzey Kumu', desc: 'Kırık Beyaz & Kehribar', p: '#3D352E', a: '#B45309' },
+  { id: 'monokrom', name: 'Monokrom', desc: 'Siyah & Saf Beyaz', p: '#111827', a: '#FFFFFF' },
+];
+const STATE = {
+  view:'proto', screenId:'BUG-01', theme:'light', palette:'mavi_beyaz', role:'premium', scale:'normal',
+  sidebarGroup:'ALL', galleryGroup:'ALL', history:[],
+  quizSelected:'B', quizChecked:false, osymLevel:'lisans', ilanTab:'yeni', sanaSeg:'uygun',
+  puanGYd:48, puanGYy:8, puanGKd:44, puanGKy:10, cardFlipped:false, focusMinutes:25, focusRunning:true, onboardingSlide:0
+};
+const GROUPS = [
+  { id:'SIS', name:'Sistem' }, { id:'GIR', name:'Giriş & Kurulum' }, { id:'BUG', name:'Bugün' },
+  { id:'CAL', name:'Çalış' }, { id:'SOR', name:'Soru' }, { id:'ATA', name:'Atama' },
+  { id:'PRF', name:'Profil' }, { id:'ODE', name:'Ödeme' }, { id:'AYR', name:'Ayarlar' },
+  { id:'ORT', name:'Ortak Parçalar' }, { id:'DIS', name:'Uygulama Dışı' },
+];
+
+function ico(name, size = 18, stroke = 1.75) {
+  const p = {
+    today:'<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h4"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+    quiz:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 11 2 2 4-4M8 16h8"/>',
+    badge:'<path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    back:'<path d="M19 12H5M12 19l-7-7 7-7"/>', close:'<path d="M18 6 6 18M6 6l12 12"/>',
+    chevR:'<path d="m9 6 6 6-6 6"/>', chevD:'<path d="m6 9 6 6 6-6"/>',
+    flame:'<path d="M12 2c.6 3.2-1.8 5.2-1.8 7.5 0 1.4 1 2.5 2.3 2.5 1.8 0 2.5-1.7 2.5-3 2.5 1.8 4 4.4 4 7a7 7 0 1 1-14 0c0-3.8 2.8-7.4 7-14Z"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4"/>',
+    check:'<path d="m5 12 5 5L20 7"/>', checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
+    alert:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>',
+    map:'<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',
+    timeline:'<circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="19" cy="15" r="2.2"/><path d="m6.8 10.6 3.4-3.2M13.6 7.7l4 5.5"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    trophy:'<path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v5a6 6 0 1 1-12 0V4Z"/><path d="M12 15v5M8 20h8"/>',
+    swords:'<path d="m14.5 17.5 3 3 2-2-3-3M3 21l8-8M14 4l6 6-9 9-6-6 9-9Z"/>',
+    replay:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4.5 4.5 0 0 1 4.5 4.5"/>',
+    news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h6M7 12h10M7 16h10"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',
+    bookmark:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/>',
+    calc:'<rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/>',
+    work:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/>',
+    crown:'<path d="m3 18 2-11 5 5 2-6 2 6 5-5 2 11H3Z"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+    support:'<path d="M4 12a8 8 0 0 1 16 0"/><path d="M4 13v3a2 2 0 0 0 2 2h1v-6H6a2 2 0 0 0-2 1Zm16 0v3a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 1Z"/>',
+    flag:'<path d="M5 3v18M5 4h11l-2 4 2 4H5"/>', wifiOff:'<path d="M2 2 22 22M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.6M12 20h.01"/>',
+    phone:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    ext:'<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', shield:'<path d="M12 2 4 5v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V5l-8-3Z"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/>',
+    doc:'<path d="M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>', trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+    logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+    edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/>',
+    gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    drag:'<circle cx="9" cy="7" r="1.3"/><circle cx="15" cy="7" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="17" r="1.3"/><circle cx="15" cy="17" r="1.3"/>',
+    pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>',
+    spark:'<path d="M12 3v18M3 12h18"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
+    send:'<path d="m22 2-7 20-4-9-9-4 20-7Z"/>', download:'<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
+    reels:'<rect x="4" y="3" width="16" height="18" rx="3"/><polygon points="10 9 16 12 10 15 10 9"/>',
+    gavel:'<path d="m14 4 6 6-3 3-6-6 3-3ZM9 9l6 6-3 3-6-6 3-3ZM3 21h9"/>',
+    history:'<path d="M4 19.5V5a2 2 0 0 1 2-2h11v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h6M8 11h5"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18"/>',
+    translate:'<path d="M4 5h9M8.5 3v2M5.5 5c0 4.5 2.5 8 6.5 9.5M14 19l3.5-9L21 19"/>',
+    doneAll:'<path d="m2 12 5 5L17 7M12 17l2 2 8-8"/>',
+  };
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">${p[name]||p.info}</svg>`;
+}
+
+function statusBar() {
+  return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px 4px;font-size:11.5px;font-weight:700;color:var(--a-ink);flex-shrink:0;" class="tnum">
+    <span>09:41</span><div style="width:70px;height:17px;border-radius:99px;background:rgba(0,0,0,0.85);"></div><span>5G · 94%</span>
+  </div>`;
+}
+function appBar(title, { eyebrow='', back=null, bell=false, rightHtml='', large=false } = {}) {
+  return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:${large?'8px 16px 10px':'6px 14px 9px'};border-bottom:1px solid var(--a-border);background:var(--a-bg);flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+      ${back ? `<button onclick="go('${back}')" style="width:32px;height:32px;border-radius:9px;border:1px solid var(--a-border);background:var(--a-card);display:flex;align-items:center;justify-content:center;color:var(--a-ink);cursor:pointer;">${ico('back',16)}</button>` : ''}
+      <div style="min-width:0;">
+        ${eyebrow ? `<div style="font-size:10px;font-weight:700;color:var(--a-muted);letter-spacing:.06em;margin-bottom:1px;">${eyebrow}</div>` : ''}
+        <div style="font-size:${large?'21px':'15.5px'};font-weight:${large?'800':'700'};letter-spacing:-0.025em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${title}</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      ${rightHtml}
+      ${bell ? `<button onclick="go('ORT-01')" style="width:34px;height:34px;border-radius:10px;border:1px solid var(--a-border);background:var(--a-card);display:flex;align-items:center;justify-content:center;color:var(--a-ink);position:relative;cursor:pointer;">${ico('bell',16)}<span style="position:absolute;top:6px;right:7px;width:6px;height:6px;border-radius:99px;background:var(--a-primary);"></span></button>` : ''}
+    </div>
+  </div>`;
+}
+function dock(active) {
+  const tabs = [
+    { id:'BUG-01', k:'bugun', l:'Bugün', i:'today' },
+    { id:'CAL-01', k:'calis', l:'Çalış', i:'book' },
+    { id:'SOR-01', k:'soru', l:'Soru', i:'quiz' },
+    { id:'ATA-01', k:'atama', l:'Atama', i:'badge' },
+    { id:'PRF-01', k:'profil', l:'Profil', i:'user' },
+  ];
+  return `<div class="a-nordic-nav">${tabs.map(t=>`<div onclick="go('${t.id}')" class="a-nordic-tab ${active===t.k?'active':''}">${ico(t.i,19,active===t.k?2.2:1.65)}<span>${t.l}</span></div>`).join('')}</div>`;
+}
+function shell(content, { tab=null, overlay='' } = {}) {
+  return `${statusBar()}<div class="phone-scroll">${content}</div>${tab ? dock(tab) : ''}${overlay}`;
+}
+function badge(text, tone='primary', iconName='') {
+  const m = {
+    primary:'background:var(--a-primary-soft);color:var(--a-on-primary-soft);',
+    accent:'background:var(--a-accent-soft);color:var(--a-on-accent-soft);',
+    accentSolid:'background:var(--a-primary);color:var(--a-on-primary);',
+    success:'background:var(--a-success-soft);color:var(--a-success);',
+    warning:'background:var(--a-warning-soft);color:var(--a-warning);',
+    error:'background:var(--a-error-soft);color:var(--a-error);',
+    premium:'background:var(--a-premium-soft);color:var(--a-premium);border:1px solid var(--a-premium-border);',
+    muted:'background:var(--a-well);color:var(--a-muted);',
+    hero:'background:var(--a-primary-soft);color:var(--a-on-primary-soft);',
+  };
+  return `<span class="a-badge" style="${m[tone]||m.primary}">${iconName?ico(iconName,11,2.2):''}${text}</span>`;
+}
+function pbar(pct, color='var(--a-primary)', h=4) {
+  return `<div style="height:${h}px;border-radius:99px;background:var(--a-well-2);overflow:hidden;width:100%;"><div style="height:100%;width:${Math.max(0,Math.min(100,pct))}%;background:${color};border-radius:99px;"></div></div>`;
+}
+function ring(pct, size=48, color='var(--a-primary)', label='') {
+  const r=(size-6)/2, c=2*Math.PI*r, off=c*(1-pct/100);
+  return `<div style="position:relative;width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+    <svg width="${size}" height="${size}" style="transform:rotate(-90deg)"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--a-well-2)" stroke-width="4.5"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="4.5" stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"/></svg>
+    <span class="tnum" style="position:absolute;font-size:${size<46?'10px':'11.5px'};font-weight:800;">${label||(pct+'%')}</span>
+  </div>`;
+}
+function row({ icon, color='var(--a-primary)', soft='var(--a-primary-soft)', title, sub='', right='', to=null, lock=false, badgeHtml='' }) {
+  return `<div class="a-row" ${to?`onclick="go('${to}')"`:''}>
+    <div class="a-icon-box" style="background:${soft};color:${color};">${ico(icon,17)}</div>
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:13.5px;font-weight:700;">${title}</span>${badgeHtml}</div>
+      ${sub?`<div style="font-size:11.5px;color:var(--a-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sub}</div>`:''}
+    </div>
+    <div style="display:flex;align-items:center;gap:5px;color:var(--a-muted);flex-shrink:0;">${right}${ico(lock?'lock':'chevR',15)}</div>
+  </div>`;
+}
+function lockBanner(title, cta='Premium', to='ODE-01') {
+  return `<div class="a-card" style="padding:12px 14px;background:var(--a-premium-soft);border-color:var(--a-premium-border);display:flex;align-items:center;gap:10px;">
+    <span style="color:var(--a-premium);">${ico('crown',18)}</span>
+    <div style="flex:1;font-size:12px;font-weight:700;color:var(--a-ink);">${title}</div>
+    <button onclick="go('${to}')" class="a-btn a-btn-sm" style="background:var(--a-premium);color:#fff;">${cta}</button>
+  </div>`;
+}
+function guestCallout(msg) {
+  return `<div class="a-card" style="padding:12px 14px;background:var(--a-primary-soft);border-color:transparent;display:flex;align-items:center;gap:10px;">
+    <div style="flex:1;font-size:12px;color:var(--a-on-primary-soft);font-weight:600;">${msg}</div>
+    <button onclick="go('ORT-05')" class="a-btn a-btn-primary a-btn-sm">Hesap Aç</button>
+  </div>`;
+}
+function logoMark(size=54) {
+  return `<div style="width:${size}px;height:${size}px;border-radius:16px;background:var(--a-primary);color:var(--a-on-primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+    <svg width="${Math.round(size*.55)}" height="${Math.round(size*.55)}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><polygon points="16 8 13.5 13.5 8 16 10.5 10.5 16 8" fill="currentColor"/></svg>
+  </div>`;
+}
+function turkeyMapSvg({ quiz=false } = {}) {
+  return `<svg viewBox="0 0 340 160" style="width:100%;height:auto;display:block;border-radius:12px;background:#EAF2FA;border:1px solid var(--a-border);">
+    <path d="M22,50 L58,32 L94,40 L138,30 L190,32 L245,38 L296,33 L318,50 L310,80 L322,100 L302,124 L252,128 L212,120 L175,134 L128,130 L85,122 L42,126 L24,102 L34,76 Z" fill="#FFFFFF" stroke="#175CD3" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M136,110 L154,102 L172,114 L192,106" stroke="#8D5324" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M192,56 Q228,78 264,116" stroke="#175CD3" stroke-width="2" fill="none"/>
+    ${quiz ? `<g font-family="sans-serif" font-weight="800" font-size="11" text-anchor="middle">
+      <circle cx="72" cy="84" r="11" fill="#0F172A"/><text x="72" y="88" fill="#fff">I</text>
+      <circle cx="145" cy="114" r="12" fill="#175CD3" stroke="#fff" stroke-width="2"/><text x="145" y="118" fill="#fff">II</text>
+      <circle cx="195" cy="66" r="11" fill="#0F172A"/><text x="195" y="70" fill="#fff">III</text>
+      <circle cx="268" cy="50" r="11" fill="#0F172A"/><text x="268" y="54" fill="#fff">IV</text>
+      <circle cx="282" cy="106" r="11" fill="#0F172A"/><text x="282" y="110" fill="#fff">V</text></g>`
+    : `<g font-family="sans-serif" font-weight="700" font-size="9.5"><circle cx="142" cy="114" r="5.5" fill="#175CD3" stroke="#fff" stroke-width="2"/><rect x="150" y="104" width="84" height="19" rx="6" fill="#0F172A"/><text x="192" y="117" fill="#fff" text-anchor="middle">Toroslar · 9×</text></g>`}
+  </svg>`;
+}
+function MINI_BG() { return `${appBar('Bugün',{eyebrow:'13 ARALIK',bell:true,large:true})}<div style="padding:14px 16px;opacity:.4;"><div class="a-hero" style="height:120px;"></div></div>`; }
+
+/* ============================================================================
+   ALL 102 SCREENS — TASARIM 2 (KUZEY MİNMAL)
+============================================================================ */
+const SCREENS = [
+  /* SIS (7) */
+  { id:'SIS-01', group:'SIS', name:'Açılış (Splash)', access:'Herkes', protected:false, diff:'Saf porselen beyaz üzerinde kobalt pusula ve ince çizgi yükleyici.', links:['GIR-01','BUG-01','SIS-02','SIS-03'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;gap:14px;">${logoMark(70)}<div style="font-size:25px;font-weight:800;letter-spacing:-0.03em;">Atanırsın</div><div style="font-size:13px;color:var(--a-muted);">KPSS Çalışma &amp; Atama</div><div style="width:120px;margin-top:20px;">${pbar(66,'var(--a-primary)',3)}</div><div style="display:flex;gap:8px;margin-top:34px;"><button onclick="go('GIR-01')" class="a-btn a-btn-outline a-btn-sm">Tanıtım</button><button onclick="go('BUG-01')" class="a-btn a-btn-primary a-btn-sm">Bugün</button></div></div>`) },
+  { id:'SIS-02', group:'SIS', name:'Zorunlu Güncelleme', access:'Herkes', protected:false, diff:'Sıfır görsel gürültülü sürüm geçiş kartı ve tek mavi Play aksiyonu.', links:['SIS-01'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:16px;text-align:center;"><div style="margin:0 auto;width:64px;height:64px;border-radius:16px;background:var(--a-primary-soft);color:var(--a-primary);display:flex;align-items:center;justify-content:center;">${ico('download',28)}</div><div style="font-size:20px;font-weight:800;">Yeni Sürüm Gerekli</div><p style="font-size:13px;color:var(--a-muted);line-height:1.5;">İlan eşleştirme ve güvenlik iyileştirmeleri için Google Play üzerinden güncelleme yapmalısın.</p><div class="a-card tnum" style="padding:12px 14px;display:flex;justify-content:space-between;font-size:12.5px;"><span style="color:var(--a-muted);">Sürüm</span><strong>0.1.0+44 → 0.2.0</strong></div><button class="a-btn a-btn-primary" style="width:100%;">Google Play'de Güncelle</button></div>`) },
+  { id:'SIS-03', group:'SIS', name:'Bakım Modu', access:'Herkes', protected:false, diff:'İnce çerçeveli bakım bildirimi ve gizli test ekibi girişi.', links:['SIS-01','GIR-02'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:24px;gap:16px;text-align:center;"><div style="margin:0 auto;width:64px;height:64px;border-radius:16px;background:var(--a-warning-soft);color:var(--a-warning);display:flex;align-items:center;justify-content:center;">${ico('clock',28)}</div><div>${badge('Planlı Bakım','warning')}<div style="font-size:20px;font-weight:800;margin-top:8px;">Kısa Bakım Çalışması</div><p style="font-size:13px;color:var(--a-muted);margin-top:6px;">Veritabanı güncelleniyor. Kayıtların güvende. Tahmini bitiş: 04:30 TSİ.</p></div><button onclick="go('SIS-01')" class="a-btn a-btn-primary" style="width:100%;">Tekrar Dene</button><button onclick="go('GIR-02')" class="a-btn a-btn-ghost" style="font-size:12px;color:var(--a-muted);">Test hesabıyla giriş</button></div>`) },
+  { id:'SIS-04', group:'SIS', name:'Hesap Başka Cihazda Açık', access:'Üye', protected:false, diff:'Sadeleştirilmiş tek-cihaz uyarısı ve 30 gün taşıma göstergesi.', links:['BUG-01','GIR-02','PRF-06'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:22px;gap:14px;"><div class="a-icon-box" style="width:52px;height:52px;background:var(--a-warning-soft);color:var(--a-warning);">${ico('phone',24)}</div><div style="font-size:20px;font-weight:800;">Hesabın Başka Cihazda Açık</div><p style="font-size:13px;color:var(--a-muted);line-height:1.5;">Güvenlik nedeniyle aynı anda tek telefonda aktif olabilir.</p><div class="a-card" style="padding:13px;font-size:12.5px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="color:var(--a-muted);">Taşıma hakkı</span>${badge('Açık (30 günde 1)','success')}</div>Diğer cihazdaki oturum kapatılır.</div><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Bu Cihazda Devam Et</button><button onclick="go('PRF-06')" class="a-btn a-btn-outline" style="width:100%;">Destek'e Yaz</button><button onclick="go('GIR-02')" class="a-btn a-btn-ghost" style="width:100%;color:var(--a-error);">Çıkış Yap</button></div>`) },
+  { id:'SIS-05', group:'SIS', name:'Oturumun Kapatıldı', access:'Üye', protected:false, diff:'Sakin, net oturum sonu bildirim sayfası.', links:['GIR-02'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center;gap:14px;"><div style="margin:0 auto;" class="a-icon-box">${ico('logout',24)}</div><div style="font-size:20px;font-weight:800;">Oturumun Kapatıldı</div><p style="font-size:13px;color:var(--a-muted);line-height:1.5;">Hesabın başka cihaza taşındı veya güvenlik nedeniyle kapatıldı.</p><button onclick="go('GIR-02')" class="a-btn a-btn-primary" style="width:100%;">Giriş Ekranına Dön</button></div>`) },
+  { id:'SIS-06', group:'SIS', name:'Hesap Askıda', access:'Üye', protected:false, diff:'Sebep + bitiş tarihi netleştirilmiş şeffaf askı kartı.', links:['GIR-02','PRF-06'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:22px;gap:14px;"><div class="a-icon-box" style="width:52px;height:52px;background:var(--a-error-soft);color:var(--a-error);">${ico('shield',24)}</div><div style="font-size:20px;font-weight:800;">Hesap Askıya Alındı</div><div class="a-card" style="padding:13px;font-size:12.5px;display:flex;flex-direction:column;gap:8px;"><div><strong style="font-size:11px;color:var(--a-muted);">SEBEP</strong><div>Çoklu otomatik istek tespiti</div></div><div class="a-div-full"></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--a-muted);">Bitiş</span><strong class="tnum">20 Ara 2026 · 14:00</strong></div></div><button onclick="go('PRF-06')" class="a-btn a-btn-outline" style="width:100%;">Destek'e Yaz (#U-4821)</button><button onclick="go('GIR-02')" class="a-btn a-btn-ghost" style="width:100%;color:var(--a-error);">Çıkış Yap</button></div>`) },
+  { id:'SIS-07', group:'SIS', name:'Hesabın Silinme Sürecinde', access:'Üye', protected:false, diff:'30 günlük kurtarma tarihini öne çıkaran sade geri alma ekranı.', links:['BUG-01','GIR-02'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:22px;gap:14px;"><div class="a-icon-box" style="width:52px;height:52px;background:var(--a-warning-soft);color:var(--a-warning);">${ico('trash',22)}</div><div style="font-size:20px;font-weight:800;">Silinme Sürecinde</div><p style="font-size:13px;color:var(--a-muted);line-height:1.5;">Verilerin <strong>12 Ocak 2027</strong>'de kalıcı silinecek. Şimdi geri alabilirsin.</p><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Hesabımı Geri Al ve Devam Et</button><button onclick="go('GIR-02')" class="a-btn a-btn-outline" style="width:100%;">Çıkış Yap</button></div>`) },
+
+  /* GIR (12) */
+  { id:'GIR-01', group:'GIR', name:'Tanıtım (Onboarding)', access:'Herkes', protected:false, diff:'Nordic beyaz tuval üzerinde ince çerçeveli canlı ürün önizlemeli 3 slayt.', links:['GIR-02'],
+    render:()=>{
+      const slides=[
+        {k:'01 / 03',t:'Görsel notlar ve harita atlası',d:'Kâğıt netliğinde notlar, etkileşimli harita ve tarih kronolojisi.',v:turkeyMapSvg()},
+        {k:'02 / 03',t:'ÖSYM odaklı soru ve tekrar',d:'2014–2026 çıkmış dağılımı, Soru Reels ve aralıklı tekrar.',v:`<div class="a-card" style="padding:14px;">${badge('ÖSYM 9×','primary')}<div style="font-size:13px;font-weight:700;margin-top:6px;">Milletvekili seçilme yaşı kaçtır?</div><div style="display:flex;gap:6px;margin-top:8px;">${badge('A) 18 ✓','success')}${badge('B) 21','muted')}</div></div>`},
+        {k:'03 / 03',t:'Puanınla nereye atanırsın',d:'Kanıtlı ilan eşleştirme ve geçmiş ÖSYM taban puanları.',v:`<div class="a-hero" style="padding:16px;"><div style="font-size:11px;color:var(--a-muted);font-weight:700;">KPSS LİSANS · P3</div><div class="tnum" style="font-size:30px;font-weight:800;color:var(--a-primary);">89,42510</div><div style="font-size:12px;color:var(--a-success);font-weight:700;margin-top:2px;">6 açık kamu ilanına uygunsun ✓</div></div>`}
+      ];
+      const s=slides[STATE.onboardingSlide%3];
+      return shell(`<div style="padding:12px 18px 22px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="tnum" style="font-size:11.5px;font-weight:700;color:var(--a-muted);">${s.k}</span><button onclick="go('GIR-02')" class="a-btn a-btn-ghost a-btn-sm">Atla</button></div>
+        <div style="display:flex;flex-direction:column;gap:20px;margin:auto 0;"><div>${s.v}</div><div><h2 style="font-size:23px;font-weight:800;letter-spacing:-0.03em;line-height:1.18;">${s.t}</h2><p style="font-size:13.5px;color:var(--a-muted);margin-top:7px;line-height:1.5;">${s.d}</p></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;gap:5px;">${[0,1,2].map(i=>`<button onclick="STATE.onboardingSlide=${i};renderPhone()" style="height:5px;width:${i===STATE.onboardingSlide%3?24:8}px;border-radius:99px;border:0;cursor:pointer;background:${i===STATE.onboardingSlide%3?'var(--a-primary)':'var(--a-border-strong)'};"></button>`).join('')}</div>
+          <button onclick="${STATE.onboardingSlide<2?'STATE.onboardingSlide++;renderPhone()':"go('GIR-02')"}" class="a-btn a-btn-primary" style="min-width:124px;">${STATE.onboardingSlide<2?'Devam →':'Başla'}</button>
+        </div></div>`);
+    }
+  },
+  { id:'GIR-02', group:'GIR', name:'Giriş Seçenekleri', access:'Herkes', protected:false, diff:'Sade İskandinav kapı: bol beyaz alan, ince 3 özellik satırı ve resmî Google/E-posta girişi.', links:['GIR-03','GIR-06','GIR-07','AYR-04'],
+    render:()=>shell(`<div style="padding:24px 18px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div style="padding-top:16px;display:flex;flex-direction:column;gap:10px;">
+        ${logoMark(52)}
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;">Atanırsın</div>
+        <div style="font-size:13.5px;color:var(--a-muted);line-height:1.5;">KPSS hazırlığı, ÖSYM çıkmış analizi ve kanıtlı kamu ilan takibi.</div>
+      </div>
+      <div style="border-top:1px solid var(--a-border);border-bottom:1px solid var(--a-border);padding:12px 0;display:flex;flex-direction:column;gap:9px;font-size:12.5px;">
+        <div style="display:flex;gap:10px;align-items:center;"><span style="color:var(--a-primary);">${ico('check',16)}</span><span>Görsel kâğıt notları, harita ve kronoloji</span></div>
+        <div style="display:flex;gap:10px;align-items:center;"><span style="color:var(--a-primary);">${ico('check',16)}</span><span>Aralıklı tekrar, Soru Reels ve canlı düello</span></div>
+        <div style="display:flex;gap:10px;align-items:center;"><span style="color:var(--a-primary);">${ico('check',16)}</span><span>Taban puan arşivi ve sana özel ilanlar</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button onclick="go('GIR-06')" class="a-btn a-btn-outline" style="width:100%;">Google ile devam et</button>
+        <button onclick="go('GIR-03')" class="a-btn a-btn-primary" style="width:100%;">E-posta ile devam et</button>
+        <button onclick="go('GIR-07')" class="a-btn a-btn-ghost" style="width:100%;color:var(--a-muted);">Misafir olarak göz at</button>
+        <div style="text-align:center;font-size:11px;color:var(--a-muted);">Devam ederek <span onclick="go('AYR-04')" style="color:var(--a-primary);cursor:pointer;text-decoration:underline;">Koşullar &amp; KVKK</span>'yı onaylarsın.</div>
+      </div></div>`) },
+  { id:'GIR-03', group:'GIR', name:'E-posta Giriş / Kayıt', access:'Herkes', protected:false, diff:'Çizgisiz minimal sekme şeridi ve net form alanları.', links:['GIR-02','GIR-04','GIR-05'],
+    render:()=>shell(`${appBar('E-posta ile Devam Et',{back:'GIR-02'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--a-border);font-size:13px;font-weight:700;"><div style="text-align:center;padding:9px;border-bottom:2px solid var(--a-primary);color:var(--a-primary);">Giriş Yap</div><div style="text-align:center;padding:9px;color:var(--a-muted);">Hesap Aç</div></div><div class="a-card" style="padding:14px;display:flex;flex-direction:column;gap:12px;"><div><div style="font-size:11px;font-weight:700;color:var(--a-muted);">E-POSTA</div><div style="margin-top:4px;padding:11px;border-radius:10px;border:1.5px solid var(--a-primary);background:var(--a-card-pure);font-size:13.5px;font-weight:600;">zeynep.kaya@ornek.com</div></div><div><div style="font-size:11px;font-weight:700;color:var(--a-muted);">ŞİFRE</div><div style="margin-top:4px;padding:11px;border-radius:10px;border:1px solid var(--a-border-strong);background:var(--a-card-pure);font-size:13.5px;">••••••••••</div></div></div><button onclick="go('GIR-04')" class="a-btn a-btn-primary" style="width:100%;">Giriş Yap</button><button onclick="go('GIR-05')" class="a-btn a-btn-ghost" style="width:100%;">Şifremi unuttum</button></div>`) },
+  { id:'GIR-04', group:'GIR', name:'E-posta Doğrulama Kodu', access:'Yeni Hesap', protected:false, diff:'6 kutulu sade OTP girişi ve 60 sn sayaç.', links:['GIR-03','GIR-06'],
+    render:()=>shell(`${appBar('Kodu Doğrula',{back:'GIR-03'})}<div style="padding:16px;display:flex;flex-direction:column;gap:16px;"><div style="font-size:19px;font-weight:800;">6 Haneli Kodu Gir</div><p style="font-size:13px;color:var(--a-muted);">zeynep.kaya@ornek.com adresine gönderdik (15 dk geçerli).</p><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;" class="tnum">${['4','8','2','9','',''].map((d,i)=>`<div style="height:50px;border-radius:11px;border:${i===4?'2px solid var(--a-primary)':'1px solid var(--a-border-strong)'};display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;">${d}</div>`).join('')}</div><button onclick="go('GIR-06')" class="a-btn a-btn-primary" style="width:100%;">Doğrula</button><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--a-muted);"><span>Tekrar gönder (00:42)</span><span onclick="go('GIR-03')" style="color:var(--a-primary);cursor:pointer;font-weight:700;">Değiştir</span></div></div>`) },
+  { id:'GIR-05', group:'GIR', name:'Şifremi Unuttum', access:'Herkes', protected:false, diff:'Tek sayfada kod + yeni şifre akışı.', links:['GIR-03'],
+    render:()=>shell(`${appBar('Şifre Sıfırlama',{back:'GIR-03'})}<div style="padding:16px;display:flex;flex-direction:column;gap:12px;"><p style="font-size:13px;color:var(--a-muted);">E-posta adresini yaz; kayıtlıysa 6 haneli kod gönderilir.</p><div class="a-card" style="padding:13px;display:flex;flex-direction:column;gap:10px;font-size:13px;"><div style="padding:10px;border-radius:9px;border:1px solid var(--a-border-strong);background:var(--a-card-pure);">zeynep.kaya@ornek.com</div><div style="padding:10px;border-radius:9px;border:1px solid var(--a-border-strong);background:var(--a-card-pure);" class="tnum">519042</div><div style="padding:10px;border-radius:9px;border:1px solid var(--a-border-strong);background:var(--a-card-pure);">••••••••••</div></div><button onclick="go('GIR-03')" class="a-btn a-btn-primary" style="width:100%;">Şifreyi Güncelle</button></div>`) },
+  { id:'GIR-06', group:'GIR', name:'İlk Giriş Onayı (KVKK)', access:'Yeni Hesap', protected:false, diff:'İnce çerçeveli KVKK ve koşullar onay satırları.', links:['GIR-07','AYR-04'],
+    render:()=>shell(`${appBar('Verilerin ve Hakların',{back:'GIR-02'})}<div style="padding:16px;display:flex;flex-direction:column;gap:14px;"><p style="font-size:13px;color:var(--a-muted);line-height:1.5;">Analitik paylaşımı varsayılan kapalıdır; verilerin reklam için kullanılmaz.</p><div class="a-card" style="overflow:hidden;"><div class="a-row" onclick="go('AYR-04')"><span style="color:var(--a-primary);">${ico('checkCircle',18)}</span><span style="flex:1;font-size:13px;font-weight:700;">Kullanım Koşulları</span>${ico('chevR',15)}</div><div class="a-div-full"></div><div class="a-row" onclick="go('AYR-04')"><span style="color:var(--a-primary);">${ico('checkCircle',18)}</span><span style="flex:1;font-size:13px;font-weight:700;">KVKK Aydınlatma Metni</span>${ico('chevR',15)}</div></div><button onclick="go('GIR-07')" class="a-btn a-btn-primary" style="width:100%;">Onayla ve Devam Et</button></div>`) },
+  { id:'GIR-07', group:'GIR', name:'Kurulum 1: Sınav Düzeyi', access:'Misafir & Üye', protected:false, diff:'5 adımlı ince ilerleme çizgisi ve saf beyaz düzey seçenekleri.', links:['GIR-08','BUG-01'],
+    render:()=>shell(`<div style="padding:14px 16px 24px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="tnum" style="font-size:11.5px;font-weight:700;color:var(--a-primary);">ADIM 1 / 5</span><button onclick="go('BUG-01')" class="a-btn a-btn-ghost a-btn-sm">Şimdilik geç</button></div>${pbar(20,'var(--a-primary)',3)}<h2 style="font-size:21px;font-weight:800;margin-top:18px;">Hangi KPSS düzeyine hazırlanıyorsun?</h2><div style="display:flex;flex-direction:column;gap:9px;margin-top:18px;">${[['KPSS Lisans','4 yıllık fakülte · P3',true],['KPSS Ön Lisans','2 yıllık MYO · P93',false],['KPSS Ortaöğretim','Lise · P94',false]].map(o=>`<div class="a-opt ${o[2]?'selected':''}" style="align-items:center;"><div style="flex:1;"><strong style="font-size:14.5px;">${o[0]}</strong><div style="font-size:12px;color:var(--a-muted);">${o[1]}</div></div>${o[2]?ico('checkCircle',18):''}</div>`).join('')}</div></div><button onclick="go('GIR-08')" class="a-btn a-btn-primary" style="width:100%;">Devam Et</button></div>`) },
+  { id:'GIR-08', group:'GIR', name:'Kurulum 2: Sınav Yılı', access:'Üye', protected:false, diff:'Çift yıl kuralı ve en yakın tarih vurgusu.', links:['GIR-07','GIR-09'],
+    render:()=>shell(`<div style="padding:14px 16px 24px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><button onclick="go('GIR-07')" class="a-btn a-btn-ghost a-btn-sm">← 2 / 5</button><button onclick="go('BUG-01')" class="a-btn a-btn-ghost a-btn-sm">Geç</button></div>${pbar(40,'var(--a-primary)',3)}<h2 style="font-size:21px;font-weight:800;margin-top:18px;">Hedef sınav yılın?</h2><div style="display:flex;flex-direction:column;gap:9px;margin-top:18px;"><div class="a-opt selected"><div style="flex:1;"><strong class="tnum" style="font-size:17px;">KPSS 2026</strong> ${badge('En yakın','primary')}<div style="font-size:12px;color:var(--a-muted);margin-top:2px;">6 Eylül 2026 Pazar</div></div></div><div class="a-opt"><div style="flex:1;"><strong class="tnum" style="font-size:17px;">KPSS 2028</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">Tarih açıklanmadı</div></div></div></div></div><button onclick="go('GIR-09')" class="a-btn a-btn-primary" style="width:100%;">Devam Et</button></div>`) },
+  { id:'GIR-09', group:'GIR', name:'Kurulum 3: Mezuniyet & Bölüm', access:'Üye', protected:false, diff:'Aramalı ÖSYM kodlu bölüm seçici ve "Yeni program" rozeti.', links:['GIR-08','GIR-10'],
+    render:()=>shell(`<div style="padding:14px 16px 24px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><button onclick="go('GIR-08')" class="a-btn a-btn-ghost a-btn-sm">← 3 / 5</button><button onclick="go('BUG-01')" class="a-btn a-btn-ghost a-btn-sm">Geç</button></div>${pbar(60,'var(--a-primary)',3)}<h2 style="font-size:21px;font-weight:800;margin-top:16px;">Mezuniyet bölümün?</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">${badge('4431 · İşletme ✕','primary')}${badge('4421 · Ekonomi ✕','primary')}</div><div style="margin-top:10px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--a-primary);display:flex;gap:8px;align-items:center;font-size:13px;">${ico('search',15)}<span>mühendislik</span></div><div class="a-card" style="margin-top:10px;overflow:hidden;">${[['4611','Endüstri Mühendisliği','Lisans'],['L0042','Yapay Zekâ Mühendisliği','Yeni program']].map((x,i)=>`${i?'<div class="a-div-full"></div>':''}<div class="a-row" style="min-height:44px;padding:9px 12px;"><span class="tnum" style="font-size:11px;font-weight:800;color:var(--a-primary);width:42px;">${x[0]}</span><span style="flex:1;font-size:12.5px;font-weight:600;">${x[1]}</span>${badge(x[2],'muted')}</div>`).join('')}</div></div><button onclick="go('GIR-10')" class="a-btn a-btn-primary" style="width:100%;">Devam Et (2 seçili)</button></div>`) },
+  { id:'GIR-10', group:'GIR', name:'Kurulum 4: KPSS Puanı', access:'Üye', protected:false, diff:'Büyük kobalt tabular puan alanı ve "Henüz puanım yok" geçişi.', links:['GIR-09','GIR-11'],
+    render:()=>shell(`<div style="padding:14px 16px 24px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><button onclick="go('GIR-09')" class="a-btn a-btn-ghost a-btn-sm">← 4 / 5</button><button onclick="go('GIR-11')" class="a-btn a-btn-ghost a-btn-sm">Puanım yok</button></div>${pbar(80,'var(--a-primary)',3)}<h2 style="font-size:21px;font-weight:800;margin-top:16px;">Mevcut KPSS puanın?</h2><div class="a-card" style="margin-top:16px;padding:18px;text-align:center;"><div style="font-size:11px;font-weight:700;color:var(--a-muted);">KPSS LİSANS · P3 (2024)</div><div class="tnum" style="font-size:34px;font-weight:800;color:var(--a-primary);margin-top:6px;">89,42510</div></div></div><button onclick="go('GIR-11')" class="a-btn a-btn-primary" style="width:100%;">Devam Et</button></div>`) },
+  { id:'GIR-11', group:'GIR', name:'Kurulum 5: Günlük Hedef', access:'Üye', protected:false, diff:'2×2 sade hedef kutuları.', links:['GIR-10','BUG-01'],
+    render:()=>shell(`<div style="padding:14px 16px 24px;min-height:730px;display:flex;flex-direction:column;justify-content:space-between;"><div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><button onclick="go('GIR-10')" class="a-btn a-btn-ghost a-btn-sm">← 5 / 5</button><span style="font-size:11.5px;font-weight:700;color:var(--a-success);">Son adım</span></div>${pbar(100,'var(--a-primary)',3)}<h2 style="font-size:21px;font-weight:800;margin-top:16px;">Günlük çalışma hedefin?</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px;">${[['30 dk','Hızlı',false],['1 saat','Dengeli',false],['2 saat','Güçlü',true],['3 saat+','Maraton',false]].map(x=>`<div class="a-opt ${x[2]?'selected':''}" style="flex-direction:column;gap:3px;padding:15px;"><strong class="tnum" style="font-size:18px;">${x[0]}</strong><span style="font-size:11.5px;color:var(--a-muted);">${x[1]}</span></div>`).join('')}</div></div><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Kurulumu Tamamla →</button></div>`) },
+  { id:'GIR-12', group:'GIR', name:'Bildirim İzni', access:'Üye', protected:false, diff:'Sade ön-izin alt sayfası (23:00–08:00 sessiz saat garantili).', links:['BUG-01'],
+    render:()=>shell(MINI_BG(),{tab:'bugun',overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 18px 22px;"><div class="a-sheet-handle"></div><div style="font-size:17px;font-weight:800;margin-top:8px;">Önemli Tarihleri Kaçırma</div><p style="font-size:12.5px;color:var(--a-muted);margin:6px 0 12px;line-height:1.5;">Sana uygun ilanlar, son başvuru ve tekrar bildirimleri. 23:00–08:00 arası sessiz.</p><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Bildirimlere İzin Ver</button><button onclick="go('BUG-01')" class="a-btn a-btn-ghost" style="width:100%;margin-top:4px;color:var(--a-muted);">Şimdi değil</button></div></div>`}) },
+
+  /* BUG (2) — NORDIC LIGHT-SURFACE METRIC HERO */
+  { id:'BUG-01', group:'BUG', name:'Bugün (Nordic Minimal)', access:'Rol Duyarlı', protected:false,
+    diff:'Ağır koyu blok yerine saf buz beyazı metrik hero: 44px kobalt geri sayım + sağda SVG ilerleme halkası + saç teli ayrılmış 3\'lü tempo + sol çizgili gündem.',
+    links:['BUG-03','CAL-03','SOR-17','SOR-08','ATA-05','CAL-17','SOR-06','CAL-15','PRF-03','ORT-01'],
+    render:()=>{
+      const isPrem=STATE.role==='premium', isGuest=STATE.role==='guest';
+      return shell(`${appBar('Bugün',{eyebrow:'13 ARALIK PAZAR · KPSS LİSANS',bell:true,large:true})}
+      <div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px;">
+        <!-- NORDIC LIGHT ARCHITECTURAL HERO -->
+        <div class="a-hero" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--a-primary);">KPSS LİSANS 2026</div>
+              <div style="display:flex;align-items:baseline;gap:6px;margin-top:4px;">
+                <span class="tnum" style="font-size:44px;font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--a-primary);">186</span>
+                <span style="font-size:14px;font-weight:700;color:var(--a-muted);">gün</span>
+              </div>
+              <div style="font-size:12px;color:var(--a-muted);margin-top:5px;">6 Eylül 2026 Pazar</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+              ${ring(42, 66, 'var(--a-primary)', '%42')}
+              ${!isGuest?`<button onclick="go('BUG-03')" style="border:1px solid var(--a-border);background:var(--a-card-pure);color:var(--a-ink);padding:3px 8px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;" class="tnum"><span style="color:var(--a-warning);">${ico('flame',12)}</span>12 gün</button>`:''}
+            </div>
+          </div>
+          ${!isGuest?`<div onclick="go('PRF-03')" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--a-border);display:grid;grid-template-columns:repeat(3,1fr);cursor:pointer;" class="tnum">
+            <div><div style="font-size:10.5px;color:var(--a-muted);">Bugün soru</div><strong style="font-size:15px;">34</strong></div>
+            <div style="border-left:1px solid var(--a-border);padding-left:12px;"><div style="font-size:10.5px;color:var(--a-muted);">Odak</div><strong style="font-size:15px;">55 dk</strong></div>
+            <div style="border-left:1px solid var(--a-border);padding-left:12px;"><div style="font-size:10.5px;color:var(--a-muted);">Konu</div><strong style="font-size:15px;">28/54</strong></div>
+          </div>`:''}
+        </div>
+
+        ${isGuest ? guestCallout('İlerlemeni ve çalışma serini saklamak için hesap aç.') : ''}
+
+        <!-- Continue Card with crisp left accent hairline -->
+        <div class="a-card" style="padding:13px 14px;border-left:3px solid var(--a-primary);display:flex;align-items:center;gap:12px;background:var(--a-card-pure);">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:10.5px;font-weight:700;color:var(--a-primary);letter-spacing:.05em;">KALDIĞIN YER · COĞRAFYA</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:2px;">Türkiye'nin Yer Şekilleri</div>
+            <div style="font-size:11.5px;color:var(--a-muted);margin-top:2px;">Sayfa 5/12 · %68 başarı</div>
+          </div>
+          <button onclick="go('CAL-03')" class="a-btn a-btn-primary a-btn-sm">Devam →</button>
+        </div>
+
+        <div class="a-sec-label" style="margin:2px 0 0 2px;">Bugünün Gündemi</div>
+        <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+          ${!isGuest ? row({icon:'replay',title:isPrem?'Tekrar et (14)':'14 yanlış birikti',sub:isPrem?'9 soru · 3 harita · 2 kronoloji':'Premium ile aralıklı tekrar',badgeHtml:isPrem?badge('Bugün','primary'):badge('Premium','premium'),lock:!isPrem,to:'SOR-17'})+'<div class="a-div"></div>':''}
+          ${row({icon:'trophy',color:'var(--a-premium)',soft:'var(--a-premium-soft)',title:'Günün Yarışması',sub:'20 soru · 10 dk · 1.842 katılımcı',badgeHtml:badge('Açık','success'),to:'SOR-08'})}
+          ${!isGuest?'<div class="a-div"></div>'+row({icon:'work',color:'var(--a-success)',soft:'var(--a-success-soft)',title:'Sana uygun 6 açık ilan',sub:'Sağlık Bakanlığı, Hazine ve 4 kurum',badgeHtml:badge('Yeni','success'),to:'ATA-05'}):''}
+          <div class="a-div"></div>
+          ${row({icon:'news',color:'var(--a-muted)',soft:'var(--a-well)',title:'Haftanın Güncel Bilgileri',sub:'7–13 Aralık · 8 madde · 5 soru',to:'CAL-17'})}
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div onclick="go('SOR-06')" class="a-card" style="padding:12px;cursor:pointer;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;align-items:center;">${ico('reels',18)}<span class="tnum" style="font-size:11px;color:var(--a-muted);">${isPrem?'84/100':'12/15'}</span></div><div style="font-size:13px;font-weight:800;margin-top:8px;">Soru Reels</div><div style="font-size:11px;color:var(--a-muted);">Hızlı soru akışı</div></div>
+          <div onclick="go('CAL-15')" class="a-card" style="padding:12px;cursor:pointer;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;align-items:center;">${ico('users',18)}<span style="font-size:11px;color:var(--a-success);font-weight:700;">● 248</span></div><div style="font-size:13px;font-weight:800;margin-top:8px;">Birlikte Çalış</div><div style="font-size:11px;color:var(--a-muted);">Canlı odak odası</div></div>
+        </div>
+      </div>`,{tab:'bugun'});
+    }
+  },
+  { id:'BUG-03', group:'BUG', name:'Seri ve Takvim', access:'Ücretsiz / Premium', protected:false, diff:'Saf porselen takvim ızgarası ve sade seri başlığı.', links:['BUG-01'],
+    render:()=>shell(`${appBar('Çalışma Serisi',{back:'BUG-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:18px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;font-weight:700;color:var(--a-primary);">AKTİF SERİ</div><div class="tnum" style="font-size:38px;font-weight:800;color:var(--a-primary);">12 gün</div><div style="font-size:12px;color:var(--a-muted);">Rekorun: 19 gün · Bugün tamam ✓</div></div>${ico('flame',32)}</div><div class="a-card tnum" style="padding:14px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;"><strong>Aralık 2026</strong><span style="color:var(--a-muted);">12 / 13</span></div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;">${Array.from({length:28},(_,i)=>i+1).map(d=>`<div style="height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:${d<=13&&d>=2?700:500};background:${d===13?'var(--a-primary)':d>=2&&d<13?'var(--a-primary-soft)':'var(--a-well)'};color:${d===13?'var(--a-on-primary)':d>=2&&d<13?'var(--a-on-primary-soft)':'var(--a-muted)'};">${d}</div>`).join('')}</div></div><div class="a-card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;"><span><strong>Seri Koruma</strong> · Ayda 1 gün</span>${badge(STATE.role==='premium'?'1/1 Hazır':'Premium',STATE.role==='premium'?'success':'premium')}</div></div>`) },
+
+  /* CAL (19) */
+  { id:'CAL-01', group:'CAL', name:'Çalış (Bilgi Stüdyosu)', access:'Herkes', protected:false, diff:'Sıfır gölgeli net ders listesi, ince ilerleme çizgileri ve 2 sütunlu atlas kartları.', links:['CAL-02','CAL-03','CAL-06','CAL-11','CAL-18','CAL-08','CAL-15','CAL-16'],
+    render:()=>shell(`${appBar('Çalış',{eyebrow:'5 DERS · ATLASLAR · ANALİZ',bell:true,large:true})}<div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div class="a-hero" style="padding:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;"><strong style="font-size:13px;">Müfredat İlerlemesi</strong><strong class="tnum" style="font-size:15px;color:var(--a-primary);">28 / 54</strong></div>
+        <div style="margin-top:8px;">${pbar(52,'var(--a-primary)',5)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid var(--a-border);font-size:12px;"><span>Kaldığın: <strong>Yer Şekilleri</strong></span><button onclick="go('CAL-03')" class="a-btn a-btn-soft a-btn-sm">Aç →</button></div>
+      </div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${[['Türkçe','7/10 · %84',70,'var(--a-sub-tur)','translate'],['Matematik','5/14 · %71',36,'var(--a-sub-mat)','calc'],['Tarih','8/12 · %79',67,'var(--a-sub-tar)','history'],['Coğrafya','5/10 · %88',50,'var(--a-sub-cog)','globe'],['Vatandaşlık','3/8 · %76',38,'var(--a-sub-vat)','gavel']].map((s,i)=>`${i?'<div class="a-div"></div>':''}<div class="a-row" onclick="go('CAL-02')"><div class="a-icon-box" style="background:color-mix(in srgb,${s[3]} 12%,transparent);color:${s[3]};">${ico(s[4],17)}</div><div style="flex:1;"><div style="display:flex;justify-content:space-between;font-size:13.5px;"><strong>${s[0]}</strong><span class="tnum" style="font-size:11.5px;color:var(--a-muted);">${s[1]}</span></div><div style="margin-top:5px;">${pbar(s[2],s[3],3.5)}</div></div>${ico('chevR',15)}</div>`).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div onclick="go('CAL-06')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);">${ico('map',18)}<div style="font-size:13.5px;font-weight:800;margin-top:8px;">Harita Atlası</div><div style="font-size:11px;color:var(--a-muted);">20 katman</div></div>
+        <div onclick="go('CAL-11')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);">${ico('timeline',18)}<div style="font-size:13.5px;font-weight:800;margin-top:8px;">Kronoloji</div><div style="font-size:11px;color:var(--a-muted);">12 dönem · 300 soru</div></div>
+      </div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${row({icon:'chart',title:'ÖSYM Çıkmış Analizi',sub:'2014–2026 · 2.462 soru · Ücretsiz',badgeHtml:badge('Ücretsiz','primary'),to:'CAL-18'})}<div class="a-div"></div>
+        ${row({icon:'pin',title:'Harita Quizi',sub:'Dilsiz harita & ÖSYM soruları',to:'CAL-08'})}<div class="a-div"></div>
+        ${row({icon:'users',color:'var(--a-success)',soft:'var(--a-success-soft)',title:'Birlikte Çalış',sub:'248 kişi şu an odakta',to:'CAL-15'})}<div class="a-div"></div>
+        ${row({icon:'news',color:'var(--a-muted)',soft:'var(--a-well)',title:'Güncel Bilgiler',sub:'Haftalık özet ve 5 soru',to:'CAL-16'})}
+      </div></div>`,{tab:'calis'}) },
+  { id:'CAL-02', group:'CAL', name:'Konu Listesi', access:'Rol Duyarlı', protected:false, diff:'Üstte ÖSYM şeridi ve saç teli ayraçlı sade konu satırları.', links:['CAL-01','CAL-03','CAL-18'],
+    render:()=>shell(`${appBar('Coğrafya',{eyebrow:'5 / 10 KONU BİTTİ',back:'CAL-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div onclick="go('CAL-18')" class="a-hero" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;"><div><strong style="font-size:13px;">ÖSYM Coğrafya Analizi</strong><div style="font-size:11.5px;color:var(--a-muted);">377 soru · İlk 4 konu %72</div></div>${ico('chevR',16)}</div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['Coğrafi Konum','Bitti','success',18,true],['Türkiye\'nin Yer Şekilleri','Çalışılıyor','primary',42,true],['İklim ve Bitki Örtüsü','Tekrar','warning',31,false],['Nüfus ve Yerleşme','Başlanmadı','muted',29,false],['Tarım ve Hayvancılık','Başlanmadı','muted',34,false]].map((t,i)=>`${i?'<div class="a-div-full"></div>':''}<div class="a-row" onclick="go('CAL-03')"><div style="flex:1;"><div style="font-size:13.5px;font-weight:700;">${t[0]}</div><div style="display:flex;gap:6px;margin-top:4px;">${badge(t[1],t[2])}${badge('ÖSYM '+t[3]+'×','muted')}</div></div>${ico(STATE.role!=='premium'&&!t[4]?'lock':'chevR',15)}</div>`).join('')}</div></div>`) },
+  { id:'CAL-03', group:'CAL', name:'Konu Merkezi', access:'Rol Duyarlı', protected:false, diff:'Saf porselen konu komuta sayfası, yan yana Not/Soru ve ince ÖSYM grafiği.', links:['CAL-02','CAL-04','SOR-02b','CAL-18'],
+    render:()=>shell(`${appBar('Türkiye\'nin Yer Şekilleri',{eyebrow:'COĞRAFYA · FİZİKİ',back:'CAL-02'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;"><button onclick="go('CAL-04')" class="a-btn a-btn-outline" style="flex-direction:column;height:auto;padding:13px;">${ico('book',18)}<span>Notu Oku</span><span style="font-size:11px;color:var(--a-muted);">Sf. 5/12</span></button><button onclick="go('SOR-02b')" class="a-btn a-btn-primary" style="flex-direction:column;height:auto;padding:13px;">${ico('quiz',18)}<span>Soru Çöz</span><span style="font-size:11px;opacity:.85;">80 soru</span></button></div><div class="a-card" style="padding:12px;background:var(--a-card-pure);"><div style="font-size:10.5px;font-weight:700;color:var(--a-muted);margin-bottom:7px;">DURUM</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font-size:11px;font-weight:700;text-align:center;">${[['Başlanmadı',0],['Çalışılıyor',1],['Bitti',0],['Tekrar',0]].map(s=>`<div style="padding:7px 2px;border-radius:8px;background:${s[1]?'var(--a-primary)':'var(--a-well)'};color:${s[1]?'var(--a-on-primary)':'var(--a-muted)'};">${s[0]}</div>`).join('')}</div></div><div class="a-card" style="padding:14px;background:var(--a-card-pure);display:flex;flex-direction:column;gap:10px;"><div style="display:flex;justify-content:space-between;"><strong style="font-size:13.5px;">ÖSYM Konu Analizi</strong>${badge('42 soru','primary')}</div><div style="display:flex;align-items:flex-end;gap:6px;height:44px;">${[3,4,3,5,4,3,4].map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:${v*7}px;border-radius:4px;background:var(--a-primary);opacity:${i===6?1:.45};"></div><span class="tnum" style="font-size:9.5px;color:var(--a-muted);">${20+i}</span></div>`).join('')}</div><div style="font-size:12px;color:var(--a-muted);border-left:2.5px solid var(--a-primary);padding-left:10px;">Polye ovaları (TAKKE) haritada tektonik ovalarla karıştırılır.</div></div></div>`) },
+  { id:'CAL-04', group:'CAL', name:'Not Okuyucu', access:'Rol Duyarlı', protected:true, diff:'K21 kâğıt notu korunur; üst/alt HUD saf minimal beyaz şeritlere indirgendi.', links:['CAL-03','CAL-07','SOR-03','ODE-01'],
+    render:()=>shell(`<div style="display:flex;flex-direction:column;min-height:744px;">${appBar('Yer Şekilleri · Sf. 5/12',{back:'CAL-03',rightHtml:badge('ÖSYM 9×','primary')})}<div style="padding:12px;flex:1;background:var(--a-well);"><div class="note-paper" style="border-radius:12px;padding:16px;border:1px solid var(--a-note-rule);"><div class="note-wm">${Array(9).fill('<span>#U-4821</span>').join('')}</div><div style="position:relative;"><div style="font-size:10.5px;font-weight:800;color:#175CD3;margin-bottom:6px;">KARSTİK POLYE OVALARI · 2024 ÇIKTI</div><div style="font-size:17px;font-weight:800;margin-bottom:8px;">T-A-K-K-E Polye Kodlaması</div><p style="font-size:12.5px;line-height:1.55;">Tefenni (Burdur), Acıpayam (Denizli), Korkuteli &amp; Kestel, Elmalı (Antalya) Batı Akdeniz'in başlıca karstik ovalarıdır.</p><div style="display:flex;gap:8px;margin-top:14px;"><button onclick="go('CAL-07')" style="padding:7px 11px;border-radius:8px;border:1px solid #175CD3;background:#fff;color:#175CD3;font-size:11.5px;font-weight:700;cursor:pointer;">Haritada Gör</button><button onclick="go('SOR-03')" style="padding:7px 11px;border-radius:8px;border:0;background:#175CD3;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;">İlgili Sorular</button></div>${STATE.role!=='premium'?`<div style="margin-top:14px;padding:12px;border-radius:10px;background:#0F172A;color:#fff;text-align:center;font-size:12px;">Kalan 7 sayfa Premium ile açılır <button onclick="go('ODE-01')" class="a-btn a-btn-primary a-btn-sm" style="margin-top:8px;width:100%;">Premium'a Geç</button></div>`:''}</div></div></div><div style="padding:10px 16px;border-top:1px solid var(--a-border);">${pbar(42,'var(--a-primary)',4)}</div></div>`) },
+  { id:'CAL-06', group:'CAL', name:'Harita Atlası: Katmanlar', access:'Ücretsiz / Premium', protected:false, diff:'Sadeleştirilmiş 20 katman kataloğu.', links:['CAL-01','CAL-07','CAL-08'],
+    render:()=>shell(`${appBar('Harita Atlası',{eyebrow:'20 KATMAN',back:'CAL-01',rightHtml:`<button onclick="go('CAL-08')" class="a-btn a-btn-soft a-btn-sm">Quiz</button>`})}<div style="padding:12px 16px;"><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['Dağlar ve Sıradağlar','28 nokta · ÖSYM 14×',true],['Ovalar ve Platolar','32 nokta · ÖSYM 19×',true],['Akarsular ve Barajlar','24 nokta · ÖSYM 11×',false],['Madenler ve Enerji','35 nokta · ÖSYM 22×',false],['Tarım Ürünleri','18 nokta · ÖSYM 16×',false]].map((l,i)=>`${i?'<div class="a-div"></div>':''}${row({icon:'map',title:l[0],sub:l[1],lock:STATE.role!=='premium'&&!l[2],to:'CAL-07'})}`).join('')}</div></div>`) },
+  { id:'CAL-07', group:'CAL', name:'Harita Atlası: Harita', access:'Ücretsiz / Premium', protected:true, diff:'K216 iç harita korunur; dış HUD minimal beyaz şeritlere taşındı.', links:['CAL-06','CAL-08'],
+    render:()=>shell(`${appBar('Dağlar ve Sıradağlar',{back:'CAL-06',rightHtml:badge('Korumalı','muted','shield')})}<div style="padding:12px 14px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;gap:6px;">${badge('Kıvrım ✓','primary')}${badge('Kırık','muted')}${badge('Yalnız ÖSYM','accent')}</div>${turkeyMapSvg()}<div class="a-card" style="padding:13px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;"><strong>Toros Dağları</strong>${badge('ÖSYM 9×','primary')}</div><p style="font-size:12px;color:var(--a-muted);margin:6px 0 10px;line-height:1.5;">Kıyıya paralel uzanır; boyuna kıyı tipi ve geçitler (Gülek, Sertavul) öne çıkar.</p><button onclick="go('CAL-08')" class="a-btn a-btn-primary a-btn-sm" style="width:100%;">Bu Haritadan Quiz Çöz</button></div></div>`) },
+  { id:'CAL-08', group:'CAL', name:'Harita Quizi: Başlat', access:'Ücretsiz / Premium', protected:false, diff:'3 quiz modu için yalın seçim listesi.', links:['CAL-01','CAL-08b','CAL-09'],
+    render:()=>shell(`${appBar('Harita Quizi',{back:'CAL-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">${[['ÖSYM Harita Soruları','Numaralı haritada 5 şıklı test',true],['Dilsiz Harita','6 etkileşimli konum bulma',false],['Karma Tur','ÖSYM + Dilsiz karışık',false]].map(m=>`<div onclick="go('CAL-08b')" class="a-opt ${m[2]?'selected':''}"><div style="flex:1;"><strong style="font-size:13.5px;">${m[0]}</strong><div style="font-size:11.5px;color:var(--a-muted);">${m[1]}</div></div>${ico('chevR',15)}</div>`).join('')}<button onclick="go('CAL-08b')" class="a-btn a-btn-primary" style="width:100%;margin-top:6px;">Testleri Gör</button></div>`) },
+  { id:'CAL-08b', group:'CAL', name:'Harita Quizi: Testler', access:'Ücretsiz / Premium', protected:false, diff:'10\'ar soruluk saf beyaz test ızgarası.', links:['CAL-08','CAL-09'],
+    render:()=>shell(`${appBar('ÖSYM Harita Testleri',{back:'CAL-08'})}<div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px;">${[1,2,3,4,5,6].map(n=>{const l=STATE.role!=='premium'&&n>1;return`<div onclick="go('${l?'ODE-01':'CAL-09'}')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);opacity:${l?.65:1};"><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><strong>Test ${n}</strong>${l?ico('lock',14):n===1?badge('9/10','success'):badge('10 soru','muted')}</div>${pbar(n===1?90:0,'var(--a-primary)',3.5)}</div>`;}).join('')}</div>`) },
+  { id:'CAL-09', group:'CAL', name:'Harita Quizi: Oyun', access:'Ücretsiz / Premium', protected:true, diff:'Dikkati dağıtmayan beyaz tuval + yüksek kontrastlı I–V konum tuşları.', links:['CAL-08b','CAL-10'],
+    render:()=>shell(`<div style="padding:10px 14px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;align-items:center;gap:10px;"><button onclick="go('CAL-08b')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button><div style="flex:1;">${pbar(40,'var(--a-primary)',4)}</div><span class="tnum" style="font-size:12px;font-weight:700;">4/10</span></div>${turkeyMapSvg({quiz:true})}<div style="font-size:14px;font-weight:700;line-height:1.45;">Numaralı alanlardan hangisi karstik polye ovalarını gösterir?</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">${['I','II','III','IV','V'].map(k=>`<button onclick="go('CAL-10')" class="a-btn ${k==='II'?'a-btn-primary':'a-btn-outline'}" style="padding:0;">${k}</button>`).join('')}</div></div>`) },
+  { id:'CAL-10', group:'CAL', name:'Harita Quizi: Sonuç', access:'Ücretsiz / Premium', protected:false, diff:'Merkezi halka grafik + yanlış noktalar listesi.', links:['CAL-08','CAL-07'],
+    render:()=>shell(`${appBar('Quiz Sonucu',{back:'CAL-08'})}<div style="padding:16px;display:flex;flex-direction:column;gap:14px;text-align:center;"><div class="a-hero" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;">${ring(80,72,'var(--a-success)','8/10')}<strong style="font-size:17px;">8 Doğru · 2 Yanlış</strong><span style="font-size:12px;color:var(--a-muted);">Yanlışlar tekrar kuyruğuna eklendi</span></div><button onclick="go('CAL-08')" class="a-btn a-btn-primary" style="width:100%;">Yeni Tur Oyna</button></div>`) },
+  { id:'CAL-11', group:'CAL', name:'Kronoloji: Dönemler', access:'Ücretsiz / Premium', protected:false, diff:'12 dönem için çizgisiz ferah kartlar ve 300 soruluk ÖSYM testi başlığı.', links:['CAL-01','CAL-11b','CAL-12','CAL-13'],
+    render:()=>shell(`${appBar('Kronoloji Atlası',{eyebrow:'12 DÖNEM · 300 ÖSYM SORUSU',back:'CAL-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div onclick="go('CAL-11b')" class="a-hero" style="padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><div><strong style="font-size:14.5px;">ÖSYM Kronoloji Testleri</strong><div style="font-size:11.5px;color:var(--a-muted);">5 şıklı 300 soru</div></div><span class="a-btn a-btn-primary a-btn-sm">Çöz</span></div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${['İslamiyet Öncesi','Osmanlı Kuruluş & Yükselme','Millî Mücadele','Atatürk İlke ve İnkılapları'].map((d,i)=>`${i?'<div class="a-div-full"></div>':''}<div style="padding:12px 14px;"><strong style="font-size:13.5px;">${d}</strong><div style="display:flex;gap:6px;margin-top:8px;"><button onclick="go('CAL-12')" class="a-btn a-btn-soft a-btn-sm" style="flex:1;">Çizelge</button><button onclick="go('CAL-13')" class="a-btn a-btn-outline a-btn-sm" style="flex:1;">Şifreler</button><button onclick="go('CAL-14')" class="a-btn a-btn-outline a-btn-sm">Test</button></div></div>`).join('')}</div></div>`) },
+  { id:'CAL-11b', group:'CAL', name:'Kronoloji: Test Seçimi', access:'Ücretsiz / Premium', protected:false, diff:'10\'ar soruluk 30 kronoloji testi.', links:['CAL-11','CAL-14'],
+    render:()=>shell(`${appBar('Kronoloji Testleri',{back:'CAL-11'})}<div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px;">${[1,2,3,4,5,6].map(n=>{const l=STATE.role!=='premium'&&n>2;return`<div onclick="go('${l?'ODE-01':'CAL-14'}')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);opacity:${l?.65:1};"><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><strong>Test ${n}</strong>${l?ico('lock',14):badge('10 soru','muted')}</div>${pbar(n===1?90:0,'var(--a-primary)',3.5)}</div>`;}).join('')}</div>`) },
+  { id:'CAL-12', group:'CAL', name:'Kronoloji: Zaman Çizelgesi', access:'Ücretsiz / Premium', protected:true, diff:'Dikey ince zaman hattı ve temiz yıl rozetleri.', links:['CAL-11','CAL-14'],
+    render:()=>shell(`${appBar('Millî Mücadele',{back:'CAL-11',rightHtml:`<button onclick="go('CAL-14')" class="a-btn a-btn-soft a-btn-sm">Test</button>`})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:6px;">${badge('Tümü (41)','primary')}${badge('Yalnız Çıkmışlar (16)','muted')}</div>${[['1919','Amasya Genelgesi','Kurtuluş Savaşı\'nın gerekçe ve yöntemi.','2024'],['1921','Sakarya Meydan Muharebesi','Son savunma savaşı; Gazilik unvanı.','2023'],['1922','Mudanya Ateşkesi','Doğu Trakya savaşsız alındı.','2022']].map(e=>`<div class="a-card" style="padding:12px 14px;border-left:3px solid var(--a-primary);background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;"><strong class="tnum" style="color:var(--a-primary);">${e[0]}</strong>${badge('ÖSYM '+e[3],'muted')}</div><div style="font-size:13.5px;font-weight:800;margin-top:2px;">${e[1]}</div><div style="font-size:12px;color:var(--a-muted);margin-top:3px;">${e[2]}</div></div>`).join('')}</div>`) },
+  { id:'CAL-13', group:'CAL', name:'Kronoloji: Şifre Kartları', access:'Ücretsiz / Premium', protected:true, diff:'Tıklanarak çevrilen minimal akrostiş kartı.', links:['CAL-11'],
+    render:()=>shell(`${appBar('Şifre Kartları',{eyebrow:'3 / 9',back:'CAL-11'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div onclick="STATE.cardFlipped=!STATE.cardFlipped;renderPhone()" class="a-hero" style="min-height:340px;padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;text-align:center;">${badge(STATE.cardFlipped?'AÇILIM':'HAFIZA ŞİFRESİ','primary')}${!STATE.cardFlipped?`<div><div style="font-size:12px;color:var(--a-muted);">1. İnönü Sonrası</div><div style="font-size:36px;font-weight:900;letter-spacing:.12em;color:var(--a-primary);margin-top:8px;">M·İ·L·A·T</div></div>`:`<div style="text-align:left;font-size:13px;display:flex;flex-direction:column;gap:7px;"><div><strong>M</strong>oskova Antlaşması</div><div><strong>İ</strong>stiklal Marşı</div><div><strong>L</strong>ondra Konferansı</div><div><strong>A</strong>fganistan Dostluk</div><div><strong>T</strong>eşkilat-ı Esasiye</div></div>`}<div style="font-size:11.5px;color:var(--a-muted);">Çevirmek için dokun</div></div></div>`) },
+  { id:'CAL-14', group:'CAL', name:'Kronoloji: ÖSYM Testi', access:'Ücretsiz / Premium', protected:true, diff:'5 şıklı sade kronoloji sıralama testi.', links:['CAL-11b','SOR-04'],
+    render:()=>shell(`<div style="padding:10px 16px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;align-items:center;gap:10px;"><button onclick="go('CAL-11b')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button><div style="flex:1;">${pbar(30,'var(--a-primary)',4)}</div><span class="tnum" style="font-size:12px;font-weight:700;">3/10</span></div><div class="a-card" style="padding:14px;font-size:13.5px;background:var(--a-card-pure);"><strong>I.</strong> Amasya Görüşmeleri · <strong>II.</strong> Erzurum Kongresi · <strong>III.</strong> Misak-ı Millî<div style="margin-top:8px;color:var(--a-muted);">Kronolojik sırası hangisidir?</div></div>${[['A','I - II - III',''],['B','II - I - III','correct'],['C','II - III - I',''],['D','III - I - II',''],['E','I - III - II','']].map(o=>`<div class="a-opt ${o[2]}" style="align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;font-weight:600;flex:1;">${o[1]}</span></div>`).join('')}<button onclick="go('SOR-04')" class="a-btn a-btn-primary" style="width:100%;">Çözümü Gör</button></div>`) },
+  { id:'CAL-15', group:'CAL', name:'Birlikte Çalış', access:'Üye', protected:false, diff:'İnce dairesel sayaç ve sakin beyaz odak alanı.', links:['CAL-01'],
+    render:()=>shell(`${appBar('Birlikte Çalış',{back:'CAL-01',rightHtml:badge('● 248 kişi','success')})}<div style="padding:16px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;"><div style="display:flex;gap:6px;">${[25,50,0].map(m=>`<button onclick="STATE.focusMinutes=${m};renderPhone()" class="a-btn ${STATE.focusMinutes===m?'a-btn-primary':'a-btn-outline'} a-btn-sm">${m===0?'Serbest':m+' dk'}</button>`).join('')}</div>${ring(72,190,'var(--a-primary)',STATE.focusMinutes===50?'36:18':STATE.focusMinutes===0?'14:05':'18:12')}<div class="a-card" style="padding:13px;width:100%;font-size:12.5px;color:var(--a-muted);background:var(--a-card-pure);">Bugünkü toplam odağın: <strong style="color:var(--a-ink);">55 dakika</strong></div><button onclick="go('CAL-01')" class="a-btn a-btn-outline" style="width:100%;">Oturumu Bitir</button></div>`) },
+  { id:'CAL-16', group:'CAL', name:'Güncel Bilgiler: Haftalar', access:'Üye', protected:false, diff:'İnce çizgili haftalık özet listesi.', links:['CAL-01','CAL-17'],
+    render:()=>shell(`${appBar('Güncel Bilgiler',{back:'CAL-01'})}<div style="padding:12px 16px;"><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['7–13 Aralık 2026','UNESCO Miraslar & Bilim · 8 madde',true],['30 Kas–6 Ara 2026','Kültür, Spor & Zirve · 9 madde',false],['23–29 Kasım 2026','Uzay & Ekonomi · 7 madde',false]].map((x,i)=>`${i?'<div class="a-div-full"></div>':''}${row({icon:'news',title:x[0],sub:x[1],badgeHtml:x[2]?badge('Yeni','primary'):'',to:'CAL-17'})}`).join('')}</div></div>`) },
+  { id:'CAL-17', group:'CAL', name:'Güncel: Haftanın Özeti', access:'Üye', protected:false, diff:'Temiz kategorili okuma ve haftanın 5 sorusu.', links:['CAL-16','SOR-03'],
+    render:()=>shell(`${appBar('7–13 Aralık 2026',{back:'CAL-16'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;">${[['UNESCO','Anadolu ahşap direkli camileri uluslararası listede öne çıktı.'],['Bilim','Yerli haberleşme uydusunun yörünge testleri tamamlandı.']].map(m=>`<div class="a-card" style="padding:13px;background:var(--a-card-pure);">${badge(m[0],'primary')}<p style="font-size:13px;margin-top:6px;line-height:1.5;">${m[1]}</p></div>`).join('')}<button onclick="go('SOR-03')" class="a-btn a-btn-primary" style="width:100%;">Haftanın 5 Sorusunu Çöz</button></div>`) },
+  { id:'CAL-18', group:'CAL', name:'ÖSYM Çıkmış Analizi', access:'Herkese Ücretsiz', protected:false, diff:'Saf beyaz zeminli kobalt ısı matrisi (2014–2026, 2.462 soru).', links:['CAL-01'],
+    render:()=>shell(`${appBar('ÖSYM Çıkmış Analizi',{eyebrow:'2014–2026 · 2.462 SORU',back:'CAL-01'})}<div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${[['lisans','Lisans'],['onlisans','Ön Lisans'],['ortaogretim','Ortaöğretim']].map(l=>`<button onclick="STATE.osymLevel='${l[0]}';renderPhone()" class="a-btn ${STATE.osymLevel===l[0]?'a-btn-primary':'a-btn-outline'} a-btn-sm">${l[1]}</button>`).join('')}</div><div class="a-card tnum" style="overflow-x:auto;background:var(--a-card-pure);"><table style="width:100%;border-collapse:collapse;font-size:11.5px;"><thead><tr style="border-bottom:1px solid var(--a-border);color:var(--a-muted);"><th style="text-align:left;padding:8px;">Konu</th><th>20</th><th>22</th><th>24</th><th>26</th><th>Verim</th></tr></thead><tbody>${[['✓ Paragraf',[18,17,19,18],'4.4'],['Problemler',[10,11,10,12],'3.1'],['✓ Osmanlı Kültür',[3,4,3,4],'3.6'],['Yer Şekilleri',[4,3,4,3],'3.4']].map(r=>`<tr style="border-bottom:1px solid var(--a-border);"><td style="padding:8px;font-weight:700;">${r[0]}</td>${r[1].map(v=>`<td style="text-align:center;padding:5px;"><span style="padding:2px 6px;border-radius:5px;background:${v>=10?'var(--a-primary)':'var(--a-primary-soft)'};color:${v>=10?'var(--a-on-primary)':'var(--a-on-primary-soft)'};font-weight:700;">${v}</span></td>`).join('')}<td style="text-align:center;font-weight:800;color:var(--a-primary);">${r[2]}</td></tr>`).join('')}</tbody></table></div></div>`) },
+
+  /* SOR (22) */
+  { id:'SOR-01', group:'SOR', name:'Soru (Nordic Pratik)', access:'Rol Duyarlı', protected:false, diff:'Saç teli ayrılmış metrik şeridi, sade Konu Soruları kartı ve 2×2 minimal araç ızgarası.', links:['SOR-02','SOR-06','SOR-17','SOR-08','SOR-14','SOR-11','SOR-18','SOR-21','CAL-18'],
+    render:()=>shell(`${appBar('Soru',{eyebrow:'PRATİK · REKABET · DENEME',bell:true,large:true})}<div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div class="a-card tnum" style="padding:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--a-card-pure);"><div><strong style="font-size:17px;">34</strong><div style="font-size:10.5px;color:var(--a-muted);">Bugün</div></div><div style="border-left:1px solid var(--a-border);border-right:1px solid var(--a-border);"><strong style="font-size:17px;color:var(--a-primary);">14</strong><div style="font-size:10.5px;color:var(--a-muted);">Tekrar</div></div><div><strong style="font-size:17px;color:var(--a-success);">86,5</strong><div style="font-size:10.5px;color:var(--a-muted);">Son Net</div></div></div>
+      <div onclick="go('SOR-02')" class="a-hero" style="padding:15px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;"><div><strong style="font-size:15.5px;">Konu Soruları</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">54 konu · 10'ar soruluk testler</div></div><span class="a-btn a-btn-primary a-btn-sm">Çöz →</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        ${[['SOR-06','reels','Soru Reels','Kaydırarak çöz'],['SOR-17','replay','Yanlışlarım','14 tekrar hazır'],['SOR-08','trophy','Günün Yarışması','20 soru · 10 dk'],['SOR-14','swords','Canlı Düello','1340 Elo · 1v1']].map(c=>`<div onclick="go('${c[0]}')" class="a-card" style="padding:12px;cursor:pointer;background:var(--a-card-pure);"><span style="color:var(--a-primary);">${ico(c[1],18)}</span><div style="font-size:13.5px;font-weight:800;margin-top:7px;">${c[2]}</div><div style="font-size:11px;color:var(--a-muted);">${c[3]}</div></div>`).join('')}
+      </div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${row({icon:'doc',title:'Ders Denemeleri',sub:'Süreli branş denemeleri',to:'SOR-11'})}<div class="a-div"></div>
+        ${row({icon:'chart',title:'Denemelerim',sub:'9 kayıt · Son: 86,5 net',to:'SOR-18'})}<div class="a-div"></div>
+        ${row({icon:'spark',title:'Deneme Analizi',sub:'En çok net getirecek konular',to:'SOR-21'})}
+      </div></div>`,{tab:'soru'}) },
+  { id:'SOR-02', group:'SOR', name:'Konu Soruları: Seçim', access:'Rol Duyarlı', protected:false, diff:'Sade ders sekmeleri ve halka başarı oranlı konu satırları.', links:['SOR-01','SOR-02b'],
+    render:()=>shell(`${appBar('Konu Soruları',{back:'SOR-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:6px;overflow-x:auto;" class="hide-sb">${badge('Vatandaşlık ✓','primary')}${badge('Tarih','muted')}${badge('Coğrafya','muted')}${badge('Türkçe','muted')}</div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['Temel Hukuk',82],['1982 Anayasası ve Yasama',74],['Yürütme ve Yargı',61],['İdare Hukuku',0]].map((t,i)=>`${i?'<div class="a-div-full"></div>':''}<div class="a-row" onclick="go('SOR-02b')">${ring(t[1],38,'var(--a-primary)',t[1]?t[1]+'%':'—')}<div style="flex:1;font-size:13.5px;font-weight:700;">${t[0]}</div>${ico('chevR',15)}</div>`).join('')}</div></div>`) },
+  { id:'SOR-02b', group:'SOR', name:'Konu Testleri', access:'Rol Duyarlı', protected:false, diff:'10\'ar soruluk minimal test ızgarası.', links:['SOR-02','SOR-03'],
+    render:()=>shell(`${appBar('1982 Anayasası · Testler',{back:'SOR-02'})}<div style="padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:9px;">${[1,2,3,4,5,6].map(n=>{const l=STATE.role!=='premium'&&n>1;return`<div onclick="go('${l?'ODE-01':'SOR-03'}')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);opacity:${l?.65:1};"><div style="display:flex;justify-content:space-between;margin-bottom:7px;"><strong>Test ${n}</strong>${l?ico('lock',14):n<=2?badge('8/10','success'):badge('10 soru','muted')}</div>${pbar(n<=2?80:0,'var(--a-primary)',3.5)}</div>`;}).join('')}</div>`) },
+  { id:'SOR-03', group:'SOR', name:'Soru Çözme', access:'Rol Duyarlı', protected:true, diff:'Porselen okuma zemininde etkileşimli A–E şıkları.', links:['SOR-02b','SOR-04','SOR-05','ORT-02'],
+    render:()=>shell(`<div style="padding:10px 16px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;align-items:center;gap:10px;"><button onclick="go('SOR-02b')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button><div style="flex:1;">${pbar(60,'var(--a-primary)',4)}</div><span class="tnum" style="font-size:12px;font-weight:700;">6/10</span><button onclick="go('ORT-02')" style="background:none;border:0;color:var(--a-muted);cursor:pointer;">${ico('flag',16)}</button></div><div style="font-size:15px;font-weight:700;line-height:1.55;padding:6px 2px;">1982 Anayasası md. 76'ya göre aşağıdakilerden hangisi milletvekili seçilme şartı <u>değildir</u>?</div>${[['A','18 yaşını doldurmuş olmak'],['B','En az lise mezunu olmak'],['C','Kısıtlı olmamak'],['D','Kamu hizmetinden yasaklı olmamak'],['E','Askerlikle ilişiği bulunmamak']].map(o=>{let c='';if(STATE.quizChecked){if(o[0]==='B')c='correct';else if(o[0]===STATE.quizSelected)c='wrong';}else if(o[0]===STATE.quizSelected)c='selected';return`<div onclick="STATE.quizSelected='${o[0]}';renderPhone()" class="a-opt ${c}" style="align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;font-weight:600;flex:1;">${o[1]}</span></div>`;}).join('')}${!STATE.quizChecked?`<button onclick="STATE.quizChecked=true;renderPhone()" class="a-btn a-btn-primary" style="width:100%;">Kontrol Et</button>`:`<div style="display:flex;gap:8px;"><button onclick="go('SOR-04')" class="a-btn a-btn-outline" style="flex:1;">Çözüm</button><button onclick="STATE.quizChecked=false;go('SOR-05')" class="a-btn a-btn-primary" style="flex:1;">Sonraki →</button></div>`}</div>`) },
+  { id:'SOR-04', group:'SOR', name:'Çözüm & Neden Yanlış?', access:'Ücretsiz / Premium', protected:true, diff:'Sade doğru/yanlış karşılaştırması ve nota doğrudan geçiş.', links:['SOR-03','CAL-04','SOR-05'],
+    render:()=>shell(`${appBar('Çözüm',{back:'SOR-03'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-opt correct"><div class="a-opt-letter">B</div><span style="flex:1;font-size:13px;font-weight:700;">En az lise mezunu olmak</span>${badge('Doğru','success','check')}</div><div class="a-card" style="padding:14px;background:var(--a-card-pure);font-size:13px;line-height:1.55;">Anayasa md. 76 uyarınca en az <strong>ilkokul mezunu</strong> olmak yeterlidir.</div><div onclick="go('CAL-04')" class="a-card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><span>Notta bu konuyu aç (Sf. 4)</span>${ico('chevR',15)}</div><button onclick="go('SOR-05')" class="a-btn a-btn-primary" style="width:100%;">Özeti Gör</button></div>`) },
+  { id:'SOR-05', group:'SOR', name:'Test Sonu Özeti', access:'Ücretsiz / Premium', protected:false, diff:'Ferah başarı halkası ve konu delta bildirimi.', links:['SOR-04','SOR-02b'],
+    render:()=>shell(`${appBar('Test Özeti',{back:'SOR-02b'})}<div style="padding:16px;display:flex;flex-direction:column;gap:12px;text-align:center;"><div class="a-hero" style="padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px;">${ring(80,76,'var(--a-success)','8/10')}<strong>1982 Anayasası · Test 2</strong><span style="font-size:12px;color:var(--a-success);font-weight:700;">Konu başarın +%6 arttı</span></div><button onclick="go('SOR-04')" class="a-btn a-btn-outline" style="width:100%;">Yanlışları İncele (2)</button><button onclick="go('SOR-02b')" class="a-btn a-btn-primary" style="width:100%;">Sıradaki Test</button></div>`) },
+  { id:'SOR-06', group:'SOR', name:'Soru Reels', access:'Rol Duyarlı', protected:true, diff:'Yalın kaydırılabilir soru kartı ve ince kota çizgisi.', links:['SOR-01','SOR-07'],
+    render:()=>shell(`<div style="padding:10px 16px;min-height:730px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;align-items:center;gap:10px;"><button onclick="go('SOR-01')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('back',18)}</button><div style="flex:1;">${pbar(25,'var(--a-primary)',3.5)}</div><button onclick="go('SOR-07')" class="a-btn a-btn-outline a-btn-sm">Filtre</button></div><div class="a-card" style="padding:16px;flex:1;background:var(--a-card-pure);display:flex;flex-direction:column;justify-content:space-between;"><div>${badge('Tarih · İnkılap','primary')}<p style="font-size:15px;font-weight:700;margin:10px 0 12px;line-height:1.5;">"Hattı müdafaa yoktur, sathı müdafaa vardır" sözü hangi savaşta söylenmiştir?</p><div style="display:flex;flex-direction:column;gap:7px;">${[['A','I. İnönü',''],['B','Kütahya-Eskişehir',''],['C','Sakarya Meydan Muharebesi','correct'],['D','Büyük Taarruz','']].map(o=>`<div class="a-opt ${o[2]}" style="padding:9px 11px;align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;font-weight:600;">${o[1]}</span></div>`).join('')}</div></div><div style="text-align:center;font-size:11.5px;color:var(--a-muted);">↑ Yukarı kaydır</div></div></div>`) },
+  { id:'SOR-07', group:'SOR', name:'Reels Filtresi', access:'Ücretsiz / Premium', protected:false, diff:'Minimal çip seçici.', links:['SOR-06'],
+    render:()=>shell(`${appBar('Reels Filtresi',{back:'SOR-06'})}<div style="padding:16px;display:flex;flex-direction:column;gap:14px;"><div style="display:flex;flex-wrap:wrap;gap:7px;">${badge('Tarih ✓','primary')}${badge('Coğrafya ✓','primary')}${badge('Vatandaşlık','muted')}${badge('Türkçe','muted')}${badge('Matematik','muted')}</div><button onclick="go('SOR-06')" class="a-btn a-btn-primary" style="width:100%;">Uygula</button></div>`) },
+  { id:'SOR-08', group:'SOR', name:'Günlük Yarışma: Giriş', access:'Ücretsiz / Premium', protected:false, diff:'Açık mavi metrik kartlı sakin yarışma daveti.', links:['SOR-01','SOR-09','SOR-10'],
+    render:()=>shell(`${appBar('Günün Yarışması',{back:'SOR-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:18px;text-align:center;">${badge('13 ARALIK · CANLI','primary')}<div style="font-size:22px;font-weight:800;margin-top:8px;">20 Soru · 10 Dakika</div><div style="font-size:12.5px;color:var(--a-muted);margin-top:4px;">1.842 aday katıldı · @kpss_pusula</div></div><button onclick="go('SOR-09')" class="a-btn a-btn-primary" style="width:100%;">Başla →</button><button onclick="go('SOR-10')" class="a-btn a-btn-outline" style="width:100%;">Sıralamayı Gör</button></div>`) },
+  { id:'SOR-09', group:'SOR', name:'Günlük Yarışma: Çözme', access:'Ücretsiz / Premium', protected:true, diff:'Süre odaklı dikkatsiz sınav ekranı.', links:['SOR-08','SOR-10'],
+    render:()=>shell(`<div style="padding:10px 16px;display:flex;flex-direction:column;gap:11px;"><div style="display:flex;justify-content:space-between;align-items:center;"><button onclick="go('SOR-08')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button>${badge('07:42','primary','clock')}<span class="tnum" style="font-size:12px;font-weight:700;">9/20</span></div>${pbar(45,'var(--a-primary)',4)}<div style="font-size:14.5px;font-weight:700;padding:8px 0;">Türkiye sınırları içinde doğup dışarıda denize dökülen akarsu hangisidir?</div>${[['A','Kızılırmak',0],['B','Aras Nehri',1],['C','Susurluk',0],['D','B. Menderes',0],['E','Seyhan',0]].map(o=>`<div class="a-opt ${o[2]?'selected':''}" style="align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;">${o[1]}</span></div>`).join('')}<button onclick="go('SOR-10')" class="a-btn a-btn-primary" style="width:100%;">Gönder</button></div>`) },
+  { id:'SOR-10', group:'SOR', name:'Günlük Yarışma: Sonuç', access:'Ücretsiz / Premium', protected:false, diff:'Temiz ilk 100 sıralama listesi.', links:['SOR-08','SOR-04'],
+    render:()=>shell(`${appBar('Yarışma Sonucu',{back:'SOR-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:16px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;color:var(--a-muted);">ANLIK SIRAN</div><div class="tnum" style="font-size:30px;font-weight:800;color:var(--a-primary);">#42</div><div style="font-size:12px;color:var(--a-muted);">17/20 · 06:18</div></div><button onclick="go('SOR-04')" class="a-btn a-btn-outline a-btn-sm">Çözümler</button></div><div class="a-card tnum" style="overflow:hidden;background:var(--a-card-pure);">${[[1,'ankara_06','20/20',0],[2,'ege_pusula','20/20',0],[42,'kpss_pusula (Sen)','17/20',1]].map((r,i)=>`${i?'<div class="a-div-full"></div>':''}<div style="padding:11px 14px;display:flex;gap:10px;background:${r[3]?'var(--a-primary-soft)':'transparent'};font-size:13px;"><strong style="width:28px;">#${r[0]}</strong><span style="flex:1;font-weight:${r[3]?800:600};">${r[1]}</span><strong>${r[2]}</strong></div>`).join('')}</div></div>`) },
+  { id:'SOR-11', group:'SOR', name:'Ders Denemeleri', access:'Ücretsiz / Premium', protected:false, diff:'Branş sekmeli sade deneme kataloğu.', links:['SOR-01','SOR-12'],
+    render:()=>shell(`${appBar('Ders Denemeleri',{back:'SOR-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:6px;">${badge('Tarih ✓','primary')}${badge('Coğrafya','muted')}${badge('Vatandaşlık','muted')}</div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['Tarih Denemesi #1','23,5 net · Bitti','success',true],['Tarih Denemesi #2','14/27 · Devam et','warning',false],['Tarih Denemesi #3','27 soru · 25 dk','muted',false]].map((d,i)=>`${i?'<div class="a-div-full"></div>':''}${row({icon:'doc',title:d[0],sub:d[1],badgeHtml:badge(d[1].split('·')[0],d[2]),lock:STATE.role!=='premium'&&!d[3],to:'SOR-12'})}`).join('')}</div></div>`) },
+  { id:'SOR-12', group:'SOR', name:'Ders Denemesi: Çözme', access:'Ücretsiz / Premium', protected:true, diff:'Soru haritalı yalın deneme arayüzü.', links:['SOR-11','SOR-13'],
+    render:()=>shell(`<div style="padding:10px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;justify-content:space-between;align-items:center;"><button onclick="go('SOR-11')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button><strong>Tarih #2</strong><span class="tnum" style="font-size:12px;font-weight:700;">16:48</span></div><div style="display:flex;gap:5px;overflow-x:auto;" class="hide-sb tnum">${[1,2,3,4,5,6,7,8].map(n=>`<div style="min-width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:${n===5?'var(--a-primary)':'var(--a-well)'};color:${n===5?'#fff':'var(--a-muted)'};">${n}</div>`).join('')}</div><div style="font-size:14px;font-weight:700;padding:8px 0;">İlk Batı tarzı askeri ıslahatlar hangi dönemde başladı?</div>${[['A','Duraklama',0],['B','Gerileme / Lale Devri',1],['C','Tanzimat',0],['D','Meşrutiyet',0]].map(o=>`<div class="a-opt ${o[2]?'selected':''}" style="align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;">${o[1]}</span></div>`).join('')}<button onclick="go('SOR-13')" class="a-btn a-btn-primary" style="width:100%;">Bitir</button></div>`) },
+  { id:'SOR-13', group:'SOR', name:'Ders Denemesi: Sonuç', access:'Ücretsiz / Premium', protected:false, diff:'Net + konu kırılımı.', links:['SOR-11','SOR-21'],
+    render:()=>shell(`${appBar('Deneme Sonucu',{back:'SOR-11'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:18px;text-align:center;"><div style="font-size:11px;color:var(--a-muted);">TOPLAM NET</div><div class="tnum" style="font-size:38px;font-weight:800;color:var(--a-primary);">21,75</div><div style="font-size:12px;color:var(--a-muted);">23D · 5Y · 0B</div></div><button onclick="go('SOR-21')" class="a-btn a-btn-primary" style="width:100%;">Deneme Analizine Git</button></div>`) },
+  { id:'SOR-14', group:'SOR', name:'Düello: Lobi', access:'Ücretsiz / Premium', protected:false, diff:'Sade Elo metrik kartı ve eşleşme aksiyonu.', links:['SOR-01','SOR-15'],
+    render:()=>shell(`${appBar('Canlı Düello',{back:'SOR-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:20px;text-align:center;">${badge('ALTIN LİG','primary')}<div class="tnum" style="font-size:40px;font-weight:800;color:var(--a-primary);margin-top:6px;">1340</div><div style="font-size:12px;color:var(--a-muted);">18G · 4B · 9M · Günlük hak: 27/30</div></div><button onclick="go('SOR-15')" class="a-btn a-btn-primary" style="width:100%;">Rakip Bul</button></div>`) },
+  { id:'SOR-15', group:'SOR', name:'Düello: Oyun', access:'Ücretsiz / Premium', protected:true, diff:'Çizgisiz minimal iki taraflı skor çubuğu.', links:['SOR-14','SOR-16'],
+    render:()=>shell(`<div style="padding:10px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card tnum" style="padding:12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--a-card-pure);"><div><div style="font-size:11px;color:var(--a-primary);font-weight:700;">@kpss_pusula</div><strong style="font-size:20px;">6</strong></div>${badge('14s','primary')}<div style="text-align:right;"><div style="font-size:11px;color:var(--a-error);font-weight:700;">@izmir_35</div><strong style="font-size:20px;">5</strong></div></div><div style="font-size:14px;font-weight:700;padding:8px 0;">Kanunları Anayasa'ya aykırılık gerekçesiyle iptal davası açma yetkisi kime aittir?</div>${[['A','Cumhurbaşkanı','correct'],['B','Yargıtay Başsavcısı',''],['C','TBMM Başkanı','']].map(o=>`<div onclick="go('SOR-16')" class="a-opt ${o[2]}" style="align-items:center;"><div class="a-opt-letter">${o[0]}</div><span style="font-size:13px;">${o[1]}</span></div>`).join('')}</div>`) },
+  { id:'SOR-16', group:'SOR', name:'Düello: Sonuç', access:'Ücretsiz / Premium', protected:false, diff:'Net galibiyet ve +18 Elo özeti.', links:['SOR-14','SOR-04'],
+    render:()=>shell(`${appBar('Maç Sonucu',{back:'SOR-14'})}<div style="padding:16px;display:flex;flex-direction:column;gap:12px;text-align:center;"><div class="a-hero" style="padding:20px;">${badge('KAZANDIN · +18 ELO','success')}<div class="tnum" style="font-size:36px;font-weight:800;color:var(--a-primary);margin-top:8px;">8 — 6</div><div style="font-size:12px;color:var(--a-muted);">1358 Elo · Süre: 01:48</div></div><button onclick="go('SOR-04')" class="a-btn a-btn-outline" style="width:100%;">Çözümleri İncele</button><button onclick="go('SOR-14')" class="a-btn a-btn-primary" style="width:100%;">Yeni Rakip</button></div>`) },
+  { id:'SOR-17', group:'SOR', name:'Yanlışlarım & Tekrar', access:'Rol Duyarlı', protected:false, diff:'Ferah tekrar sayacı ve konu bazlı birikim listesi.', links:['SOR-01','SOR-03','ODE-01'],
+    render:()=>shell(`${appBar('Yanlışlarım ve Tekrar',{back:'SOR-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;">${STATE.role!=='premium'?lockBanner('14 yanlış birikti · Premium ile aç'):`<div class="a-hero" style="padding:16px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:11px;color:var(--a-primary);font-weight:700;">BUGÜN TEKRAR</div><div class="tnum" style="font-size:28px;font-weight:800;color:var(--a-primary);">14 Öğe</div></div><button onclick="go('SOR-03')" class="a-btn a-btn-primary a-btn-sm">Başla →</button></div>`}<div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${row({icon:'gavel',title:'1982 Anayasası (6 yanlış)',sub:'Notu tekrar gözden geçir',badgeHtml:badge('Uyarı','warning'),to:'SOR-03'})}<div class="a-div"></div>${row({icon:'map',title:'Harita: Dağlar (3 yanlış)',sub:'Dilsiz harita tekrarı',to:'CAL-09'})}</div></div>`) },
+  { id:'SOR-18', group:'SOR', name:'Denemelerim', access:'Rol Duyarlı', protected:false, diff:'Sade kobalt çizgi grafiği ve net geçmiş listesi.', links:['SOR-01','SOR-19','SOR-20','SOR-21'],
+    render:()=>shell(`${appBar('Denemelerim',{back:'SOR-01',rightHtml:`<button onclick="go('SOR-19')" class="a-btn a-btn-primary a-btn-sm">+ Ekle</button>`})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><div><div style="font-size:10.5px;color:var(--a-muted);">SON 5 ORTALAMA</div><strong class="tnum" style="font-size:22px;color:var(--a-primary);">82,4 net</strong></div>${badge('+4,8 net','success')}</div><svg viewBox="0 0 300 90" style="width:100%;height:auto;"><path d="M10,72 L70,62 L130,54 L190,40 L250,28 L290,18" fill="none" stroke="var(--a-primary)" stroke-width="2.5" stroke-linecap="round"/><circle cx="290" cy="18" r="4.5" fill="var(--a-primary)"/></svg></div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[['Pegem TG-4','12 Ara · 86,50 net'],['Benim Hocam #3','4 Ara · 83,25 net'],['Yediiklim TG-2','24 Kas · 79,00 net']].map((e,i)=>`${i?'<div class="a-div-full"></div>':''}${row({icon:'doc',title:e[0],sub:e[1],to:'SOR-20'})}`).join('')}</div></div>`) },
+  { id:'SOR-19', group:'SOR', name:'Deneme Ekle', access:'Üye', protected:false, diff:'Üstte canlı net/puan özeti ve temiz ders satırları.', links:['SOR-18'],
+    render:()=>shell(`${appBar('Deneme Ekle',{back:'SOR-18'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-hero tnum" style="padding:14px;display:flex;justify-content:space-between;"><div><div style="font-size:10.5px;color:var(--a-muted);">NET</div><strong style="font-size:24px;color:var(--a-primary);">86,50</strong></div><div style="text-align:right;"><div style="font-size:10.5px;color:var(--a-muted);">TAHMİNİ P3</div><strong style="font-size:24px;">88,42</strong></div></div><div class="a-card tnum" style="padding:13px;background:var(--a-card-pure);display:flex;flex-direction:column;gap:8px;font-size:12.5px;">${[['Türkçe','24D · 4Y','23,0'],['Matematik','22D · 3Y','21,25'],['Tarih','21D · 4Y','20,0'],['Coğrafya','14D · 2Y','13,5'],['Vatandaşlık','10D · 5Y','8,75']].map(s=>`<div style="display:flex;justify-content:space-between;"><strong>${s[0]}</strong><span style="color:var(--a-muted);">${s[1]}</span><strong style="color:var(--a-primary);">${s[2]}</strong></div>`).join('')}</div><button onclick="go('SOR-18')" class="a-btn a-btn-primary" style="width:100%;">Kaydet</button></div>`) },
+  { id:'SOR-20', group:'SOR', name:'Deneme Ayrıntısı', access:'Üye', protected:false, diff:'Temiz ders kırılım tablosu.', links:['SOR-18','SOR-21'],
+    render:()=>shell(`${appBar('Pegem TG-4',{eyebrow:'12 ARALIK 2026',back:'SOR-18'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero tnum" style="padding:16px;display:flex;justify-content:space-between;"><div><div style="font-size:11px;color:var(--a-muted);">TOPLAM NET</div><strong style="font-size:26px;color:var(--a-primary);">86,50</strong></div><div style="text-align:right;"><div style="font-size:11px;color:var(--a-muted);">P3 TAHMİNİ</div><strong style="font-size:26px;">88,42</strong></div></div><button onclick="go('SOR-21')" class="a-btn a-btn-primary" style="width:100%;">Konu Analizine Git</button></div>`) },
+  { id:'SOR-21', group:'SOR', name:'Deneme Analizi', access:'Rol Duyarlı', protected:false, diff:'Sol çizgili ROI öncelik kartları.', links:['SOR-01','CAL-04','SOR-03'],
+    render:()=>shell(`${appBar('Deneme Analizi',{back:'SOR-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;">${[['Problemler','+3,4 net','Son 30 soruda %42'],['1982 Anayasası','+1,8 net','Son 25 soruda %56'],['Türkiye\'nin İklimi','+1,4 net','Harita hataları']].map(c=>`<div class="a-card" style="padding:13px;border-left:3px solid var(--a-primary);background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;"><strong>${c[0]}</strong>${badge(c[1],'primary')}</div><div style="font-size:11.5px;color:var(--a-muted);margin:3px 0 8px;">${c[2]}</div><div style="display:flex;gap:7px;"><button onclick="go('CAL-04')" class="a-btn a-btn-soft a-btn-sm" style="flex:1;">Not</button><button onclick="go('SOR-03')" class="a-btn a-btn-outline a-btn-sm" style="flex:1;">Soru</button></div></div>`).join('')}</div>`) },
+
+  /* ATA (13) */
+  { id:'ATA-01', group:'ATA', name:'Atama (Nordic Kariyer)', access:'Rol Duyarlı', protected:false, diff:'Saf porselen KPSS puan kartı (38px kobalt rakam) ve temiz atama araçları.', links:['ATA-08','ATA-07','ATA-02','ATA-05','ATA-06','ATA-10','ATA-11'],
+    render:()=>shell(`${appBar('Atama',{eyebrow:'PUAN · İLAN · TERCİH',bell:true,large:true})}<div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div class="a-hero" style="padding:18px;">
+        <div style="display:flex;justify-content:space-between;"><span style="font-size:11px;font-weight:700;color:var(--a-primary);">KPSS LİSANS · P3</span>${badge('2024','muted')}</div>
+        <div class="tnum" style="font-size:38px;font-weight:800;letter-spacing:-0.03em;color:var(--a-primary);margin-top:4px;">${STATE.role==='guest'?'Puanını Gir':'89,42510'}</div>
+        <div style="font-size:12px;color:var(--a-muted);margin-top:2px;">4431 İşletme · 4421 Ekonomi</div>
+        <button onclick="go('ATA-08')" class="a-btn a-btn-primary" style="width:100%;margin-top:14px;">Puanımla Nereye Atanırım? →</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        <div onclick="go('ATA-05')" class="a-card" style="padding:12px;cursor:pointer;background:var(--a-card-pure);"><div class="tnum" style="font-size:22px;font-weight:800;color:var(--a-success);">6</div><div style="font-size:13px;font-weight:700;">Sana Uygun</div><div style="font-size:11px;color:var(--a-muted);">Kanıtlı eşleşme</div></div>
+        <div onclick="go('ATA-06')" class="a-card" style="padding:12px;cursor:pointer;background:var(--a-card-pure);"><div class="tnum" style="font-size:22px;font-weight:800;color:var(--a-primary);">4</div><div style="font-size:13px;font-weight:700;">Kaydettiklerim</div><div style="font-size:11px;color:var(--a-muted);">Hatırlatıcılı</div></div>
+      </div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${row({icon:'work',title:'Tüm İlanlar',sub:'68 aktif kamu ve akademik ilan',to:'ATA-02'})}<div class="a-div"></div>
+        ${row({icon:'calc',title:'Puan Hesapla',sub:'GY/GK netlerinle tahmini puan',to:'ATA-07'})}<div class="a-div"></div>
+        ${row({icon:'drag',title:'Tercih Listem',sub:'KPSS 2026/2 · 12 kadro',badgeHtml:badge('Aktif','primary'),to:'ATA-10'})}<div class="a-div"></div>
+        ${row({icon:'doc',title:'Başvurularım',sub:'3 başvuru takipte',to:'ATA-11'})}
+      </div></div>`,{tab:'atama'}) },
+  { id:'ATA-02', group:'ATA', name:'İlanlar v2', access:'Herkes', protected:false, diff:'Çizgi altı sekmeli 3 akış (Yeni / Sana Özel / Akademik) ve sade pozisyon çipleri.', links:['ATA-01','ATA-03','ATA-04','ATA-05'],
+    render:()=>shell(`${appBar('İlanlar',{back:'ATA-01',rightHtml:`<button onclick="go('ATA-03')" class="a-btn a-btn-outline a-btn-sm">Filtre</button>`})}<div style="padding:0 16px 20px;display:flex;flex-direction:column;gap:11px;"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--a-border);font-size:12px;font-weight:700;"><div style="text-align:center;padding:10px 2px;border-bottom:2px solid var(--a-primary);color:var(--a-primary);">Yeni İlanlar</div><div onclick="go('ATA-05')" style="text-align:center;padding:10px 2px;color:var(--a-muted);cursor:pointer;">Sana Özel (6)</div><div style="text-align:center;padding:10px 2px;color:var(--a-muted);">Akademik</div></div>${[['T.C. Sağlık Bakanlığı','2.450 Sözleşmeli Personel (4/B)','Son: 22 Ara · 81 İl','Büro Personeli ✓'],['Hazine ve Maliye Bak.','150 Uzman Yardımcısı','Son: 19 Ara · Ankara','Uzman Yrd. (P3) ✓'],['TCDD Taşımacılık','84 Mühendis ve Memur','Son: 26 Ara · 12 İl','İşletme Memuru ✓']].map(j=>`<div onclick="go('ATA-04')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);"><div style="font-size:11px;font-weight:800;color:var(--a-primary);">${j[0]}</div><div style="font-size:14px;font-weight:800;margin-top:2px;">${j[1]}</div><div style="font-size:11.5px;color:var(--a-muted);margin:4px 0 8px;">${j[2]}</div>${badge(j[3],'success')}</div>`).join('')}</div>`) },
+  { id:'ATA-03', group:'ATA', name:'İlan Filtresi v2', access:'Herkes', protected:false, diff:'Akordeon sayılı filtre alt sayfası.', links:['ATA-02'],
+    render:()=>shell(MINI_BG(),{overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 16px 20px;"><div class="a-sheet-handle"></div><div style="display:flex;justify-content:space-between;padding:8px 0 10px;border-bottom:1px solid var(--a-border);"><strong>Filtrele</strong><span onclick="go('ATA-02')" style="color:var(--a-primary);font-size:12px;font-weight:700;cursor:pointer;">Temizle</span></div><div style="padding:12px 0;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;flex-wrap:wrap;gap:6px;">${badge('Lisans (38) ✓','primary')}${badge('KPSS P3 (29) ✓','primary')}${badge('YDS Şartsız (41)','success')}</div><div class="a-card" style="padding:11px;font-size:12.5px;display:flex;justify-content:space-between;"><span>İl · Bölüm · İstihdam Türü</span>${ico('chevR',15)}</div></div><button onclick="go('ATA-02')" class="a-btn a-btn-primary" style="width:100%;">29 İlanı Göster</button></div></div>`}) },
+  { id:'ATA-04', group:'ATA', name:'İlan Ayrıntısı v2', access:'Rol Duyarlı', protected:false, diff:'"Senin Durumun" kanıtlı şart kartı, kaynak alıntısı ve 2A süreç takvimi.', links:['ATA-02','ATA-04b','ATA-11b'],
+    render:()=>shell(`${appBar('İlan Ayrıntısı',{back:'ATA-02'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;"><span style="font-size:11px;font-weight:800;color:var(--a-primary);">T.C. SAĞLIK BAKANLIĞI</span>${badge('9 gün','primary')}</div><div style="font-size:16px;font-weight:800;margin-top:4px;">2.450 Sözleşmeli Personel Alımı</div></div><div class="a-card" style="padding:13px;border-left:3px solid var(--a-success);background:var(--a-card-pure);display:flex;flex-direction:column;gap:6px;font-size:12.5px;"><div style="display:flex;justify-content:space-between;"><strong>Senin Durumun · Büro</strong>${badge('Uygunsun','success','check')}</div><div>✓ 4431 İşletme · ✓ P3 (89,4 ≥ 70) · ! 657 md.48</div><div style="font-size:11px;color:var(--a-muted);background:var(--a-well);padding:7px 9px;border-radius:7px;">Kaynak (Sf. 3): "İşletme, İktisat mezunları P3 ≥ 70..."</div></div><button onclick="go('ATA-04b')" class="a-btn a-btn-outline" style="width:100%;">İlanın Tamamı (HTML + PDF)</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button onclick="go('ATA-11b')" class="a-btn a-btn-soft">Başvurdum</button><button class="a-btn a-btn-primary">Resmî İlana Git</button></div></div>`) },
+  { id:'ATA-04b', group:'ATA', name:'İlanın Tamamı (HTML & PDF)', access:'Herkes', protected:false, diff:'Sade beyaz metin okuyucu ve PDF bağlantısı.', links:['ATA-04'],
+    render:()=>shell(`${appBar('İlanın Tamamı',{back:'ATA-04',rightHtml:badge('PDF','primary')})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);font-size:13px;line-height:1.6;"><strong>1. Başvuru Şartları</strong><p style="margin-top:6px;">2024 KPSS P3 puan türünden <mark style="background:var(--a-primary-soft);color:var(--a-on-primary-soft);padding:1px 4px;border-radius:4px;">en az 70 puan</mark> almış olmak gereklidir.</p></div><button class="a-btn a-btn-outline" style="width:100%;">Orijinal PDF Belgesini Aç</button></div>`) },
+  { id:'ATA-05', group:'ATA', name:'Sana Uygun İlanlar', access:'Rol Duyarlı', protected:false, diff:'Uygunsun / Neredeyse / Eksik sekmeleri ve yeşil şeritli eşleşmeler.', links:['ATA-02','ATA-04','PRF-08'],
+    render:()=>shell(`${appBar('Sana Özel İlanlar',{back:'ATA-01',rightHtml:`<button onclick="go('PRF-08')" class="a-btn a-btn-soft a-btn-sm">Profilim</button>`})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${badge('Uygunsun (6) ✓','primary')}${badge('Neredeyse (4)','muted')}${badge('Eksik (3)','muted')}</div><div onclick="go('ATA-04')" class="a-card" style="padding:13px;border-left:3px solid var(--a-success);background:var(--a-card-pure);cursor:pointer;"><strong>T.C. Sağlık Bakanlığı · Büro Personeli</strong><div style="font-size:12px;color:var(--a-success);margin-top:3px;">Bölüm ✓ · P3 (89,4 ≥ 70) ✓</div></div>${STATE.role!=='premium'?lockBanner('Kalan 4 ilan Premium\'da'):''}</div>`) },
+  { id:'ATA-06', group:'ATA', name:'Kaydettiklerim', access:'Ücretsiz / Premium', protected:false, diff:'Hatırlatıcı tarihli kayıtlı ilan listesi.', links:['ATA-01','ATA-04'],
+    render:()=>shell(`${appBar('Kaydettiklerim',{back:'ATA-01'})}<div style="padding:12px 16px;"><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${row({icon:'bookmark',title:'T.C. Sağlık Bakanlığı',sub:'Hatırlatıcı: 20 Ara & 22 Ara',badgeHtml:badge('9 gün','primary'),to:'ATA-04'})}<div class="a-div"></div>${row({icon:'bookmark',title:'TCDD Taşımacılık',sub:'Hatırlatıcı: 24 Ara & 26 Ara',badgeHtml:badge('13 gün','muted'),to:'ATA-04'})}</div></div>`) },
+  { id:'ATA-07', group:'ATA', name:'Puan Hesapla', access:'Herkes', protected:false, diff:'Canlı etkileşimli +/- adımlayıcılar ve anlık kobalt puan göstergesi.', links:['ATA-01','ATA-08','SOR-19'],
+    render:()=>{const gy=STATE.puanGYd-STATE.puanGYy*.25,gk=STATE.puanGKd-STATE.puanGKy*.25,sc=Math.min(100,52.4+gy*.42+gk*.41).toFixed(3).replace('.',',');return shell(`${appBar('Puan Hesapla',{back:'ATA-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-hero tnum" style="padding:16px;display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:10.5px;color:var(--a-muted);">TAHMİNİ P3</div><strong style="font-size:32px;color:var(--a-primary);">${sc}</strong></div><div style="text-align:right;"><div style="font-size:10.5px;color:var(--a-muted);">NET</div><strong style="font-size:20px;">${(gy+gk).toFixed(2).replace('.',',')}</strong></div></div><div class="a-card tnum" style="padding:13px;background:var(--a-card-pure);display:flex;flex-direction:column;gap:9px;"><div style="display:flex;justify-content:space-between;align-items:center;"><span>GY Doğru</span><div style="display:flex;gap:8px;align-items:center;"><button onclick="STATE.puanGYd=Math.max(0,STATE.puanGYd-1);renderPhone()" class="a-btn a-btn-outline a-btn-sm" style="width:32px;padding:0;">−</button><strong>${STATE.puanGYd}</strong><button onclick="STATE.puanGYd=Math.min(52,STATE.puanGYd+1);renderPhone()" class="a-btn a-btn-outline a-btn-sm" style="width:32px;padding:0;">+</button></div></div><div style="display:flex;justify-content:space-between;align-items:center;"><span>GK Doğru</span><div style="display:flex;gap:8px;align-items:center;"><button onclick="STATE.puanGKd=Math.max(0,STATE.puanGKd-1);renderPhone()" class="a-btn a-btn-outline a-btn-sm" style="width:32px;padding:0;">−</button><strong>${STATE.puanGKd}</strong><button onclick="STATE.puanGKd=Math.min(50,STATE.puanGKd+1);renderPhone()" class="a-btn a-btn-outline a-btn-sm" style="width:32px;padding:0;">+</button></div></div></div><button onclick="go('SOR-19')" class="a-btn a-btn-primary" style="width:100%;">Deneme Olarak Kaydet</button></div>`);} },
+  { id:'ATA-08', group:'ATA', name:'Puanımla Nereye', access:'Ücretsiz / Premium', protected:false, diff:'Taban farkı rozetli kadro arama listesi.', links:['ATA-01','ATA-09'],
+    render:()=>shell(`${appBar('Puanımla Nereye',{eyebrow:'89,425 · 4431 İŞLETME',back:'ATA-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:9px;">${[['DHMİ · Memur (Ankara)','Taban 87,12','+2,30','success'],['Ticaret Bak. · VHKİ (İzmir)','Taban 88,65','+0,77','warning'],['TKGM · Bilg. İşl. (Bursa)','Taban 86,40','+3,02','success']].map(k=>`<div onclick="go('ATA-09')" class="a-card" style="padding:13px;cursor:pointer;background:var(--a-card-pure);display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:13.5px;">${k[0]}</strong><div style="font-size:11.5px;color:var(--a-muted);">${k[1]}</div></div>${badge(k[2],k[3])}</div>`).join('')}</div>`) },
+  { id:'ATA-09', group:'ATA', name:'Kadro Ayrıntısı', access:'Ücretsiz / Premium', protected:false, diff:'Yıllık taban geçmişi ve "Şansım ne?" göstergesi.', links:['ATA-08','ATA-10'],
+    render:()=>shell(`${appBar('DHMİ · Memur',{eyebrow:'ANKARA · P3',back:'ATA-08'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:13px;border-left:3px solid var(--a-success);background:var(--a-card-pure);"><strong style="color:var(--a-success);">Şansım: Yüksek (+2,30 puan)</strong><div style="font-size:12px;color:var(--a-muted);margin-top:2px;">Son 3 dönemde kontenjan istikrarlı.</div></div><div class="a-card tnum" style="padding:13px;background:var(--a-card-pure);font-size:12.5px;">${[['2024/2','87,124','12 kişi'],['2024/1','87,890','8 kişi'],['2023/2','86,512','15 kişi']].map((r,i)=>`<div style="display:flex;justify-content:space-between;padding:7px 0;${i?'border-top:1px solid var(--a-border);':''}"><strong>${r[0]}</strong><strong style="color:var(--a-primary);">${r[1]}</strong><span style="color:var(--a-muted);">${r[2]}</span></div>`).join('')}</div><button onclick="go('ATA-10')" class="a-btn a-btn-primary" style="width:100%;">Tercih Listeme Ekle</button></div>`) },
+  { id:'ATA-10', group:'ATA', name:'Tercih Listem', access:'Ücretsiz / Premium', protected:false, diff:'Sürükle-bırak tutamaçlı sade tercih sıralaması.', links:['ATA-01','ATA-09'],
+    render:()=>shell(`${appBar('Tercih Listem',{eyebrow:'KPSS 2026/2 · 12 TERCİH',back:'ATA-01'})}<div style="padding:12px 16px;"><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${[[1,'DHMİ · Ankara','87,12'],[2,'Ticaret Bak. · İzmir','88,65'],[3,'TKGM · Bursa','86,40']].map((t,i)=>`${i?'<div class="a-div-full"></div>':''}<div class="a-row" onclick="go('ATA-09')">${ico('drag',15)}<strong class="tnum" style="color:var(--a-primary);width:20px;">${t[0]}</strong><span style="flex:1;font-size:13px;font-weight:700;">${t[1]}</span><span class="tnum" style="font-size:12px;color:var(--a-muted);">${t[2]}</span></div>`).join('')}</div></div>`) },
+  { id:'ATA-11', group:'ATA', name:'Başvurularım', access:'Ücretsiz / Premium', protected:false, diff:'Sonraki adım ve kurum duyurusu takipli liste.', links:['ATA-01','ATA-04','ATA-11b'],
+    render:()=>shell(`${appBar('Başvurularım',{back:'ATA-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-card" style="padding:13px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;"><strong>Sağlık Bakanlığı · Büro</strong>${badge('Yeni Duyuru','primary')}</div><div style="font-size:12px;color:var(--a-muted);margin:4px 0 9px;">Sonraki adım: Evrak inceleme sonucu</div><div style="display:flex;gap:7px;"><button onclick="go('ATA-04')" class="a-btn a-btn-soft a-btn-sm" style="flex:1;">İlan</button><button onclick="go('ATA-11b')" class="a-btn a-btn-outline a-btn-sm">Not Ekle</button></div></div></div>`) },
+  { id:'ATA-11b', group:'ATA', name:'Başvuru Düzenle', access:'Premium', protected:false, diff:'Temiz tarih ve not alt sayfası.', links:['ATA-11'],
+    render:()=>shell(MINI_BG(),{overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 16px 20px;"><div class="a-sheet-handle"></div><strong style="font-size:15.5px;margin-top:8px;">Başvuruyu Düzenle</strong><div style="margin:10px 0;padding:10px;border-radius:10px;background:var(--a-well);font-size:12.5px;">Tarih: 12 Aralık 2026 · Kariyer Kapısı #88412</div><button onclick="go('ATA-11')" class="a-btn a-btn-primary" style="width:100%;">Kaydet</button></div></div>`}) },
+
+  /* PRF (9) */
+  { id:'PRF-01', group:'PRF', name:'Profil (Nordic)', access:'Rol Duyarlı', protected:false, diff:'Sadeleştirilmiş hesap başlığı, ince çizgili menü grupları ve 4/5 İlan Profilim halkası.', links:['PRF-02','PRF-08','PRF-03','PRF-04','PRF-05','PRF-06','PRF-07','AYR-01'],
+    render:()=>shell(`${appBar('Profil',{eyebrow:'HESAP & TERCİHLER',bell:true,large:true})}<div style="padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px;">
+      <div class="a-card" style="padding:14px;background:var(--a-card-pure);display:flex;align-items:center;gap:12px;"><div style="width:46px;height:46px;border-radius:13px;background:var(--a-primary);color:var(--a-on-primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;">K</div><div style="flex:1;"><strong style="font-size:15px;">@kpss_pusula</strong><div style="font-size:12px;color:var(--a-muted);">Lisans 2026 · 89,425 P3</div></div><button onclick="go('PRF-02')" class="a-btn a-btn-outline a-btn-sm">Düzenle</button></div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${row({icon:'crown',color:'var(--a-premium)',soft:'var(--a-premium-soft)',title:STATE.role==='premium'?'Premium Aktif':'Premium\'a Geç',sub:STATE.role==='premium'?'6 Aylık Plan · 12 Haz 2027':'7 gün ücretsiz dene',to:STATE.role==='premium'?'PRF-05':'ODE-01'})}<div class="a-div"></div>
+        ${row({icon:'badge',title:'İlan Profilim',sub:'%80 tamamlandı · YDS eksik',badgeHtml:badge('4/5','success'),to:'PRF-08'})}<div class="a-div"></div>
+        ${row({icon:'chart',title:'İstatistikler',sub:'%79,4 genel başarı · 9s 40d odak',to:'PRF-03'})}<div class="a-div"></div>
+        ${row({icon:'gift',title:'Arkadaşını Getir',sub:'14 gün ödül bakiyen hazır',to:'PRF-04'})}
+      </div>
+      <div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">
+        ${row({icon:'settings',title:'Ayarlar',sub:'Tema, Mavi & Beyaz dahil 6 palet',to:'AYR-01'})}<div class="a-div"></div>
+        ${row({icon:'support',title:'Destek ve Yardım',sub:'SSS ve canlı talep',to:'PRF-06'})}<div class="a-div"></div>
+        ${row({icon:'info',title:'Hakkında',sub:'v0.2.0 · Yasal & lisanslar',to:'PRF-07'})}
+      </div></div>`,{tab:'profil'}) },
+  { id:'PRF-02', group:'PRF', name:'Profili Düzenle', access:'Üye', protected:false, diff:'Sade form grupları.', links:['PRF-01','PRF-08','ORT-06'],
+    render:()=>shell(`${appBar('Profili Düzenle',{back:'PRF-01',rightHtml:`<button onclick="go('PRF-01')" class="a-btn a-btn-primary a-btn-sm">Kaydet</button>`})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-card" style="padding:13px;background:var(--a-card-pure);display:flex;flex-direction:column;gap:10px;font-size:13px;"><div style="display:flex;justify-content:space-between;"><span style="color:var(--a-muted);">Takma ad</span><strong>@kpss_pusula</strong></div><div class="a-div-full"></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--a-muted);">Düzey &amp; Yıl</span><strong>Lisans · 2026</strong></div><div class="a-div-full"></div><div style="display:flex;justify-content:space-between;"><span style="color:var(--a-muted);">Puan (P3)</span><strong class="tnum">89,42510</strong></div></div></div>`) },
+  { id:'PRF-03', group:'PRF', name:'İstatistikler', access:'Ücretsiz / Premium', protected:false, diff:'5 ders halkası ve haftalık soru çubukları.', links:['PRF-01'],
+    render:()=>shell(`${appBar('İstatistikler',{back:'PRF-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;">${[['TÜR',84],['MAT',71],['TAR',79],['COĞ',88],['VAT',76]].map(d=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;">${ring(d[1],44,'var(--a-primary)')}<span style="font-size:10px;color:var(--a-muted);font-weight:700;">${d[0]}</span></div>`).join('')}</div></div>`) },
+  { id:'PRF-04', group:'PRF', name:'Arkadaşını Getir', access:'Üye', protected:false, diff:'Kopyalanabilir kod kartı ve 42 günlük ödül çubuğu.', links:['PRF-01'],
+    render:()=>shell(`${appBar('Arkadaşını Getir',{back:'PRF-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div class="a-hero" style="padding:18px;text-align:center;"><div style="font-size:11px;color:var(--a-muted);">DAVET KODUN</div><div class="tnum" style="font-size:28px;font-weight:900;letter-spacing:.12em;color:var(--a-primary);margin:6px 0;">ATN8K42P</div><button class="a-btn a-btn-primary a-btn-sm">Linki Paylaş</button></div><div class="a-card" style="padding:13px;background:var(--a-card-pure);font-size:12.5px;"><strong>14 / 42 gün</strong> kazanıldı · 2 arkadaş katıldı</div></div>`) },
+  { id:'PRF-05', group:'PRF', name:'Abonelik Yönetimi', access:'Üye', protected:false, diff:'Şeffaf aktif plan ve mağaza bağlantısı.', links:['PRF-01','ODE-01'],
+    render:()=>shell(`${appBar('Aboneliğim',{back:'PRF-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:15px;background:var(--a-premium-soft);border-color:var(--a-premium-border);">${badge('AKTİF PREMİUM','premium','crown')}<div style="font-size:18px;font-weight:800;margin-top:8px;">6 Aylık Plan</div><div style="font-size:12px;margin-top:3px;">Yenileme: 12 Haziran 2027 · Google Play</div></div><button class="a-btn a-btn-outline" style="width:100%;">Google Play'de Yönet</button></div>`) },
+  { id:'PRF-06', group:'PRF', name:'Destek ve Yardım', access:'Herkes', protected:false, diff:'Sade SSS ve destek talepleri.', links:['PRF-01','PRF-06b'],
+    render:()=>shell(`${appBar('Destek ve Yardım',{back:'PRF-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;"><button onclick="go('PRF-06b')" class="a-btn a-btn-primary" style="width:100%;">Geliştiriciye Ulaş (Yeni Talep)</button><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${row({icon:'support',title:'Talep #412 · Yanıtlandı',sub:'İlan bölüm eşleşmesi güncellendi',badgeHtml:badge('Açık','success'),to:'PRF-06b'})}</div></div>`) },
+  { id:'PRF-06b', group:'PRF', name:'Destek Sohbeti', access:'Üye', protected:false, diff:'Minimal metin sohbet baloncukları.', links:['PRF-06'],
+    render:()=>shell(`${appBar('Talep #412',{back:'PRF-06',rightHtml:`<button class="a-btn a-btn-soft a-btn-sm">Çözüldü</button>`})}<div style="padding:14px;display:flex;flex-direction:column;gap:10px;"><div style="align-self:flex-end;max-width:80%;padding:10px 12px;border-radius:12px;background:var(--a-primary);color:var(--a-on-primary);font-size:12.5px;">4421 Ekonomi kodu da ilanda geçiyor.</div><div style="align-self:flex-start;max-width:85%;padding:10px 12px;border-radius:12px;border:1px solid var(--a-border);background:var(--a-card-pure);font-size:12.5px;">Doğruladık ve ekledik, teşekkürler!</div></div>`) },
+  { id:'PRF-07', group:'PRF', name:'Hakkında', access:'Herkes', protected:false, diff:'Minimal sürüm ve yasal bağlantılar.', links:['PRF-01','AYR-04'],
+    render:()=>shell(`${appBar('Hakkında',{back:'PRF-01'})}<div style="padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;">${logoMark(52)}<strong>Atanırsın v0.2.0</strong><span style="font-size:12px;color:var(--a-muted);">KPSS Çalışma ve Atama Yardımcısı</span><button onclick="go('AYR-04')" class="a-btn a-btn-outline" style="width:100%;margin-top:8px;">Yasal Metinler</button></div>`) },
+  { id:'PRF-08', group:'PRF', name:'İlan Profilim (v2)', access:'Üye', protected:false, diff:'5 akordeon bölüm ve bölüm başına kayıt.', links:['PRF-01','ATA-05'],
+    render:()=>shell(`${appBar('İlan Profilim',{eyebrow:'%80 TAMAM',back:'PRF-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:9px;">${[['Öğrenim','4431 İşletme · Tamam','success'],['Sınavlar','2024 KPSS P3 · 89,425','success'],['Ehliyet','B Sınıfı','success'],['Sertifikalar','Bilgisayar İşletmenliği','success'],['Kişisel','Eksik: Boy','warning']].map(s=>`<div class="a-card" style="padding:12px 14px;background:var(--a-card-pure);display:flex;justify-content:space-between;align-items:center;"><div><strong style="font-size:13.5px;">${s[0]}</strong><div style="font-size:11.5px;color:var(--a-muted);">${s[1]}</div></div>${badge(s[2]==='success'?'Tamam':'Eksik',s[2])}</div>`).join('')}</div>`) },
+
+  /* ODE (3) */
+  { id:'ODE-01', group:'ODE', name:'Ödeme Duvarı', access:'Üye', protected:false, diff:'Buz beyazı şeffaf plan kartları, sıfır karanlık manipülasyon.', links:['ODE-02','ODE-03'],
+    render:()=>shell(`<div style="padding:12px 16px 22px;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;justify-content:space-between;align-items:center;">${badge('ATANIRSIN PREMİUM','premium','crown')}<button onclick="go('BUG-01')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('close',19)}</button></div><div style="font-size:21px;font-weight:800;letter-spacing:-0.025em;">Tüm Notlar, Sorular ve Canlı İlan Eşleşmesi</div><div class="a-opt selected" style="align-items:center;"><div style="flex:1;"><strong>Aylık · 7 Gün Ücretsiz</strong><div style="font-size:11.5px;color:var(--a-muted);">İstediğin zaman iptal et</div></div><strong class="tnum" style="font-size:17px;">₺149</strong></div><div class="a-opt" style="align-items:center;"><div style="flex:1;"><strong>6 Aylık Plan</strong> ${badge('%22 avantaj','success')}<div style="font-size:11.5px;color:var(--a-muted);">Aylık ₺116,50</div></div><strong class="tnum" style="font-size:17px;">₺699</strong></div><button onclick="go('ODE-02')" class="a-btn a-btn-primary" style="width:100%;">7 Gün Ücretsiz Başlat</button><div style="text-align:center;font-size:11.5px;color:var(--a-muted);" onclick="go('ODE-03')">Satın almayı geri yükle</div></div>`) },
+  { id:'ODE-02', group:'ODE', name:'Premium Açıldı', access:'Üye', protected:false, diff:'Zarif minimal onay sayfası.', links:['BUG-01'],
+    render:()=>shell(`<div style="min-height:730px;display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center;gap:14px;"><div style="margin:0 auto;color:var(--a-success);">${ico('checkCircle',48)}</div><div style="font-size:21px;font-weight:800;">Premium Aktif Edildi</div><p style="font-size:13px;color:var(--a-muted);">Tüm içerikler ve canlı ilan eşleştirmeleri açıldı.</p><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Devam Et</button></div>`) },
+  { id:'ODE-03', group:'ODE', name:'Satın Alma: Beklemede', access:'Üye', protected:false, diff:'Sakin bekleme bilgilendirmesi.', links:['ODE-01'],
+    render:()=>shell(`${appBar('İşlem Durumu',{back:'ODE-01'})}<div style="padding:24px;text-align:center;display:flex;flex-direction:column;gap:14px;"><div style="margin:0 auto;color:var(--a-warning);">${ico('clock',40)}</div><strong>Ödeme Onayı Bekleniyor</strong><p style="font-size:13px;color:var(--a-muted);">Google Play onayı tamamlanınca otomatik açılır.</p><button onclick="go('ODE-01')" class="a-btn a-btn-outline" style="width:100%;">Durumu Yenile</button></div>`) },
+
+  /* AYR (6) */
+  { id:'AYR-01', group:'AYR', name:'Ayarlar', access:'Rol Duyarlı', protected:false, diff:'Canlı Mavi & Beyaz + 5 palet seçicisi ve Açık/Koyu/OLED anahtarı.', links:['PRF-01','AYR-02','AYR-03','AYR-04','AYR-05','AYR-06'],
+    render:()=>shell(`${appBar('Ayarlar',{back:'PRF-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:13px;background:var(--a-card-pure);display:flex;flex-direction:column;gap:10px;"><div style="font-size:12px;font-weight:800;">Tema &amp; 6 Renk Paleti</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${[['light','Açık'],['dark','Koyu'],['oled','OLED']].map(t=>`<button onclick="setTheme('${t[0]}')" class="a-btn ${STATE.theme===t[0]?'a-btn-primary':'a-btn-outline'} a-btn-sm">${t[1]}</button>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">${PALETTES.map(p=>`<button onclick="setPalette('${p.id}')" style="padding:6px;border-radius:8px;border:1.5px solid ${STATE.palette===p.id?'var(--a-primary)':'var(--a-border)'};background:var(--a-bg);font-size:11px;font-weight:700;color:var(--a-ink);cursor:pointer;">${p.name}</button>`).join('')}</div></div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${row({icon:'bell',title:'Bildirim Ayarları',to:'AYR-02'})}<div class="a-div"></div>${row({icon:'phone',title:'Cihaz ve Oturum',to:'AYR-03'})}<div class="a-div"></div>${row({icon:'gavel',title:'Yasal Metinler',to:'AYR-04'})}<div class="a-div"></div>${row({icon:'logout',title:'Çıkış Yap',to:'AYR-06'})}<div class="a-div"></div>${row({icon:'trash',color:'var(--a-error)',soft:'var(--a-error-soft)',title:'Hesabımı Sil',to:'AYR-05'})}</div></div>`) },
+  { id:'AYR-02', group:'AYR', name:'Bildirim Ayarları', access:'Üye', protected:false, diff:'Sessiz saat ve tür anahtarları.', links:['AYR-01'],
+    render:()=>shell(`${appBar('Bildirim Ayarları',{back:'AYR-01'})}<div style="padding:12px 16px;"><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${['Sessiz Saatler (23:00–08:00)','Sana Uygun İlan (Anlık)','Başvuru Duyuruları','Tekrar Zamanı','Günlük Yarışma'].map((t,i)=>`${i?'<div class="a-div-full"></div>':''}<div style="padding:12px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;"><span>${t}</span>${badge('Açık','primary')}</div>`).join('')}</div></div>`) },
+  { id:'AYR-03', group:'AYR', name:'Cihaz ve Oturum', access:'Üye', protected:false, diff:'Tek cihaz durumu ve 30 günlük taşıma kuralı.', links:['AYR-01'],
+    render:()=>shell(`${appBar('Cihaz ve Oturum',{back:'AYR-01'})}<div style="padding:14px 16px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);display:flex;justify-content:space-between;align-items:center;"><div><strong>Bu Cihaz</strong><div style="font-size:12px;color:var(--a-muted);">Aktif · Sınır: 1 cihaz</div></div>${badge('Doğrulandı','success')}</div></div>`) },
+  { id:'AYR-04', group:'AYR', name:'Yasal Metinler', access:'Herkes', protected:false, diff:'Çevrimdışı gömülü hukuk okuyucusu.', links:['AYR-01'],
+    render:()=>shell(`${appBar('Yasal Metinler',{back:'AYR-01'})}<div style="padding:12px 16px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);font-size:13px;line-height:1.6;"><strong>KVKK Aydınlatma Metni</strong><p style="color:var(--a-muted);margin-top:6px;">Verilerin AB (Frankfurt) sunucularında şifreli tutulur ve üçüncü taraflarla paylaşılmaz.</p></div></div>`) },
+  { id:'AYR-05', group:'AYR', name:'Hesabımı Sil', access:'Üye', protected:false, diff:'30 gün uyarısı, veri indir ve OTP onayı.', links:['AYR-01','GIR-02'],
+    render:()=>shell(`${appBar('Hesabımı Sil',{back:'AYR-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;"><div class="a-card" style="padding:13px;border-left:3px solid var(--a-error);background:var(--a-error-soft);font-size:12.5px;">30 gün içinde geri alınabilir; sonrasında kalıcı silinir.</div><button class="a-btn a-btn-outline" style="width:100%;">Önce Verilerimi İndir (JSON)</button><button onclick="go('GIR-02')" class="a-btn" style="width:100%;background:var(--a-error);color:#fff;">Silme Talebini Onayla</button></div>`) },
+  { id:'AYR-06', group:'AYR', name:'Çıkış Yap', access:'Üye', protected:false, diff:'Bekleyen kayıt kontrollü onay alt sayfası.', links:['AYR-01','GIR-02'],
+    render:()=>shell(MINI_BG(),{overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 18px 22px;"><div class="a-sheet-handle"></div><strong style="font-size:16px;margin-top:8px;">Çıkış Yap</strong><p style="font-size:12.5px;color:var(--a-muted);margin:6px 0 14px;">Tüm kayıtların eşitlendi (0 bekleyen).</p><div style="display:flex;gap:8px;"><button onclick="go('AYR-01')" class="a-btn a-btn-outline" style="flex:1;">Vazgeç</button><button onclick="go('GIR-02')" class="a-btn" style="flex:1;background:var(--a-error);color:#fff;">Çıkış</button></div></div></div>`}) },
+
+  /* ORT (6) */
+  { id:'ORT-01', group:'ORT', name:'Bildirim Merkezi', access:'Üye', protected:false, diff:'6 segmentli minimal bildirim listesi.', links:['BUG-01','AYR-02','ATA-04'],
+    render:()=>shell(`${appBar('Bildirimler',{back:'BUG-01',rightHtml:`<button onclick="go('AYR-02')" style="background:none;border:0;color:var(--a-ink);cursor:pointer;">${ico('settings',17)}</button>`})}<div style="padding:10px 16px;display:flex;flex-direction:column;gap:10px;"><div style="display:flex;gap:6px;overflow-x:auto;" class="hide-sb">${badge('Tümü (4) ✓','primary')}${badge('İlanlar','muted')}${badge('Çalışma','muted')}${badge('Destek','muted')}</div><div class="a-card" style="overflow:hidden;background:var(--a-card-pure);">${row({icon:'work',color:'var(--a-success)',soft:'var(--a-success-soft)',title:'Yeni İlan: Sağlık Bakanlığı',sub:'Büro Personeli · 14 dk önce',to:'ATA-04'})}<div class="a-div"></div>${row({icon:'replay',title:'14 tekrar zamanı geldi',sub:'9 soru · 3 harita · 2 kronoloji',to:'SOR-17'})}</div></div>`) },
+  { id:'ORT-02', group:'ORT', name:'Hata Bildir', access:'Üye', protected:false, diff:'Sade hata türü seçici alt sayfa.', links:['SOR-03'],
+    render:()=>shell(MINI_BG(),{overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 16px 20px;"><div class="a-sheet-handle"></div><strong style="font-size:16px;margin-top:8px;">Hata Bildir</strong><div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;">${badge('Yanlış cevap ✓','primary')}${badge('Yazım','muted')}${badge('Görsel','muted')}</div><button onclick="go('SOR-03')" class="a-btn a-btn-primary" style="width:100%;">Gönder</button></div></div>`}) },
+  { id:'ORT-04', group:'ORT', name:'İnternet Yok & Ortak Haller', access:'Herkes', protected:false, diff:'İnce çevrimdışı bant ve sakin iskelet yükleme.', links:['BUG-01'],
+    render:()=>shell(`<div style="background:var(--a-warning-soft);color:var(--a-warning);padding:8px 14px;font-size:11.5px;font-weight:700;display:flex;gap:7px;">${ico('wifiOff',14)}İnternet yok · Verilerin yerel kaydediliyor.</div><div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;"><div class="a-card" style="padding:14px;background:var(--a-card-pure);"><div style="height:12px;width:60%;border-radius:6px;background:var(--a-well);margin-bottom:8px;"></div><div style="height:10px;width:85%;border-radius:6px;background:var(--a-well);"></div></div></div>`) },
+  { id:'ORT-05', group:'ORT', name:'Hesap Aç Çağrısı', access:'Misafir', protected:false, diff:'K45 bilgilendirmeli sade alt sayfa.', links:['GIR-02'],
+    render:()=>shell(MINI_BG(),{tab:'bugun',overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 18px 22px;"><div class="a-sheet-handle"></div><strong style="font-size:17px;margin-top:8px;">Bu Özellik İçin Hesap Aç</strong><p style="font-size:12.5px;color:var(--a-muted);margin:6px 0 12px;">Misafir verileri yeni hesaba taşınmaz.</p><button onclick="go('GIR-02')" class="a-btn a-btn-primary" style="width:100%;">Google veya E-posta ile Devam</button></div></div>`}) },
+  { id:'ORT-06', group:'ORT', name:'Takma Ad Belirle', access:'Üye', protected:false, diff:'Canlı uygunluk onaylı alt sayfa.', links:['SOR-08'],
+    render:()=>shell(MINI_BG(),{overlay:`<div class="a-sheet-scrim"><div class="a-sheet" style="padding:0 18px 22px;"><div class="a-sheet-handle"></div><strong style="font-size:16.5px;margin-top:8px;">Takma Adını Seç</strong><div style="margin:12px 0;padding:11px;border-radius:10px;border:1.5px solid var(--a-success);display:flex;justify-content:space-between;"><strong>@kpss_pusula</strong>${badge('Uygun','success')}</div><button onclick="go('SOR-08')" class="a-btn a-btn-primary" style="width:100%;">Kaydet</button></div></div>`}) },
+  { id:'ORT-07', group:'ORT', name:'Cihaz Güvenlik Engeli', access:'Premium Korumalı', protected:true, diff:'Play Integrity engel bilgilendirmesi.', links:['PRF-06','BUG-01'],
+    render:()=>shell(`${appBar('Güvenlik Kontrolü',{back:'BUG-01'})}<div style="padding:24px;text-align:center;display:flex;flex-direction:column;gap:14px;"><div style="margin:0 auto;color:var(--a-error);">${ico('shield',40)}</div><strong>Korumalı İçerik Açılamıyor</strong><p style="font-size:13px;color:var(--a-muted);">Play Integrity doğrulanamadığı için şifreli içerikler kilitli.</p><button onclick="go('BUG-01')" class="a-btn a-btn-primary" style="width:100%;">Bugün'e Dön</button></div>`) },
+
+  /* DIS (3) */
+  { id:'DIS-01', group:'DIS', name:'Ana Ekran Widgetları', access:'Herkes', protected:false, diff:'Keskin kobalt 2×2 ve 4×2 ana ekran sayaçları.', links:['BUG-01'],
+    render:()=>shell(`${appBar('Ana Ekran Widgetları',{back:'BUG-01'})}<div style="padding:14px 16px;display:flex;flex-direction:column;gap:12px;"><div onclick="go('BUG-01')" style="padding:16px;border-radius:16px;background:#175CD3;color:#fff;display:flex;justify-content:space-between;align-items:center;cursor:pointer;"><div class="tnum" style="font-size:34px;font-weight:800;">186 <span style="font-size:13px;">gün</span></div><div style="text-align:right;font-size:12px;"><strong>KPSS Lisans 2026</strong><div>6 Eylül Pazar</div></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div style="padding:14px;border-radius:16px;background:#175CD3;color:#fff;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;"><span style="font-size:10.5px;opacity:.8;">KPSS 2026</span><div class="tnum" style="font-size:34px;font-weight:800;">186</div><span style="font-size:10.5px;">gün kaldı</span></div><div style="padding:14px;border-radius:16px;background:#0F172A;color:#fff;aspect-ratio:1/1;display:flex;flex-direction:column;justify-content:space-between;"><span style="font-size:10.5px;opacity:.8;">SINAV GÜNÜ</span><strong style="font-size:14px;">Başarılar!</strong><span style="font-size:10.5px;color:#7AB0FF;">Atanırsın</span></div></div></div>`) },
+  { id:'DIS-02', group:'DIS', name:'Bildirim Kartları', access:'Üye', protected:false, diff:'Sade kilit ekranı bildirim önizlemeleri.', links:['ORT-01'],
+    render:()=>shell(`${appBar('Bildirim Önizlemesi',{back:'ORT-01'})}<div style="padding:12px 16px;display:flex;flex-direction:column;gap:9px;">${[['Sana Uygun Yeni İlan','Sağlık Bakanlığı · Büro Personeli','şimdi'],['Tekrar Zamanı','14 yanlışını 6 dakikada tazele','12 dk']].map(n=>`<div class="a-card" style="padding:12px;background:var(--a-card-pure);"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--a-muted);"><span>Atanırsın</span><span>${n[2]}</span></div><strong style="font-size:13px;">${n[0]}</strong><div style="font-size:12px;color:var(--a-muted);">${n[1]}</div></div>`).join('')}</div>`) },
+  { id:'DIS-03', group:'DIS', name:'Davet Linki Önizlemesi', access:'Herkes', protected:false, diff:'Paylaşım kartı.', links:['GIR-01'],
+    render:()=>shell(`${appBar('Davet Linki',{back:'PRF-04'})}<div style="padding:14px 16px;"><div class="a-hero" style="padding:20px;text-align:center;">${logoMark(46)}<div style="font-size:18px;font-weight:800;margin-top:10px;">Atanırsın'a Davet Edildin</div><div style="font-size:12px;color:var(--a-muted);margin:4px 0 10px;">atanirsin.com/davet/ATN8K42P</div><button onclick="go('GIR-01')" class="a-btn a-btn-primary a-btn-sm">Uygulamayı Aç</button></div></div>`) },
+];
+
+/* STUDIO ENGINE */
+const SCREEN_MAP = Object.fromEntries(SCREENS.map(s=>[s.id,s]));
+function go(id){if(!SCREEN_MAP[id])return;STATE.screenId=id;STATE.quizChecked=false;if(STATE.view!=='proto')setStudioView('proto');else{renderPhone();renderInspector();highlightSidebarItem();}}
+function goPrev(){const i=SCREENS.findIndex(s=>s.id===STATE.screenId);go(SCREENS[(i-1+SCREENS.length)%SCREENS.length].id);}
+function goNext(){const i=SCREENS.findIndex(s=>s.id===STATE.screenId);go(SCREENS[(i+1)%SCREENS.length].id);}
+function setTheme(t){STATE.theme=t;syncControls();applySurfaceProps();if(STATE.view==='proto')renderPhone();if(STATE.view==='gallery')renderGallery();if(STATE.view==='system')renderDesignSystem();}
+function setPalette(p){STATE.palette=p;syncControls();applySurfaceProps();if(STATE.view==='proto')renderPhone();if(STATE.view==='gallery')renderGallery();if(STATE.view==='system')renderDesignSystem();}
+function setRole(r){STATE.role=r;syncControls();if(STATE.view==='proto'){renderPhone();renderInspector();}if(STATE.view==='gallery')renderGallery();}
+function setScale(sc){STATE.scale=sc;syncControls();applySurfaceProps();}
+function applySurfaceProps(){document.querySelectorAll('.app-surface').forEach(el=>{el.setAttribute('data-theme',STATE.theme);el.setAttribute('data-palette',STATE.palette);el.classList.toggle('app-scale-lg',STATE.scale==='lg');});}
+function setStudioView(v){STATE.view=v;['proto','gallery','system'].forEach(k=>{document.getElementById('view-'+k).classList.toggle('hidden',k!==v);document.getElementById('tab-'+k).className=k===v?'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)]':'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-[var(--muted-foreground)]';});if(v==='proto'){renderSidebar();renderPhone();renderInspector();}if(v==='gallery'){renderGalleryTabs();renderGallery();}if(v==='system')renderDesignSystem();}
+function syncControls(){
+  document.querySelectorAll('[data-ctrl-theme]').forEach(b=>b.className=b.getAttribute('data-ctrl-theme')===STATE.theme?'px-2 py-1 rounded-md font-bold bg-[var(--primary)] text-[var(--primary-foreground)]':'px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)]');
+  document.querySelectorAll('[data-ctrl-role]').forEach(b=>b.className=b.getAttribute('data-ctrl-role')===STATE.role?'px-2 py-1 rounded-md font-bold bg-[var(--primary)] text-[var(--primary-foreground)]':'px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)]');
+  document.querySelectorAll('[data-ctrl-scale]').forEach(b=>b.className=b.getAttribute('data-ctrl-scale')===STATE.scale?'px-2 py-1 rounded-md font-bold bg-[var(--primary)] text-[var(--primary-foreground)]':'px-2 py-1 rounded-md font-semibold text-[var(--muted-foreground)]');
+  document.getElementById('palette-strip').innerHTML=PALETTES.map(p=>`<button onclick="setPalette('${p.id}')" title="${p.name}: ${p.desc}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-semibold ${STATE.palette===p.id?'border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)]':'border-transparent text-[var(--muted-foreground)]'}"><span style="width:12px;height:12px;border-radius:99px;border:1px solid rgba(0,0,0,0.18);background:linear-gradient(135deg,${p.p} 50%,${p.a} 50%);display:inline-block;"></span><span class="hidden sm:inline">${p.name}</span></button>`).join('');
+}
+function renderSidebar(){
+  const c=Object.fromEntries(GROUPS.map(g=>[g.id,SCREENS.filter(s=>s.group===g.id).length]));
+  document.getElementById('proto-group-pills').innerHTML=[{id:'ALL',name:'Tümü',c:SCREENS.length},...GROUPS.map(g=>({id:g.id,name:g.id,c:c[g.id]}))].map(g=>`<button onclick="STATE.sidebarGroup='${g.id}';renderSidebar()" class="px-2 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${STATE.sidebarGroup===g.id?'bg-[var(--primary)] text-[var(--primary-foreground)]':'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]'}">${g.name} (${g.c})</button>`).join('');
+  const q=(document.getElementById('proto-search').value||'').toLocaleLowerCase('tr-TR').trim();
+  const list=SCREENS.filter(s=>(STATE.sidebarGroup==='ALL'||s.group===STATE.sidebarGroup)&&(!q||(s.id+' '+s.name).toLocaleLowerCase('tr-TR').includes(q)));
+  document.getElementById('proto-screen-list').innerHTML=list.map(s=>`<button data-sid="${s.id}" onclick="go('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2 ${s.id===STATE.screenId?'bg-[var(--primary)] text-[var(--primary-foreground)]':'hover:bg-[var(--background)] text-[var(--foreground)]'}"><span class="font-mono text-xs font-bold shrink-0" style="width:54px;">${s.id}</span><span class="text-xs font-semibold truncate flex-1">${s.name}</span>${s.protected?'<span class="text-xs">🛡</span>':''}</button>`).join('');
+}
+function highlightSidebarItem(){document.querySelectorAll('#proto-screen-list [data-sid]').forEach(el=>{const a=el.getAttribute('data-sid')===STATE.screenId;el.className=`w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2 ${a?'bg-[var(--primary)] text-[var(--primary-foreground)]':'hover:bg-[var(--background)] text-[var(--foreground)]'}`;});}
+function renderPhone(){const s=SCREEN_MAP[STATE.screenId];const r=document.getElementById('phone-root');r.setAttribute('data-theme',STATE.theme);r.setAttribute('data-palette',STATE.palette);r.classList.toggle('app-scale-lg',STATE.scale==='lg');r.innerHTML=s.render();document.getElementById('proto-counter').textContent=`${SCREENS.findIndex(x=>x.id===STATE.screenId)+1} / ${SCREENS.length} · E-${s.id}`;}
+function renderInspector(){
+  const s=SCREEN_MAP[STATE.screenId];
+  document.getElementById('proto-inspector').innerHTML=`<div class="space-y-1.5"><div class="flex justify-between"><span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">E-${s.id}</span><span class="text-xs text-[var(--muted-foreground)]">Tasarım ${DESIGN_META.num}</span></div><h2 class="text-base font-bold">${s.name}</h2><div class="flex gap-1.5 pt-1"><span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${s.access}</span>${s.protected?'<span class="text-xs px-2 py-0.5 rounded border border-[var(--border)]">🛡 Korumalı</span>':''}</div></div><div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1"><div class="text-xs font-bold text-[var(--muted-foreground)]">${DESIGN_META.name} Farkı</div><p class="text-xs leading-relaxed">${s.diff}</p></div><div class="space-y-2"><div class="text-xs font-bold text-[var(--muted-foreground)]">Bağlı Ekranlar</div><div class="flex flex-wrap gap-1.5">${s.links.map(l=>`<button onclick="go('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--background)] border border-[var(--border)]">${l}</button>`).join('')}</div></div>`;
+}
+function renderGalleryTabs(){document.getElementById('gallery-group-tabs').innerHTML=[{id:'ALL',name:`Tümü (${SCREENS.length})`},...GROUPS.map(g=>({id:g.id,name:`${g.name} (${SCREENS.filter(s=>s.group===g.id).length})`}))].map(g=>`<button onclick="STATE.galleryGroup='${g.id}';renderGalleryTabs();renderGallery()" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap border ${STATE.galleryGroup===g.id?'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent':'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)]'}">${g.name}</button>`).join('');}
+function renderGallery(){const q=(document.getElementById('gallery-search').value||'').toLocaleLowerCase('tr-TR').trim();const list=SCREENS.filter(s=>(STATE.galleryGroup==='ALL'||s.group===STATE.galleryGroup)&&(!q||(s.id+' '+s.name).toLocaleLowerCase('tr-TR').includes(q)));document.getElementById('gallery-grid').innerHTML=list.map(s=>`<div onclick="go('${s.id}')" class="gallery-card cursor-pointer flex flex-col items-center gap-2 w-[225px]"><div class="gallery-thumb-box"><div class="gallery-scaler app-surface ${STATE.scale==='lg'?'app-scale-lg':''}" data-theme="${STATE.theme}" data-palette="${STATE.palette}">${s.render()}</div></div><div class="w-full px-1"><div class="font-mono text-xs font-bold text-[var(--muted-foreground)]">${s.id}</div><div class="text-xs font-bold truncate">${s.name}</div></div></div>`).join('');}
+function renderDesignSystem(){
+  document.getElementById('view-system').innerHTML=`<div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-5 space-y-3"><div class="text-xs font-bold uppercase text-[var(--primary)]">Tasarım ${DESIGN_META.num} · ${DESIGN_META.name}</div><h3 class="text-base font-bold">${DESIGN_META.compareTitle}</h3><ul class="text-xs space-y-2 leading-relaxed">${DESIGN_META.compareBullets.map(b=>`<li>${b}</li>`).join('')}</ul></div><div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4"><h3 class="text-base font-bold">Canlı Bileşen Kiti (Tema &amp; Paletle Değişir)</h3><div class="app-surface rounded-2xl p-5 border border-[var(--border)] space-y-4" data-theme="${STATE.theme}" data-palette="${STATE.palette}"><div style="display:flex;flex-wrap:wrap;gap:8px;"><button class="a-btn a-btn-primary">Birincil Aksiyon</button><button class="a-btn a-btn-soft">Yumuşak Buton</button><button class="a-btn a-btn-outline">Çerçeveli Buton</button></div><div style="display:flex;flex-wrap:wrap;gap:7px;">${badge('Mavi & Beyaz','primary')}${badge('Uygunsun','success','check')}${badge('Tekrar','warning')}${badge('Yanlış','error')}${badge('Premium','premium','crown')}</div><div style="max-width:360px;">${dock('bugun')}</div></div></div>`;
+}
+syncControls(); setStudioView('proto');
+</script>
+<a href="./index.html" class="vitrin-back">← Tüm 6 Tasarım</a>
+</body>
+</html>

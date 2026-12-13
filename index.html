@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Atanırsın · 6 Tasarım Vitrini (102 Ekran)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: #F4F7FC; color: #0F172A; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1160px; margin: 0 auto; padding: 36px 20px 64px; }
+.hero {
+  background: linear-gradient(135deg, #0F1D3A 0%, #155EEF 100%);
+  color: #FFFFFF; border-radius: 24px; padding: 32px 28px;
+  box-shadow: 0 20px 48px rgba(21,94,239,0.22); margin-bottom: 28px;
+}
+.pill {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+  font-size: 12px; font-weight: 700; margin-bottom: 12px;
+}
+.hero h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.025em; }
+.hero p { margin: 10px 0 0; opacity: 0.9; font-size: 14.5px; max-width: 680px; line-height: 1.55; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+.card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: #FFFFFF; border: 1px solid #DCE4F0; border-radius: 20px; overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15,23,42,0.10); border-color: #155EEF; }
+.swatch {
+  height: 92px; padding: 14px 16px; display: flex; align-items: flex-start; justify-content: space-between;
+  color: #FFFFFF;
+}
+.badge {
+  padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+  background: rgba(255,255,255,0.22); backdrop-filter: blur(8px);
+}
+.screens { font-size: 11px; font-weight: 700; opacity: 0.9; }
+.body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+.body h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.015em; }
+.sub { font-size: 12px; font-weight: 700; color: #155EEF; margin-top: 4px; }
+.body p { font-size: 13px; color: #475569; line-height: 1.5; margin: 10px 0 16px; flex: 1; }
+.cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 14px; border-radius: 12px; background: #EFF5FF; color: #155EEF;
+  font-size: 13px; font-weight: 800;
+}
+.card:hover .cta { background: #155EEF; color: #FFFFFF; }
+footer { margin-top: 32px; text-align: center; font-size: 12px; color: #64748B; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="pill">Atanırsın · KPSS 2026 Arayüz Tasarım Vitrini</div>
+      <h1>6 Farklı Tasarım · Her Birinde 102 Ekran</h1>
+      <p>Her konseptin içinde etkileşimli telefon prototipi, 102 ekran galerisi, Mavi &amp; Beyaz palet, Açık / Koyu / OLED tema ve rol önizlemeleri bulunur. Karşılaştırmak için herhangi bir karta dokun.</p>
+    </section>
+    <section class="grid">
+    <a href="./tasarim-1.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#155EEF,#C45B2C);">
+        <span class="badge">Tasarım 1</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Sakin Hassasiyet</h2>
+        <div class="sub">Warm Alabaster & Ege Mürekkebi + Mavi-Beyaz</div>
+        <p>Uzun saatler göz yorulmadan çalışma odaklı sıcak kağıt ve editoryal denge.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    <a href="./tasarim-2.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#175CD3,#EFF6FF);">
+        <span class="badge">Tasarım 2</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Kuzey Minimal</h2>
+        <div class="sub">Nordic Crisp · Mavi & Beyaz Varsayılan</div>
+        <p>Saf beyaz zemin, ince 1px çerçeveler ve İskandinav ferahlığı.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    <a href="./tasarim-3.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#1447E6,#111827);">
+        <span class="badge">Tasarım 3</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Neo-Editoryal</h2>
+        <div class="sub">Swiss Print + Klein Mavisi Palet</div>
+        <p>İsviçre dergi tipografisi, keskin sütun çizgileri ve prestijli duruş.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    <a href="./tasarim-4.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#1B5BE0,#0EA5E9);">
+        <span class="badge">Tasarım 4</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Modern Canlı 3D</h2>
+        <div class="sub">Dokunsal 3D · Mavi & Beyaz Varsayılan</div>
+        <p>3D basılma hissi veren neşeli, enerjik kartlar ve canlı seri motivasyonu.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    <a href="./tasarim-5.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#155EEF,#38BDF8);">
+        <span class="badge">Tasarım 5</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Kristal Katman</h2>
+        <div class="sub">VisionOS Glass · Mavi & Beyaz Varsayılan</div>
+        <p>Buzlu cam katmanlar, safir prizma hero ve yüzen cam kapsül alt çubuk.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    <a href="./tasarim-6.html" class="card">
+      <div class="swatch" style="background:linear-gradient(135deg,#1A56DB,#0F1D3A);">
+        <span class="badge">Tasarım 6</span>
+        <span class="screens">102 Ekran</span>
+      </div>
+      <div class="body">
+        <h2>Kompakt Pro</h2>
+        <div class="sub">Linear / Bloomberg · Mavi & Beyaz Varsayılan</div>
+        <p>%30 daha fazla veriyi ilk ekrana sığdıran 10px teknik veri kokpiti.</p>
+        <div class="cta">Etkileşimli Stüdyoyu Aç →</div>
+      </div>
+    </a>
+    </section>
+    <footer>Atanırsın Tasarım Önizleme Vitrini · 6 Konsept × 102 Ekran</footer>
+  </div>
+</body>
+</html>

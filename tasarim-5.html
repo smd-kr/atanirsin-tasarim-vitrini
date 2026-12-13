@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tasarım 5 · Kristal Katman & Derinlik (VisionOS Glass) — 102 Ekran Stüdyosu</title>
+<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--background); color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+/* Studio Chrome */
+.st-bar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--card); border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+.st-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--background);
+  color: var(--muted-foreground); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .16s ease;
+}
+.st-chip:hover { color: var(--foreground); }
+.st-chip.active {
+  background: var(--primary); color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+.st-seg {
+  display: inline-flex; padding: 3px; border-radius: 999px;
+  background: var(--secondary); border: 1px solid var(--border); gap: 2px;
+}
+.st-seg button {
+  border: 0; background: transparent; color: var(--muted-foreground);
+  font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+  cursor: pointer; transition: all .15s ease;
+}
+.st-seg button.active {
+  background: var(--card); color: var(--foreground);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* =====================================================================
+   TASARIM 5 — KRİSTAL KATMAN & DERİNLİK (VISIONOS SPATIAL GLASS)
+   ===================================================================== */
+.app-surface {
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --scale: 1;
+  --radius-card: 24px;
+  --radius-sm: 16px;
+  --radius-pill: 999px;
+
+  /* Default: Mavi & Beyaz (Kristal Buzul) - Light */
+  --bg-mesh:
+    radial-gradient(circle at 12% 4%, rgba(147,197,253,0.56) 0%, rgba(219,234,254,0.34) 34%, transparent 62%),
+    radial-gradient(circle at 92% 76%, rgba(186,230,253,0.50) 0%, transparent 56%),
+    linear-gradient(180deg, #E8F1FF 0%, #F4F8FF 48%, #FBFCFF 100%);
+  --bg-solid: #EEF4FC;
+  --glass: rgba(255,255,255,0.78);
+  --glass-strong: rgba(255,255,255,0.92);
+  --glass-soft: rgba(255,255,255,0.56);
+  --glass-rim: rgba(255,255,255,0.94);
+  --glass-border: rgba(21,94,239,0.12);
+  --glass-shadow: 0 10px 28px rgba(21,94,239,0.08), inset 0 1px 0 rgba(255,255,255,0.96);
+
+  --ink: #0C1A33;
+  --ink-2: #364A6E;
+  --ink-3: #5B6F93;
+  --accent: #155EEF;
+  --accent-deep: #0E3FA5;
+  --accent-soft: rgba(21,94,239,0.11);
+  --accent-glow: rgba(21,94,239,0.34);
+  --sky: #0284C7;
+  --sky-soft: rgba(2,132,199,0.12);
+  --ok: #0F766E;
+  --ok-soft: rgba(15,118,110,0.12);
+  --warn: #B45309;
+  --warn-soft: rgba(180,83,9,0.12);
+  --bad: #BE123C;
+  --bad-soft: rgba(190,18,60,0.12);
+  --paper: #FAF7F0;
+  --paper-ink: #1C2331;
+  --dock-bg: rgba(255,255,255,0.82);
+
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg-mesh);
+  background-color: var(--bg-solid);
+}
+
+/* Palettes (Light) */
+.app-surface[data-palette="saf_mavi"] {
+  --bg-mesh:
+    radial-gradient(circle at 86% 6%, rgba(191,219,254,0.55) 0%, transparent 55%),
+    linear-gradient(180deg, #F0F6FF 0%, #F9FBFF 55%, #FFFFFF 100%);
+  --bg-solid: #F3F8FF;
+  --accent: #175CD3;
+  --accent-deep: #103A8C;
+  --accent-soft: rgba(23,92,211,0.10);
+  --accent-glow: rgba(23,92,211,0.32);
+}
+.app-surface[data-palette="gece_safir"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 8%, rgba(165,180,252,0.44) 0%, transparent 54%),
+    radial-gradient(circle at 86% 84%, rgba(191,219,254,0.44) 0%, transparent 50%),
+    linear-gradient(180deg, #ECEFFF 0%, #F6F8FF 52%, #FDFDFF 100%);
+  --bg-solid: #EEF1FF;
+  --accent: #1D4ED8;
+  --accent-deep: #1E3A8A;
+  --accent-soft: rgba(29,78,216,0.11);
+  --accent-glow: rgba(29,78,216,0.34);
+}
+.app-surface[data-palette="ege_kristal"] {
+  --bg-mesh:
+    radial-gradient(circle at 12% 6%, rgba(153,246,228,0.46) 0%, transparent 55%),
+    radial-gradient(circle at 88% 82%, rgba(186,230,253,0.44) 0%, transparent 52%),
+    linear-gradient(180deg, #E8FBF8 0%, #F4FCFB 52%, #FBFEFE 100%);
+  --bg-solid: #ECF9F7;
+  --accent: #0F766E;
+  --accent-deep: #115E59;
+  --accent-soft: rgba(15,118,110,0.11);
+  --accent-glow: rgba(15,118,110,0.32);
+  --glass-border: rgba(15,118,110,0.12);
+}
+.app-surface[data-palette="gul_kuvars"] {
+  --bg-mesh:
+    radial-gradient(circle at 14% 6%, rgba(251,207,232,0.48) 0%, transparent 54%),
+    radial-gradient(circle at 86% 82%, rgba(221,214,254,0.42) 0%, transparent 52%),
+    linear-gradient(180deg, #FDF0F7 0%, #FDF7FB 54%, #FFFFFF 100%);
+  --bg-solid: #FCF2F7;
+  --accent: #BE185D;
+  --accent-deep: #831843;
+  --accent-soft: rgba(190,24,93,0.10);
+  --accent-glow: rgba(190,24,93,0.30);
+  --glass-border: rgba(190,24,93,0.11);
+}
+.app-surface[data-palette="inci_grafit"] {
+  --bg-mesh:
+    radial-gradient(circle at 16% 6%, rgba(203,213,225,0.52) 0%, transparent 54%),
+    linear-gradient(180deg, #EDF1F6 0%, #F7F9FB 55%, #FFFFFF 100%);
+  --bg-solid: #F1F4F8;
+  --accent: #334155;
+  --accent-deep: #0F172A;
+  --accent-soft: rgba(51,65,85,0.10);
+  --accent-glow: rgba(51,65,85,0.28);
+  --glass-border: rgba(51,65,85,0.12);
+}
+
+/* Dark Theme */
+.app-surface[data-theme="dark"] {
+  --bg-mesh:
+    radial-gradient(circle at 16% 8%, rgba(37,99,235,0.28) 0%, transparent 54%),
+    radial-gradient(circle at 88% 82%, rgba(14,165,233,0.18) 0%, transparent 50%),
+    linear-gradient(180deg, #070C18 0%, #0C1528 52%, #09101F 100%);
+  --bg-solid: #091120;
+  --glass: rgba(19,31,54,0.68);
+  --glass-strong: rgba(25,39,67,0.86);
+  --glass-soft: rgba(19,31,54,0.44);
+  --glass-rim: rgba(255,255,255,0.15);
+  --glass-border: rgba(147,197,253,0.16);
+  --glass-shadow: 0 12px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.12);
+  --ink: #F1F5FF;
+  --ink-2: #B9C8E4;
+  --ink-3: #8397BC;
+  --accent: #60A5FA;
+  --accent-deep: #2563EB;
+  --accent-soft: rgba(96,165,250,0.16);
+  --accent-glow: rgba(96,165,250,0.34);
+  --sky: #38BDF8;
+  --sky-soft: rgba(56,189,248,0.16);
+  --ok: #34D399;
+  --ok-soft: rgba(52,211,153,0.15);
+  --warn: #FBBF24;
+  --warn-soft: rgba(251,191,36,0.15);
+  --bad: #FB7185;
+  --bad-soft: rgba(251,113,133,0.16);
+  --paper: #EAE4D7;
+  --paper-ink: #171D28;
+  --dock-bg: rgba(16,26,46,0.82);
+}
+.app-surface[data-theme="dark"][data-palette="ege_kristal"] {
+  --bg-mesh: radial-gradient(circle at 16% 8%, rgba(20,184,166,0.24) 0%, transparent 55%), linear-gradient(180deg, #061314 0%, #0A1D1F 100%);
+  --accent: #2DD4BF; --accent-deep: #0F766E;
+}
+.app-surface[data-theme="dark"][data-palette="gul_kuvars"] {
+  --bg-mesh: radial-gradient(circle at 16% 8%, rgba(236,72,153,0.22) 0%, transparent 55%), linear-gradient(180deg, #160912 0%, #200F1B 100%);
+  --accent: #F472B6; --accent-deep: #BE185D;
+}
+.app-surface[data-theme="dark"][data-palette="inci_grafit"] {
+  --bg-mesh: radial-gradient(circle at 16% 8%, rgba(148,163,184,0.20) 0%, transparent 55%), linear-gradient(180deg, #0B0E14 0%, #131820 100%);
+  --accent: #CBD5E1; --accent-deep: #475569;
+}
+
+/* OLED Theme */
+.app-surface[data-theme="oled"] {
+  --bg-mesh: radial-gradient(circle at 50% 0%, rgba(37,99,235,0.16) 0%, transparent 45%), #000000;
+  --bg-solid: #000000;
+  --glass: rgba(18,22,30,0.82);
+  --glass-strong: rgba(24,30,42,0.92);
+  --glass-soft: rgba(14,17,24,0.72);
+  --glass-rim: rgba(255,255,255,0.16);
+  --glass-border: rgba(255,255,255,0.11);
+  --glass-shadow: 0 10px 28px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.14);
+  --ink: #FFFFFF;
+  --ink-2: #C2D0E6;
+  --ink-3: #8596B3;
+  --accent: #60A5FA;
+  --accent-deep: #1D4ED8;
+  --accent-soft: rgba(96,165,250,0.18);
+  --accent-glow: rgba(96,165,250,0.36);
+  --ok: #34D399; --ok-soft: rgba(52,211,153,0.16);
+  --warn: #FBBF24; --warn-soft: rgba(251,191,36,0.16);
+  --bad: #FB7185; --bad-soft: rgba(251,113,133,0.16);
+  --paper: #E5DFD2; --paper-ink: #121720;
+  --dock-bg: rgba(14,17,24,0.88);
+}
+
+.app-surface[data-scale="120"] { --scale: 1.15; }
+
+/* Phone Frame */
+.phone-frame {
+  width: 392px; height: 836px; border-radius: 50px;
+  padding: 11px; background: #0D1320;
+  box-shadow: 0 28px 72px rgba(10,20,45,0.28), 0 0 0 1px rgba(255,255,255,0.12) inset;
+  position: relative; flex-shrink: 0;
+}
+.phone-screen {
+  width: 100%; height: 100%; border-radius: 40px; overflow: hidden;
+  display: flex; flex-direction: column; position: relative;
+}
+.phone-notch {
+  position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+  width: 104px; height: 26px; border-radius: 99px; background: #060910; z-index: 30;
+}
+.phone-status {
+  height: 44px; padding: 12px 24px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 700; color: var(--ink); flex-shrink: 0; z-index: 20;
+}
+.phone-body {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  padding: 6px 16px 24px; scrollbar-width: none;
+}
+.phone-body::-webkit-scrollbar { display: none; }
+
+/* Glass AppBar */
+.g-appbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 16px 10px; flex-shrink: 0; z-index: 15;
+}
+.g-orb-btn {
+  width: 36px; height: 36px; border-radius: 99px;
+  border: 1px solid var(--glass-rim); background: var(--glass);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform .14s ease, background .14s ease; flex-shrink: 0;
+}
+.g-orb-btn:hover { transform: scale(1.05); }
+.g-orb-btn:active { transform: scale(0.94); }
+
+/* Frosted Glass Card */
+.g-card {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-card);
+  padding: 15px 16px;
+}
+.g-card-soft {
+  background: var(--glass-soft);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.g-card-clickable { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.g-card-clickable:hover { transform: translateY(-1px); }
+
+/* Luminous Crystal Prism Hero */
+.g-prism {
+  position: relative; overflow: hidden;
+  border-radius: 26px; padding: 18px;
+  background: linear-gradient(142deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 18px 36px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.42);
+}
+.g-prism::before {
+  content: ""; position: absolute; top: -48px; right: -38px;
+  width: 170px; height: 170px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+.g-prism::after {
+  content: ""; position: absolute; bottom: -56px; left: -30px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(125,211,252,0.28) 0%, transparent 72%);
+  pointer-events: none;
+}
+.g-prism-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.28);
+  backdrop-filter: blur(10px);
+  font-size: 11px; font-weight: 700; color: #FFFFFF;
+}
+.g-prism-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 999px; border: 0;
+  background: #FFFFFF; color: var(--accent-deep);
+  font-size: calc(13px * var(--scale)); font-weight: 800;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+}
+
+/* Typography */
+.g-title {
+  font-family: var(--font-display);
+  font-size: calc(21px * var(--scale)); font-weight: 800;
+  letter-spacing: -0.025em; line-height: 1.18; color: var(--ink);
+}
+.g-h2 {
+  font-family: var(--font-display);
+  font-size: calc(15px * var(--scale)); font-weight: 700;
+  letter-spacing: -0.015em; color: var(--ink);
+}
+.g-sub { font-size: calc(12.5px * var(--scale)); color: var(--ink-2); line-height: 1.44; }
+.g-micro { font-size: calc(10.5px * var(--scale)); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); }
+
+/* Buttons & Pills */
+.g-btn {
+  width: 100%; border: 0; border-radius: 999px; padding: 12px 16px;
+  font-size: calc(13.5px * var(--scale)); font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer; transition: transform .12s ease, opacity .12s ease;
+}
+.g-btn:active { transform: scale(0.98); }
+.g-btn-pri {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: #FFFFFF; box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.g-btn-glass {
+  background: var(--glass); color: var(--ink);
+  border: 1px solid var(--glass-rim); box-shadow: var(--glass-shadow);
+}
+.g-btn-ghost {
+  background: var(--accent-soft); color: var(--accent); border: 1px solid transparent;
+}
+.g-btn-danger {
+  background: var(--bad-soft); color: var(--bad); border: 1px solid transparent;
+}
+.g-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: calc(11px * var(--scale)); font-weight: 700;
+  background: var(--accent-soft); color: var(--accent);
+}
+.g-pill-ok { background: var(--ok-soft); color: var(--ok); }
+.g-pill-warn { background: var(--warn-soft); color: var(--warn); }
+.g-pill-bad { background: var(--bad-soft); color: var(--bad); }
+.g-pill-glass { background: var(--glass); color: var(--ink-2); border: 1px solid var(--glass-border); }
+
+/* Progress & Rows */
+.g-prog {
+  height: 7px; border-radius: 99px; background: rgba(148,163,184,0.22); overflow: hidden;
+}
+.g-prog > span {
+  display: block; height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), var(--sky));
+}
+.g-row {
+  display: flex; align-items: center; gap: 11px; padding: 11px 13px;
+  border-radius: 18px; background: var(--glass);
+  border: 1px solid var(--glass-rim); box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+  cursor: pointer; transition: transform .13s ease;
+}
+.g-row:hover { transform: translateY(-1px); }
+.g-icon-bubble {
+  width: 38px; height: 38px; border-radius: 14px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent);
+}
+
+/* Segmented Tabs inside App */
+.g-tabs {
+  display: flex; padding: 4px; border-radius: 999px;
+  background: var(--glass-soft); border: 1px solid var(--glass-rim); gap: 3px;
+}
+.g-tab {
+  flex: 1; text-align: center; padding: 7px 10px; border-radius: 999px;
+  font-size: calc(12px * var(--scale)); font-weight: 700; color: var(--ink-2);
+  cursor: pointer; border: 0; background: transparent;
+}
+.g-tab.active {
+  background: var(--glass-strong); color: var(--accent);
+  box-shadow: 0 3px 10px rgba(21,94,239,0.12);
+}
+
+/* VisionOS Floating Frosted Capsule Dock */
+.g-dock-wrap { padding: 4px 12px 12px; flex-shrink: 0; z-index: 20; }
+.g-dock {
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+  padding: 7px 6px; border-radius: 30px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-rim);
+  box-shadow: 0 14px 34px rgba(15,23,42,0.14), inset 0 1px 0 rgba(255,255,255,0.85);
+}
+.g-dock-item {
+  border: 0; background: transparent; padding: 2px 0;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  color: var(--ink-3); cursor: pointer;
+}
+.g-dock-orb {
+  width: 42px; height: 32px; border-radius: 99px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .18s ease;
+}
+.g-dock-item.active { color: var(--accent); }
+.g-dock-item.active .g-dock-orb {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px var(--accent-glow), inset 0 1px 0 rgba(255,255,255,0.35);
+}
+.g-dock-label { font-size: 10px; font-weight: 700; }
+
+/* Paper Note Surface (K21) */
+.paper-sheet {
+  background: var(--paper); color: var(--paper-ink);
+  border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
+  border: 1px solid rgba(120,100,70,0.2);
+  box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+}
+.paper-wm {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(-28deg); font-size: 22px; font-weight: 800;
+  letter-spacing: 0.16em; color: rgba(28,35,49,0.055);
+}
+
+/* Mini Gallery Card */
+.mini-wrap {
+  width: 244px; border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--card);
+  cursor: pointer; transition: transform .16s ease, box-shadow .16s ease;
+}
+.mini-wrap:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,0.12); }
+.mini-stage { width: 244px; height: 420px; overflow: hidden; position: relative; }
+.mini-scale {
+  width: 370px; height: 740px; transform: scale(0.659); transform-origin: top left;
+  pointer-events: none; display: flex; flex-direction: column;
+}
+</style>
+
+<style id="public-web-tokens">
+:root {
+  --background: #F4F6FA;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #155EEF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8EEF7;
+  --secondary-foreground: #1E293B;
+  --muted: #EEF2F7;
+  --muted-foreground: #475569;
+  --border: #DCE3EE;
+}
+.vitrin-back {
+  position: fixed; bottom: 16px; right: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 14px; border-radius: 999px;
+  background: #0F172A; color: #FFFFFF; text-decoration: none;
+  font-size: 12px; font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15,23,42,0.28);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.vitrin-back:hover { background: #155EEF; }
+</style>
+
+</head>
+<body>
+
+<header class="st-bar">
+  <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-2xl flex items-center justify-center font-black text-sm text-white" style="background:linear-gradient(135deg,#155EEF,#0284C7);box-shadow:0 6px 16px rgba(21,94,239,0.34);">T5</div>
+      <div>
+        <div class="text-sm font-extrabold leading-tight">Tasarım 5 · Kristal Katman & Derinlik</div>
+        <div class="text-xs opacity-70">VisionOS Spatial Glass · Mavi & Beyaz Varsayılan · 102 Ekran</div>
+      </div>
+    </div>
+
+    <div class="st-seg" id="viewSwitch">
+      <button data-view="phone" class="active">Etkileşimli Telefon</button>
+      <button data-view="gallery">102 Ekran Galerisi</button>
+      <button data-view="system">Tasarım Sistemi</button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="st-seg" id="themeSwitch">
+        <button data-theme="light" class="active">Açık</button>
+        <button data-theme="dark">Koyu</button>
+        <button data-theme="oled">OLED</button>
+      </div>
+      <div class="st-seg" id="roleSwitch">
+        <button data-role="premium" class="active">Premium</button>
+        <button data-role="free">Ücretsiz</button>
+        <button data-role="guest">Misafir</button>
+      </div>
+      <div class="st-seg" id="scaleSwitch">
+        <button data-scale="100" class="active">%100</button>
+        <button data-scale="120">%120</button>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-[1440px] mx-auto px-4 pb-2.5 flex flex-wrap items-center gap-1.5" id="paletteRow"></div>
+</header>
+
+<main class="max-w-[1440px] mx-auto p-4">
+  <!-- VIEW 1: INTERACTIVE PHONE -->
+  <section id="view-phone" class="grid grid-cols-1 lg:grid-cols-[310px_auto_320px] gap-6 items-start">
+    <aside class="rounded-2xl border p-3.5" style="background:var(--card);border-color:var(--border);">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider opacity-70">102 Ekran Dizini</span>
+        <span class="text-xs font-bold tnum px-2 py-0.5 rounded-full" style="background:var(--secondary);" id="listCount">102</span>
+      </div>
+      <input id="searchInput" type="search" placeholder="Ekran ara (örn. BUG-01, Harita, İlan...)" class="w-full px-3 py-2 rounded-xl text-xs border mb-2.5 outline-none" style="background:var(--background);border-color:var(--border);color:var(--foreground);" />
+      <div id="groupPills" class="flex flex-wrap gap-1 mb-2.5"></div>
+      <div id="screenList" class="space-y-1 max-h-[610px] overflow-y-auto pr-1"></div>
+    </aside>
+
+    <div class="flex flex-col items-center">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div id="phoneSurface" class="phone-screen app-surface" data-theme="light" data-palette="mavi_beyaz" data-scale="100">
+          <div class="phone-status">
+            <span class="tnum">09:41</span>
+            <span class="flex items-center gap-1.5 text-[11px]"><span>5G</span><span>100%</span></span>
+          </div>
+          <div id="phoneAppBar"></div>
+          <div id="phoneBody" class="phone-body"></div>
+          <div id="phoneDock"></div>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center gap-2">
+        <button id="prevBtn" class="st-chip">← Önceki</button>
+        <span id="counterLabel" class="text-xs font-bold tnum opacity-75">1 / 102</span>
+        <button id="nextBtn" class="st-chip">Sonraki →</button>
+      </div>
+    </div>
+
+    <aside class="rounded-2xl border p-4 space-y-4" style="background:var(--card);border-color:var(--border);">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="metaId" class="mono text-xs font-extrabold px-2 py-0.5 rounded-md" style="background:var(--secondary);">BUG-01</span>
+          <span id="metaGroup" class="text-xs font-semibold opacity-70">Bugün</span>
+        </div>
+        <h2 id="metaTitle" class="text-base font-extrabold">Bugün (Ana Sayfa)</h2>
+        <p id="metaRoute" class="mono text-[11px] opacity-65 mt-0.5">/bugun</p>
+      </div>
+      <div class="rounded-xl p-3 border text-xs leading-relaxed" style="background:var(--background);border-color:var(--border);">
+        <div class="font-bold mb-1">Kristal Katman Kararı</div>
+        <p id="metaNote" class="opacity-85"></p>
+      </div>
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-wider opacity-70 mb-2">Bağlı Ekranlar</div>
+        <div id="metaLinks" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="rounded-xl p-3 border text-xs space-y-1.5" style="background:var(--background);border-color:var(--border);">
+        <div class="font-bold">Konsept 5 Özellikleri</div>
+        <ul class="space-y-1 opacity-80 list-disc pl-4">
+          <li>Buzul mavisi atmosferik arka plan üstünde <strong>18px buzlu cam</strong> kartlar</li>
+          <li>İç parlama rim kenarlığı + <strong>24px squircle</strong> yuvarlaklık</li>
+          <li><strong>VisionOS yüzen cam kapsül dock</strong> ve ışıklı safir aktif küre</li>
+          <li>Dairesel buzlu cam geri/bildirim orb düğmeleri</li>
+          <li>K21 kağıt not koruması + K29 sakin sınav modu</li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <!-- VIEW 2: 102 SCREEN GALLERY -->
+  <section id="view-gallery" class="hidden space-y-4">
+    <div class="rounded-2xl border p-3.5 flex flex-wrap items-center justify-between gap-3" style="background:var(--card);border-color:var(--border);">
+      <div class="flex flex-wrap gap-1.5" id="galGroupPills"></div>
+      <input id="galSearch" type="search" placeholder="Galeride filtrele..." class="px-3 py-1.5 rounded-xl text-xs border outline-none w-56" style="background:var(--background);border-color:var(--border);color:var(--foreground);" />
+    </div>
+    <div id="galleryGrid" class="flex flex-wrap gap-4 justify-center"></div>
+  </section>
+
+  <!-- VIEW 3: DESIGN SYSTEM -->
+  <section id="view-system" class="hidden space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-2xl border p-5" style="background:var(--card);border-color:var(--border);">
+        <div class="text-xs font-extrabold uppercase tracking-wider opacity-65 mb-2">Malzeme Dili</div>
+        <h3 class="text-lg font-extrabold mb-2">Kristal Buzlu Cam (Spatial Glass)</h3>
+        <p class="text-xs leading-relaxed opacity-80">Hava gibi ferah mavi-beyaz atmosferik zemin üstünde %78 opaklıklı buzlu cam yüzeyler, üst kenarda 1px speküler parlama ve yumuşak safir derinlik gölgeleri.</p>
+      </div>
+      <div class="rounded-2xl border p-5" style="background:var(--card);border-color:var(--border);">
+        <div class="text-xs font-extrabold uppercase tracking-wider opacity-65 mb-2">Gezinme & Kontroller</div>
+        <h3 class="text-lg font-extrabold mb-2">Yüzen Kapsül Dock + Cam Orblar</h3>
+        <p class="text-xs leading-relaxed opacity-80">5 sekme alt kenarda yüzen saydam cam kapsülde oturur; aktif sekme parlayan mavi kristal küreyle öne çıkar. Geri ve bildirim düğmeleri yuvarlak cam orblardır.</p>
+      </div>
+      <div class="rounded-2xl border p-5" style="background:var(--card);border-color:var(--border);">
+        <div class="text-xs font-extrabold uppercase tracking-wider opacity-65 mb-2">Erişilebilirlik (WCAG AA+)</div>
+        <h3 class="text-lg font-extrabold mb-2">Okunaklılık Önce Gelir</h3>
+        <p class="text-xs leading-relaxed opacity-80">Cam yüzeyler yüksek opaklıkta (%78–%92) tutularak metin kontrastı 5.4:1+ korunur. K21 kağıt not yüzeyi (#FAF7F0) ve K29 sınav sakinliği eksiksiz korunur.</p>
+      </div>
+    </div>
+    <div class="rounded-2xl border p-5" style="background:var(--card);border-color:var(--border);">
+      <h3 class="text-base font-extrabold mb-3">6 Kristal Palet (Tümü WCAG AA+ Doğrulanmış)</h3>
+      <div id="sysPalettes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PALETTES = [
+  { id: 'mavi_beyaz', name: 'Mavi & Beyaz (Kristal Buzul)', badge: 'Varsayılan', primary: '#155EEF', secondary: '#0284C7', surface: '#EEF4FC', note: 'Buzul mavisi atmosferik ışık + kristal beyaz cam kartlar (5.41:1 AA).' },
+  { id: 'saf_mavi', name: 'Saf Mavi-Beyaz', badge: 'Klinik Ferah', primary: '#175CD3', secondary: '#3B82F6', surface: '#F3F8FF', note: 'Ultra temiz beyaz ağırlıklı mavi kristal cam (5.99:1 AA).' },
+  { id: 'gece_safir', name: 'Gece Safiri', badge: 'Derin Odak', primary: '#1D4ED8', secondary: '#6366F1', surface: '#EEF1FF', note: 'Safir ve indigo aurora geçişli premium cam derinlik.' },
+  { id: 'ege_kristal', name: 'Ege Kristali', badge: 'Sakin', primary: '#0F766E', secondary: '#0EA5E9', surface: '#ECF9F7', note: 'Deniz camı akuamarin ve beyaz ışık katmanları.' },
+  { id: 'gul_kuvars', name: 'Gül Kuvars', badge: 'Zarif', primary: '#BE185D', secondary: '#A855F7', surface: '#FCF2F7', note: 'Sedefli gül kuvars ve lavanta cam parıltısı.' },
+  { id: 'inci_grafit', name: 'İnci Grafit', badge: 'Monokrom', primary: '#334155', secondary: '#64748B', surface: '#F1F4F8', note: 'İnci beyazı ve gümüş grafit cam minimalizmi.' }
+];
+
+const GROUPS = [
+  { id: 'ALL', label: 'Tümü' },
+  { id: 'BUG', label: 'Bugün' },
+  { id: 'CAL', label: 'Çalış' },
+  { id: 'SOR', label: 'Soru' },
+  { id: 'ATA', label: 'Atama' },
+  { id: 'PRF', label: 'Profil' },
+  { id: 'GIR', label: 'Giriş' },
+  { id: 'ODE', label: 'Ödeme' },
+  { id: 'AYR', label: 'Ayarlar' },
+  { id: 'SIS', label: 'Sistem' },
+  { id: 'ORT', label: 'Ortak' },
+  { id: 'DIS', label: 'Dış' }
+];
+
+const IC = {
+  sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  brief: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+  user: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>',
+  back: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+  bell: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
+  gear: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  map: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
+  spark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',
+  lock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="3"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  chev: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>'
+};
+
+const appBar = (title, opts={}) => {
+  const left = opts.back
+    ? `<button class="g-orb-btn" onclick="go('${opts.back}')" aria-label="Geri">${IC.back}</button>`
+    : (opts.brand ? `<div class="flex items-center gap-2"><div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs text-white" style="background:linear-gradient(135deg,var(--accent),var(--accent-deep));box-shadow:0 4px 12px var(--accent-glow);">A</div><div><div class="text-[13px] font-extrabold leading-tight">Atanırsın</div><div class="text-[10px] opacity-65 font-semibold">${opts.sub||'KPSS 2026'}</div></div></div>` : '<div></div>');
+  const mid = opts.brand ? '' : `<div class="text-center flex-1 min-w-0"><div class="text-[14px] font-extrabold truncate">${title}</div>${opts.sub?`<div class="text-[10.5px] opacity-65 truncate">${opts.sub}</div>`:''}</div>`;
+  const right = opts.rightHtml || (opts.bell ? `<button class="g-orb-btn" onclick="go('ORT-01')" aria-label="Bildirimler">${IC.bell}</button>` : '<div class="w-9"></div>');
+  return `<div class="g-appbar">${left}${mid}${right}</div>`;
+};
+
+const dockHtml = (active) => {
+  const tabs = [
+    { k:'BUG', to:'BUG-01', lbl:'Bugün', ic:IC.sun },
+    { k:'CAL', to:'CAL-01', lbl:'Çalış', ic:IC.book },
+    { k:'SOR', to:'SOR-01', lbl:'Soru', ic:IC.check },
+    { k:'ATA', to:'ATA-01', lbl:'Atama', ic:IC.brief },
+    { k:'PRF', to:'PRF-01', lbl:'Profil', ic:IC.user }
+  ];
+  return `<div class="g-dock-wrap"><nav class="g-dock">${tabs.map(t=>`<button class="g-dock-item ${active===t.k?'active':''}" onclick="go('${t.to}')"><span class="g-dock-orb">${t.ic}</span><span class="g-dock-label">${t.lbl}</span></button>`).join('')}</nav></div>`;
+};
+
+const roleBanner = (ctx) => {
+  if (ctx.role === 'guest') return `<div class="g-card-soft flex items-center justify-between gap-2 mb-3"><div class="text-[11.5px] font-semibold">Misafir önizleme · İlerlemeni kaydet</div><button class="g-pill" onclick="go('GIR-02')">Giriş Yap</button></div>`;
+  if (ctx.role === 'free') return `<div class="g-card-soft flex items-center justify-between gap-2 mb-3"><div class="text-[11.5px] font-semibold">Ücretsiz plan · Günlük 15 soru</div><button class="g-pill" onclick="go('ODE-01')">7 Gün Dene</button></div>`;
+  return '';
+};
+
+const rowItem = (title, sub, to, badge='', ic=IC.book) => `
+  <div class="g-row" onclick="go('${to}')">
+    <div class="g-icon-bubble">${ic}</div>
+    <div class="flex-1 min-w-0">
+      <div class="text-[13px] font-bold truncate">${title}</div>
+      <div class="text-[11px] opacity-70 truncate">${sub}</div>
+    </div>
+    ${badge ? `<span class="g-pill">${badge}</span>` : ''}
+    <span class="opacity-45">${IC.chev}</span>
+  </div>`;
+
+const statBox = (val, lbl) => `
+  <div class="g-card-soft text-center py-2.5 px-2">
+    <div class="text-[16px] font-extrabold tnum" style="color:var(--accent);">${val}</div>
+    <div class="text-[10px] font-semibold opacity-70 mt-0.5">${lbl}</div>
+  </div>`;
+
+const SCREENS = [
+  // ===================== SIS (7) =====================
+  { id:'SIS-01', g:'SIS', title:'Açılış (Splash)', route:'/acilis', note:'Buzul mavisi atmosfer üstünde parlayan safir cam amblem ve sessiz oturum kontrolü.', links:['GIR-01','BUG-01'],
+    render:()=>({ bar:'', dock:'', body:`
+      <div class="h-full flex flex-col items-center justify-center text-center py-20 gap-4">
+        <div class="w-20 h-20 rounded-[28px] flex items-center justify-center text-3xl font-black text-white" style="background:linear-gradient(140deg,var(--accent),var(--accent-deep));box-shadow:0 18px 40px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,0.4);">A</div>
+        <div>
+          <div class="g-title">Atanırsın</div>
+          <div class="g-sub mt-1">KPSS Hazırlık & Atama Pusulası</div>
+        </div>
+        <div class="g-card-soft px-4 py-2 text-[11px] font-semibold mt-4">Oturum ve güncel takvim kontrol ediliyor…</div>
+        <div class="flex gap-2 mt-4">
+          <button class="g-pill" onclick="go('BUG-01')">Ana Sayfaya Geç</button>
+          <button class="g-pill g-pill-glass" onclick="go('GIR-01')">Tanıtım</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-02', g:'SIS', title:'Zorunlu Güncelleme', route:'/guncelle', note:'Cam kart içinde güvenlik ve yeni ilan motoru güncelleme çağrısı.', links:['SIS-01'],
+    render:()=>({ bar:appBar('Güncelleme Gerekli'), dock:'', body:`
+      <div class="pt-10 space-y-4">
+        <div class="g-prism text-center">
+          <div class="g-prism-chip mb-3">Sürüm 2.4.0 Hazır</div>
+          <div class="text-xl font-extrabold">Yeni Sürüm Gerekiyor</div>
+          <p class="text-xs opacity-90 mt-2">ÖSYM 2026 takvimi ve İlanlar v2 doğrulama motoru için uygulamayı güncelle.</p>
+          <button class="g-prism-cta mt-4 w-full" onclick="go('SIS-01')">Mağazada Güncelle</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-03', g:'SIS', title:'Bakım Modu', route:'/bakim', note:'Sunucu bakımında buzlu cam bilgi kartı ve tahmini açılış saati.', links:['SIS-01','ORT-06'],
+    render:()=>({ bar:appBar('Planlı Bakım'), dock:'', body:`
+      <div class="pt-8 space-y-3">
+        <div class="g-card text-center py-6 space-y-3">
+          <span class="g-pill g-pill-warn">Planlı Bakım</span>
+          <div class="g-title">Kısa Bir Mola</div>
+          <p class="g-sub">Soru havuzu ve güncel kadro verileri yenileniyor. Tahmini bitiş: <strong>04:30</strong>.</p>
+          <button class="g-btn g-btn-pri mt-2" onclick="go('SIS-01')">Tekrar Dene</button>
+          <button class="g-btn g-btn-glass" onclick="go('ORT-06')">Çevrimdışı Notlara Bak</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-04', g:'SIS', title:'İnternet Yok', route:'/cevrimdisi', note:'Çevrimdışı durumda indirilen not ve haritalara hızlı cam geçiş.', links:['BUG-01','CAL-04'],
+    render:()=>({ bar:appBar('Bağlantı Yok', {back:'BUG-01'}), dock:'', body:`
+      <div class="pt-8 space-y-3">
+        <div class="g-card text-center py-6 space-y-3">
+          <span class="g-pill g-pill-bad">Çevrimdışı</span>
+          <div class="g-h2">İnternet Bağlantısı Kurulamadı</div>
+          <p class="g-sub">Önceden açtığın ders notları ve harita atlası çevrimdışı çalışmaya devam eder.</p>
+          <button class="g-btn g-btn-pri" onclick="go('BUG-01')">Yeniden Dene</button>
+          <button class="g-btn g-btn-glass" onclick="go('CAL-04')">Kayıtlı Notu Aç</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-05', g:'SIS', title:'Hesap Kısıtlı', route:'/kisitli', note:'Kural ihlali veya güvenlik askısında şeffaf destek yönlendirmesi.', links:['AYR-04','GIR-02'],
+    render:()=>({ bar:appBar('Hesap Durumu'), dock:'', body:`
+      <div class="pt-6 space-y-3">
+        <div class="g-card space-y-3">
+          <span class="g-pill g-pill-bad">Erişim Kısıtlandı</span>
+          <div class="g-h2">Hesabın Geçici Olarak Askıya Alındı</div>
+          <p class="g-sub">Olağandışı oturum etkinliği algılandı. İnceleme talebi için destek ekibine yazabilirsin.</p>
+          <button class="g-btn g-btn-pri" onclick="go('AYR-04')">Destek ile İletişime Geç</button>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-02')">Başka Hesapla Giriş</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-06', g:'SIS', title:'Oturum Süresi Doldu', route:'/oturum-doldu', note:'Güvenli yeniden giriş istemi.', links:['GIR-02'],
+    render:()=>({ bar:appBar('Oturum Yenile'), dock:'', body:`
+      <div class="pt-8 space-y-3">
+        <div class="g-card text-center py-6 space-y-3">
+          <div class="g-h2">Oturumunun Süresi Doldu</div>
+          <p class="g-sub">Güvenliğin için lütfen hesabına tekrar giriş yap. Çalışma ilerlemen bulutta güvende.</p>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-02')">Giriş Ekranına Git</button>
+        </div>
+      </div>` }) },
+  { id:'SIS-07', g:'SIS', title:'Genel Hata', route:'/hata', note:'Hata kodu kopyalanabilir sakin kristal hata yüzeyi.', links:['BUG-01','AYR-04'],
+    render:()=>({ bar:appBar('Bir Sorun Oluştu', {back:'BUG-01'}), dock:'', body:`
+      <div class="pt-8 space-y-3">
+        <div class="g-card text-center py-6 space-y-3">
+          <span class="mono text-[11px] opacity-65">HATA #ATN-502</span>
+          <div class="g-h2">Sayfa Yüklenemedi</div>
+          <p class="g-sub">Beklenmeyen bir kesinti yaşandı. Tekrar denediğinde kaldığın yerden devam edebilirsin.</p>
+          <button class="g-btn g-btn-pri" onclick="go('BUG-01')">Ana Sayfaya Dön</button>
+          <button class="g-btn g-btn-glass" onclick="go('AYR-04')">Sorunu Bildir</button>
+        </div>
+      </div>` }) },
+
+  // ===================== GIR (12) =====================
+  { id:'GIR-01', g:'GIR', title:'Tanıtım Slaytları', route:'/tanitim', note:'Kristal prizma kartta 3 temel değer önerisi ve misafir keşif kapısı.', links:['GIR-02','GIR-06','BUG-01'],
+    render:()=>({ bar:appBar('', {brand:true, sub:'KPSS 2026'}), dock:'', body:`
+      <div class="space-y-3.5 pt-2">
+        <div class="g-prism">
+          <span class="g-prism-chip mb-3">1 / 3 · Akıllı Hazırlık</span>
+          <div class="text-[22px] font-extrabold leading-tight">Sınavdan Atamaya Tek Kristal Pusula</div>
+          <p class="text-xs opacity-90 mt-2 leading-relaxed">54 konu, 2.462 ÖSYM çıkmış soru analizi, harita atlası ve sana özel kamu ilanları tek yerde.</p>
+          <div class="flex gap-1.5 mt-4">
+            <span class="h-1.5 w-8 rounded-full bg-white"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/40"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/40"></span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          ${statBox('2.462', 'ÖSYM Analizi')}
+          ${statBox('81 İl', 'Harita Atlası')}
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('GIR-02')">Başla · Giriş Yap</button>
+        <button class="g-btn g-btn-glass" onclick="go('GIR-06')">Hedefini Seçerek Keşfet</button>
+      </div>` }) },
+  { id:'GIR-02', g:'GIR', title:'Giriş Yap', route:'/giris', note:'K29 uyumlu sakin buzlu cam giriş formu; dikkat dağıtmayan yüksek okunaklılık.', links:['GIR-03','GIR-04','GIR-06','BUG-01'],
+    render:()=>({ bar:appBar('Giriş Yap', {back:'GIR-01'}), dock:'', body:`
+      <div class="space-y-3 pt-2">
+        <div class="g-card space-y-3">
+          <div><div class="g-title">Tekrar Hoş Geldin</div><div class="g-sub mt-0.5">Çalışma planın ve kayıtlı ilanların hazır.</div></div>
+          <div class="space-y-2">
+            <div class="g-card-soft"><div class="g-micro mb-1">E-posta</div><div class="text-xs font-semibold">elif.yilmaz@ornek.com</div></div>
+            <div class="g-card-soft"><div class="g-micro mb-1">Şifre</div><div class="text-xs font-semibold">••••••••••••</div></div>
+          </div>
+          <div class="text-right"><button class="text-xs font-bold" style="color:var(--accent);" onclick="go('GIR-04')">Şifremi unuttum</button></div>
+          <button class="g-btn g-btn-pri" onclick="go('BUG-01')">Giriş Yap</button>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-06')">Google ile Devam Et</button>
+        </div>
+        <div class="text-center text-xs opacity-75">Hesabın yok mu? <button class="font-bold" style="color:var(--accent);" onclick="go('GIR-03')">Kayıt Ol</button></div>
+      </div>` }) },
+  { id:'GIR-03', g:'GIR', title:'Kayıt Ol', route:'/kayit', note:'Kısa cam form + KVKK aydınlatma onayı.', links:['GIR-05','GIR-02','AYR-06'],
+    render:()=>({ bar:appBar('Hesap Oluştur', {back:'GIR-02'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">1 Dakikada Başla</div>
+          <div class="g-card-soft"><div class="g-micro mb-0.5">Ad Soyad</div><div class="text-xs font-semibold">Elif Yılmaz</div></div>
+          <div class="g-card-soft"><div class="g-micro mb-0.5">E-posta</div><div class="text-xs font-semibold">elif.yilmaz@ornek.com</div></div>
+          <div class="g-card-soft"><div class="g-micro mb-0.5">Şifre</div><div class="text-xs font-semibold">En az 8 karakter</div></div>
+          <div class="text-[11px] opacity-75">Devam ederek <button class="underline font-semibold" onclick="go('AYR-06')">KVKK ve Kullanım Koşullarını</button> onaylarsın.</div>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-05')">Doğrulama Kodu Gönder</button>
+        </div>
+      </div>` }) },
+  { id:'GIR-04', g:'GIR', title:'Şifre Sıfırlama', route:'/sifre-sifirla', note:'E-posta ile güvenli şifre yenileme adımı.', links:['GIR-02','GIR-05'],
+    render:()=>({ bar:appBar('Şifre Yenile', {back:'GIR-02'}), dock:'', body:`
+      <div class="space-y-3 pt-4">
+        <div class="g-card space-y-3">
+          <div class="g-h2">Şifreni Sıfırla</div>
+          <p class="g-sub">Kayıtlı e-posta adresine 6 haneli tek kullanımlık doğrulama kodu göndereceğiz.</p>
+          <div class="g-card-soft"><div class="g-micro mb-0.5">E-posta</div><div class="text-xs font-semibold">elif.yilmaz@ornek.com</div></div>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-05')">Kod Gönder</button>
+        </div>
+      </div>` }) },
+  { id:'GIR-05', g:'GIR', title:'E-posta Doğrulama (OTP)', route:'/dogrula', note:'6 ayrı cam hücreli OTP doğrulama.', links:['GIR-06','GIR-02'],
+    render:()=>({ bar:appBar('Kodu Doğrula', {back:'GIR-03'}), dock:'', body:`
+      <div class="space-y-4 pt-4">
+        <div class="g-card text-center space-y-3">
+          <div class="g-h2">6 Haneli Kodu Gir</div>
+          <p class="g-sub">elif.yilmaz@ornek.com adresine gönderilen kodu yaz.</p>
+          <div class="grid grid-cols-6 gap-1.5 py-2">${['4','8','2','9','1','•'].map(d=>`<div class="g-card-soft py-3 text-base font-black tnum">${d}</div>`).join('')}</div>
+          <div class="text-[11px] opacity-65 tnum">Kalan süre: 01:42</div>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-06')">Doğrula ve Devam Et</button>
+        </div>
+      </div>` }) },
+  { id:'GIR-06', g:'GIR', title:'Onboarding 1: Sınav Düzeyi', route:'/kurulum/duzey', note:'Lisans, Ön Lisans, Ortaöğretim veya ÖABT hedef seçimi.', links:['GIR-07','GIR-01'],
+    render:()=>({ bar:appBar('Hedefini Belirle', {back:'GIR-01', sub:'Adım 1 / 6'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:17%"></span></div>
+        <div class="g-title">Hangi KPSS Düzeyine Hazırlanıyorsun?</div>
+        <div class="space-y-2">
+          ${[['KPSS Lisans (B Grubu)','Genel Yetenek + Genel Kültür · 6 Eylül 2026',true],['KPSS Ön Lisans','2 yıllık mezunlar · 4 Ekim 2026',false],['KPSS Ortaöğretim','Lise düzeyi · 25 Ekim 2026',false],['KPSS A Grubu / ÖABT','Alan bilgisi ve öğretmenlik',false]].map(([t,s,a])=>`
+            <div class="g-row" style="${a?'border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);':''}" onclick="go('GIR-07')">
+              <div class="flex-1"><div class="text-[13px] font-bold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div>
+              ${a?'<span class="g-pill">Seçili</span>':''}
+            </div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri mt-2" onclick="go('GIR-07')">Devam Et</button>
+      </div>` }) },
+  { id:'GIR-07', g:'GIR', title:'Onboarding 2: Bölüm & Kadro', route:'/kurulum/bolum', note:'Bölüm eşleştirmesi ile İlanlar v2 motorunun ilk kurulumu.', links:['GIR-08','GIR-06'],
+    render:()=>({ bar:appBar('Bölümün', {back:'GIR-06', sub:'Adım 2 / 6'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:34%"></span></div>
+        <div class="g-title">Mezuniyet Bölümün Nedir?</div>
+        <div class="g-card-soft text-xs opacity-75">Bölüm ara: İktisat, Hemşirelik, Bilgisayar...</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${['İktisat (Seçili)','İşletme','Hemşirelik','Hukuk','Maliye','Bilgisayar Müh.','Büro Yönetimi'].map((b,i)=>`<span class="g-pill ${i===0?'':'g-pill-glass'}" onclick="go('GIR-08')">${b}</span>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri mt-2" onclick="go('GIR-08')">Devam Et</button>
+      </div>` }) },
+  { id:'GIR-08', g:'GIR', title:'Onboarding 3: Hedef Puan', route:'/kurulum/puan', note:'Hedef KPSS puanına göre haftalık net hesaplaması.', links:['GIR-09','GIR-07'],
+    render:()=>({ bar:appBar('Hedef Puan', {back:'GIR-07', sub:'Adım 3 / 6'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:50%"></span></div>
+        <div class="g-prism text-center">
+          <div class="g-prism-chip mb-2">Hedef KPSS P3</div>
+          <div class="text-4xl font-black tnum">88,5</div>
+          <div class="text-xs opacity-90 mt-1">Tahmini gerekli net: ~92,5 net (GY+GK)</div>
+        </div>
+        <div class="g-card space-y-2">
+          <div class="flex justify-between text-xs font-bold"><span>75</span><span style="color:var(--accent);">88,5</span><span>100</span></div>
+          <div class="g-prog"><span style="width:74%"></span></div>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('GIR-09')">Devam Et</button>
+      </div>` }) },
+  { id:'GIR-09', g:'GIR', title:'Onboarding 4: Günlük Tempo', route:'/kurulum/tempo', note:'Günlük çalışma süresi ve soru hedefi seçimi.', links:['GIR-10','GIR-08'],
+    render:()=>({ bar:appBar('Çalışma Tempon', {back:'GIR-08', sub:'Adım 4 / 6'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:67%"></span></div>
+        <div class="g-title">Günde Ne Kadar Ayırabilirsin?</div>
+        <div class="space-y-2">
+          ${[['Hafif Tempo','45 dk · 30 soru / gün',false],['Dengeli (Önerilen)','90 dk · 60 soru / gün',true],['Yoğun Kamp','180 dk · 120 soru / gün',false]].map(([t,s,a])=>`
+            <div class="g-row" style="${a?'border-color:var(--accent);':''}" onclick="go('GIR-10')">
+              <div class="flex-1"><div class="text-[13px] font-bold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div>
+              ${a?'<span class="g-pill">Önerilen</span>':''}
+            </div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('GIR-10')">Devam Et</button>
+      </div>` }) },
+  { id:'GIR-10', g:'GIR', title:'Onboarding 5: Bildirim İzni', route:'/kurulum/bildirim', note:'Sınav geri sayımı, seri koruması ve sana özel ilan uyarıları.', links:['GIR-11','GIR-09'],
+    render:()=>({ bar:appBar('Akıllı Uyarılar', {back:'GIR-09', sub:'Adım 5 / 6'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:84%"></span></div>
+        <div class="g-card space-y-3">
+          <div class="g-h2">Sadece Önemli Anlarda Haber Verelim</div>
+          <div class="space-y-2 text-xs">
+            <div class="g-card-soft flex justify-between"><span>Bölümüne uygun yeni kamu ilanı</span><span class="g-pill g-pill-ok">Açık</span></div>
+            <div class="g-card-soft flex justify-between"><span>Günlük çalışma hatırlatması (20:30)</span><span class="g-pill g-pill-ok">Açık</span></div>
+            <div class="g-card-soft flex justify-between"><span>Başvuru son 3 gün uyarısı</span><span class="g-pill g-pill-ok">Açık</span></div>
+          </div>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-11')">Bildirimlere İzin Ver</button>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-11')">Şimdi Değil</button>
+        </div>
+      </div>` }) },
+  { id:'GIR-11', g:'GIR', title:'Onboarding 6: Planın Hazır', route:'/kurulum/hazir', note:'Kişiselleştirilmiş 26 haftalık çalışma haritası özeti.', links:['BUG-01','GIR-12'],
+    render:()=>({ bar:appBar('Planın Hazır', {back:'GIR-10', sub:'Adım 6 / 6'}), dock:'', body:`
+      <div class="space-y-3.5">
+        <div class="g-prog"><span style="width:100%"></span></div>
+        <div class="g-prism">
+          <span class="g-prism-chip mb-2">Kişisel Plan Oluşturuldu</span>
+          <div class="text-xl font-extrabold">KPSS Lisans · Hedef 88,5</div>
+          <p class="text-xs opacity-90 mt-1">Günde 90 dk tempoyla 54 konunun tamamı sınavdan 3 hafta önce bitiyor.</p>
+          <button class="g-prism-cta mt-4 w-full" onclick="go('BUG-01')">İlk Gününe Başla →</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          ${statBox('186g','Kalan')}
+          ${statBox('54','Konu')}
+          ${statBox('14','Uygun İlan')}
+        </div>
+      </div>` }) },
+  { id:'GIR-12', g:'GIR', title:'Misafir Sınır Kilidi', route:'/misafir-kilit', note:'Misafir kullanıcı kayıt gerektiren özelliğe dokunduğunda çıkan cam duvar.', links:['GIR-02','GIR-03','BUG-01'],
+    render:()=>({ bar:appBar('Ücretsiz Hesap Gerekli', {back:'BUG-01'}), dock:'', body:`
+      <div class="pt-6 space-y-3">
+        <div class="g-card text-center py-6 space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center" style="background:var(--accent-soft);color:var(--accent);">${IC.lock}</div>
+          <div class="g-h2">İlerlemeni Kaydetmek İçin Katıl</div>
+          <p class="g-sub">Hata defteri, kişisel ilan alarmı ve deneme arşivi ücretsiz hesapla hemen açılır.</p>
+          <button class="g-btn g-btn-pri" onclick="go('GIR-03')">Ücretsiz Hesap Oluştur</button>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-02')">Zaten Hesabım Var</button>
+        </div>
+      </div>` }) },
+
+  // ===================== BUG (2) =====================
+  { id:'BUG-01', g:'BUG', title:'Bugün (Ana Sayfa)', route:'/bugun', note:'Kristal Prizma sayaç hero kartı, buzlu cam günlük görevler, ÖSYM & İlanlar v2 kısayolları ve VisionOS yüzen dock.', links:['BUG-03','CAL-04','SOR-03','CAL-18','ATA-02','ORT-01'],
+    render:(ctx)=>({ bar:appBar('', {brand:true, sub:'KPSS Lisans · 6 Eylül', bell:true}), dock:dockHtml('BUG'), body:`
+      ${roleBanner(ctx)}
+      <div class="space-y-3.5">
+        <div class="g-prism">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="g-prism-chip">🔥 12 Gün Seri</span>
+            <button class="g-prism-chip" onclick="go('BUG-03')">Takvim →</button>
+          </div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider opacity-85">KPSS Lisans'a Kalan</div>
+              <div class="text-[36px] font-black leading-none tnum mt-1">186 <span class="text-base font-bold opacity-85">gün</span></div>
+            </div>
+            <div class="text-right text-[11px] opacity-90">
+              <div class="font-bold">Günlük Hedef</div>
+              <div class="tnum font-extrabold text-sm">34 / 60 soru</div>
+            </div>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-white/20 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10.5px] opacity-80 font-semibold">Kaldığın Yer</div>
+              <div class="text-[13px] font-bold truncate">Coğrafya · Türkiye'nin Yer Şekilleri</div>
+            </div>
+            <button class="g-prism-cta shrink-0" onclick="go('CAL-04')">Devam Et</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          ${statBox('55 dk','Bugün')}
+          ${statBox('%78','Doğruluk')}
+          ${statBox('14','Uygun İlan')}
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="g-h2">Bugünkü Akışın</span>
+            <span class="g-micro">3 Görev</span>
+          </div>
+          ${rowItem('Coğrafya Kısa Notu Bitir','Yer Şekilleri · 6 dk kaldı','CAL-04','%70',IC.book)}
+          ${rowItem('15 Soruluk Hızlı Karma Test','Zayıf kazanımlardan seçildi','SOR-03','+15',IC.check)}
+          ${rowItem('Sana Özel 3 Yeni Kamu İlanı','İktisat & 4001 doğrulandı','ATA-02','Yeni',IC.brief)}
+        </div>
+
+        <div class="g-card flex items-center justify-between gap-3 g-card-clickable" onclick="go('CAL-18')">
+          <div>
+            <span class="g-pill g-pill-ok mb-1">Ücretsiz · 2014–2026</span>
+            <div class="g-h2">ÖSYM Çıkmış Soru Analizi</div>
+            <div class="g-sub">2.462 sorunun konu sıcaklık haritası</div>
+          </div>
+          <div class="g-icon-bubble">${IC.spark}</div>
+        </div>
+      </div>` }) },
+  { id:'BUG-03', g:'BUG', title:'Sınav Takvimi & Geri Sayım', route:'/bugun/takvim', note:'2026 ÖSYM sınav ve başvuru tarihlerinin buzlu cam zaman çizelgesi.', links:['BUG-01','ATA-09'],
+    render:()=>({ bar:appBar('2026 Sınav Takvimi', {back:'BUG-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism">
+          <div class="g-prism-chip mb-2">Ana Hedefin</div>
+          <div class="text-lg font-extrabold">KPSS Lisans (GY-GK)</div>
+          <div class="text-xs opacity-90 mt-1">Sınav: 6 Eylül 2026 · Başvuru: 1–13 Temmuz</div>
+        </div>
+        <div class="space-y-2">
+          ${[['KPSS Ön Lisans','4 Ekim 2026 · 214 gün kaldı','214g'],['KPSS Ortaöğretim','25 Ekim 2026 · 235 gün kaldı','235g'],['KPSS DHBT','1 Kasım 2026 · 242 gün kaldı','242g'],['KPSS-2026/1 Merkezi Atama','Temmuz 2026 Tercih Dönemi','Takip']].map(([t,s,b])=>`
+            <div class="g-row" onclick="go('ATA-09')"><div class="flex-1"><div class="text-[13px] font-bold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div><span class="g-pill tnum">${b}</span></div>`).join('')}
+        </div>
+      </div>` }) },
+
+  // ===================== CAL (19) =====================
+  { id:'CAL-01', g:'CAL', title:'Çalış Ana Merkezi', route:'/calis', note:'5 ders ilerleme kartı + Harita Atlası, Kronoloji, Bilgi Kartı ve ÖSYM Analizi kristal kısayolları.', links:['CAL-02','CAL-07','CAL-10','CAL-13','CAL-18','CAL-14'],
+    render:(ctx)=>({ bar:appBar('Çalış', {brand:false, sub:'54 Konu · %52 Tamamlandı', bell:true}), dock:dockHtml('CAL'), body:`
+      ${roleBanner(ctx)}
+      <div class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="g-card g-card-clickable space-y-1.5" onclick="go('CAL-07')">
+            <div class="g-icon-bubble">${IC.map}</div>
+            <div class="text-[13px] font-extrabold">Harita Atlası</div>
+            <div class="text-[11px] opacity-70">81 il · 14 katman</div>
+          </div>
+          <div class="g-card g-card-clickable space-y-1.5" onclick="go('CAL-18')">
+            <div class="g-icon-bubble">${IC.spark}</div>
+            <div class="text-[13px] font-extrabold">ÖSYM Analizi</div>
+            <div class="text-[11px] opacity-70">2014–2026 ısı matrisi</div>
+          </div>
+          <div class="g-card g-card-clickable space-y-1.5" onclick="go('CAL-10')">
+            <div class="g-icon-bubble">${IC.book}</div>
+            <div class="text-[13px] font-extrabold">Kronoloji</div>
+            <div class="text-[11px] opacity-70">Tarih şeridi + quiz</div>
+          </div>
+          <div class="g-card g-card-clickable space-y-1.5" onclick="go('CAL-13')">
+            <div class="g-icon-bubble">${IC.check}</div>
+            <div class="text-[13px] font-extrabold">Bilgi Kartları</div>
+            <div class="text-[11px] opacity-70">32 kart tekrar bekliyor</div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1"><span class="g-h2">Dersler</span><button class="text-xs font-bold" style="color:var(--accent);" onclick="go('CAL-14')">Güncel Bilgiler →</button></div>
+          ${[['Türkçe','8 / 11 konu',73],['Matematik','6 / 14 konu',43],['Tarih','9 / 12 konu',75],['Coğrafya','6 / 9 konu',67],['Vatandaşlık','4 / 8 konu',50]].map(([d,s,p])=>`
+            <div class="g-card g-card-clickable space-y-2" onclick="go('CAL-02')">
+              <div class="flex justify-between items-center"><span class="text-[13.5px] font-extrabold">${d}</span><span class="g-pill tnum">%${p}</span></div>
+              <div class="g-prog"><span style="width:${p}%"></span></div>
+              <div class="text-[11px] opacity-70">${s}</div>
+            </div>`).join('')}
+        </div>
+      </div>` }) },
+  { id:'CAL-02', g:'CAL', title:'Ders Detay & Konular', route:'/calis/ders', note:'Seçilen dersin konu listesi, çıkmış ağırlık rozetleri ve alt ünite akışı.', links:['CAL-03','CAL-04','CAL-01'],
+    render:()=>({ bar:appBar('Coğrafya', {back:'CAL-01', sub:'9 Konu · 18 Soru Ağırlığı'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-prism">
+          <div class="text-xs opacity-85 font-semibold">Ders İlerlemesi</div>
+          <div class="text-2xl font-black tnum mt-0.5">%67 · 6 / 9 Konu</div>
+          <div class="text-[11px] opacity-85 mt-1">ÖSYM'de en çok soru: Yer Şekilleri (4,2 soru/yıl)</div>
+        </div>
+        ${[['Coğrafi Konum','Tamamlandı · 28/30 soru','Tamam'],['Türkiye’nin Yer Şekilleri','Devam ediyor · %70','Aktif'],['İklim ve Bitki Örtüsü','ÖSYM Yüksek Ağırlık','3.1/yıl'],['Nüfus ve Yerleşme','Başlanmadı','2.4/yıl'],['Ekonomik Coğrafya','Başlanmadı','5.2/yıl']].map(([t,s,b])=>rowItem(t,s,'CAL-03',b,IC.book)).join('')}
+      </div>` }) },
+  { id:'CAL-03', g:'CAL', title:'Konu Merkezi', route:'/calis/konu', note:'Tek konu içinde Notlar, Harita, Bilgi Kartı ve Konu Testi 4 cam modülde.', links:['CAL-04','CAL-07','CAL-13','SOR-02','CAL-02'],
+    render:()=>({ bar:appBar('Yer Şekilleri', {back:'CAL-02', sub:'Coğrafya · Konu 2'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <div class="flex justify-between"><span class="g-pill">ÖSYM ~4,2 Soru/Yıl</span><span class="text-xs font-bold tnum">%70</span></div>
+          <div class="g-h2">Türkiye'nin Yer Şekilleri</div>
+          <div class="g-prog"><span style="width:70%"></span></div>
+        </div>
+        <div class="space-y-2">
+          ${rowItem('Kağıt Konu Notu','6 sayfa · Altı çizili özet + tablo','CAL-04','Oku',IC.book)}
+          ${rowItem('Dağlar & Ovalar Haritası','Etkileşimli katmanlı atlas','CAL-07','Harita',IC.map)}
+          ${rowItem('24 Bilgi Kartı','Aralıklı tekrar destesi','CAL-13','Tekrar',IC.spark)}
+          ${rowItem('Konu Testleri (4 Test)','60 çözümlü özgün soru','SOR-02','Çöz',IC.check)}
+        </div>
+      </div>` }) },
+  { id:'CAL-04', g:'CAL', title:'Kağıt Not Okuyucu (K21)', route:'/calis/not', note:'K21 kuralı tam korunur: #FAF7F0 kağıt zemin, diyagonal kullanıcı filigranı ve sakin K29 okuma araç çubuğu.', links:['CAL-03','CAL-06','SOR-03'],
+    render:()=>({ bar:appBar('Konu Notu', {back:'CAL-03', sub:'Sayfa 3 / 6 · Kağıt Modu'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="paper-sheet space-y-2.5">
+          <div class="paper-wm">#U-4821 · ATANIRSIN</div>
+          <div class="flex justify-between items-center relative">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-60">COĞRAFYA · YER ŞEKİLLERİ</span>
+            <span class="text-[11px] font-bold tnum opacity-60">3 / 6</span>
+          </div>
+          <div class="text-[16px] font-extrabold relative">Kırıklı ve Kıvrımlı Dağlar</div>
+          <p class="text-[12.5px] leading-relaxed relative">Ege Bölgesi'ndeki <strong>Kaz, Madra, Yunt, Bozdağlar ve Aydın</strong> dağları horst; aralarındaki Bakırçay, Gediz, Küçük ve Büyük Menderes ovaları graben alanlarıdır.</p>
+          <div class="p-2.5 rounded-xl text-[11.5px] relative" style="background:rgba(21,94,239,0.08);border-left:3px solid #155EEF;">
+            <strong>ÖSYM İpucu:</strong> Nur (Amanos) Dağları Ege dışında yer alan tek büyük kırıklı dağ sistemidir.
+          </div>
+          <p class="text-[12.5px] leading-relaxed relative">Kuzey Anadolu ve Toros dağ kuşakları Alp-Himalaya orojenezi ile oluşmuş kıvrımlı sistemlerdir.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="g-btn g-btn-glass" onclick="go('CAL-06')">Notlarım (2)</button>
+          <button class="g-btn g-btn-glass" onclick="go('SOR-03')">Konu Testini Çöz</button>
+        </div>
+      </div>` }) },
+  { id:'CAL-06', g:'CAL', title:'Kişisel Not & Altı Çizililer', route:'/calis/notlarim', note:'Kullanıcının not üzerinde aldığı vurgular ve kişisel özet kartları.', links:['CAL-04','CAL-03'],
+    render:()=>({ bar:appBar('Kayıtlı Notlarım', {back:'CAL-04'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['Nur (Amanos) Dağı istisnası','Coğrafya · Yer Şekilleri · Sayfa 3'],['Tanzimat vs Islahat Fermanı farkı','Tarih · Dağılma Dönemi · Sayfa 2'],['1982 Anayasası değiştirilemez ilk 3 madde','Vatandaşlık · Temel Haklar']].map(([t,s])=>`
+          <div class="g-card g-card-clickable space-y-1" onclick="go('CAL-04')">
+            <div class="text-[13px] font-bold">${t}</div>
+            <div class="text-[11px] opacity-70">${s}</div>
+          </div>`).join('')}
+      </div>` }) },
+  { id:'CAL-07', g:'CAL', title:'Harita Atlası (K216)', route:'/calis/harita', note:'K216 kartografi korunur; üst katman kontrolleri ve pin bilgi kartı buzlu cam HUD içinde yüzer.', links:['CAL-08','CAL-08b','CAL-09','CAL-01'],
+    render:()=>({ bar:appBar('Türkiye Harita Atlası', {back:'CAL-01', sub:'14 Katman · 81 İl'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          ${['Dağlar (Aktif)','Ovalar','Akarsular','Madenler','UNESCO'].map((c,i)=>`<span class="g-pill ${i===0?'':'g-pill-glass'} shrink-0">${c}</span>`).join('')}
+        </div>
+        <div class="g-card p-3 space-y-2.5">
+          <div class="rounded-2xl p-4 relative overflow-hidden" style="background:linear-gradient(135deg,#D8EBFF,#EAF4FF);border:1px solid rgba(21,94,239,0.18);min-height:175px;">
+            <svg viewBox="0 0 300 130" class="w-full h-36">
+              <path d="M18,52 L58,34 L122,28 L195,24 L268,36 L284,68 L252,96 L186,98 L128,104 L62,94 L22,78 Z" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"/>
+              <circle cx="84" cy="68" r="5" fill="#155EEF"/><circle cx="152" cy="46" r="5" fill="#0284C7"/>
+              <circle cx="234" cy="54" r="6" fill="#BE123C"/><circle cx="176" cy="88" r="5" fill="#0F766E"/>
+            </svg>
+            <div class="absolute bottom-2 left-2 right-2 g-card-soft flex items-center justify-between py-2 px-3" style="background:rgba(255,255,255,0.92);color:#0C1A33;">
+              <div><div class="text-xs font-extrabold">Ağrı Dağı (5.137 m)</div><div class="text-[10.5px] opacity-75">Volkanik · Türkiye'nin en yüksek zirvesi</div></div>
+              <button class="g-pill" onclick="go('CAL-08')">Detay</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="g-btn g-btn-pri" onclick="go('CAL-08b')">Harita Testleri</button>
+          <button class="g-btn g-btn-glass" onclick="go('CAL-09')">Hızlı Quiz</button>
+        </div>
+      </div>` }) },
+  { id:'CAL-08', g:'CAL', title:'Harita Katman & Yer Detayı', route:'/calis/harita/detay', note:'Seçili yerin KPSS soru geçmişi ve ilişkili ders notu.', links:['CAL-07','CAL-04','CAL-09'],
+    render:()=>({ bar:appBar('Ağrı Dağı', {back:'CAL-07', sub:'Volkanik Dağlar Katmanı'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill">ÖSYM 3 Kez Sordu</span>
+          <div class="g-title">Büyük ve Küçük Ağrı</div>
+          <p class="g-sub">Doğu Anadolu'da yer alan sönmüş stratovolkan; üzerinde Türkiye'nin en büyük takke buzulu bulunur.</p>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('CAL-09')">Bu Katmandan Quiz Başlat</button>
+        <button class="g-btn g-btn-glass" onclick="go('CAL-04')">İlgili Notu Aç</button>
+      </div>` }) },
+  { id:'CAL-08b', g:'CAL', title:'Harita Quiz Test Listesi', route:'/calis/harita/testler', note:'12 tematik harita quiz paketi ve en yüksek skorlar.', links:['CAL-09','CAL-07'],
+    render:()=>({ bar:appBar('Harita Testleri', {back:'CAL-07'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Dağlar & Zirveler','15 pin · En iyi %93','%93'],['Delta & Tektonik Ovalar','12 pin · En iyi %83','%83'],['Madenler & Enerji','18 pin · Yeni','Başla'],['UNESCO Mirasları','10 pin · En iyi %100','%100']].map(([t,s,b])=>rowItem(t,s,'CAL-09',b,IC.map)).join('')}
+      </div>` }) },
+  { id:'CAL-09', g:'CAL', title:'Harita Quizi (K216)', route:'/calis/harita/quiz', note:'Harita üstünde nokta bulma sorusu; üstte sakin cam soru kapsülü.', links:['CAL-08b','CAL-07'],
+    render:()=>({ bar:appBar('Harita Quizi · 4/12', {back:'CAL-08b'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card text-center">
+          <div class="g-micro">Haritada Göster</div>
+          <div class="g-h2 mt-1">Çukurova Deltası hangi numaralı alandadır?</div>
+        </div>
+        <div class="g-card p-3">
+          <svg viewBox="0 0 300 130" class="w-full h-36 rounded-xl" style="background:#EAF4FF;">
+            <path d="M18,52 L58,34 L122,28 L195,24 L268,36 L284,68 L252,96 L186,98 L128,104 L62,94 L22,78 Z" fill="#FFFFFF" stroke="#155EEF" stroke-width="2"/>
+            <g font-size="10" font-weight="800" text-anchor="middle">
+              <circle cx="72" cy="70" r="10" fill="#155EEF"/><text x="72" y="74" fill="#FFF">1</text>
+              <circle cx="164" cy="96" r="10" fill="#0F766E"/><text x="164" y="100" fill="#FFF">2</text>
+              <circle cx="152" cy="34" r="10" fill="#155EEF"/><text x="152" y="38" fill="#FFF">3</text>
+              <circle cx="228" cy="64" r="10" fill="#155EEF"/><text x="228" y="68" fill="#FFF">4</text>
+            </g>
+          </svg>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          ${['1 · Gediz','2 · Çukurova (Doğru)','3 · Bafra','4 · Muş'].map((o,i)=>`<button class="g-btn ${i===1?'g-btn-pri':'g-btn-glass'}" onclick="go('CAL-08b')">${o}</button>`).join('')}
+        </div>
+      </div>` }) },
+  { id:'CAL-10', g:'CAL', title:'Tarih Kronolojisi', route:'/calis/kronoloji', note:'Dikey kristal zaman çizgisi + dönem filtreleri.', links:['CAL-11','CAL-11b','CAL-01'],
+    render:()=>({ bar:appBar('Tarih Kronolojisi', {back:'CAL-01', sub:'1876–1938 İnkılap'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">
+          ${['Milli Mücadele','Osmanlı','İslam Tarihi','Çağdaş'].map((d,i)=>`<span class="g-pill ${i===0?'':'g-pill-glass'} shrink-0">${d}</span>`).join('')}
+        </div>
+        <div class="space-y-2">
+          ${[['19 Mayıs 1919','Samsun’a Çıkış · Milli Mücadele başlangıcı'],['22 Haziran 1919','Amasya Genelgesi · Amaç, gerekçe, yöntem'],['23 Temmuz 1919','Erzurum Kongresi · İlk kez milli sınırlar'],['4 Eylül 1919','Sivas Kongresi · Tüm cemiyetler birleşti']].map(([y,t])=>`
+            <div class="g-card g-card-clickable flex gap-3 items-start" onclick="go('CAL-11')">
+              <span class="g-pill tnum shrink-0">${y}</span>
+              <div class="text-xs font-semibold leading-snug">${t}</div>
+            </div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('CAL-11b')">Kronoloji Sıralama Testleri</button>
+      </div>` }) },
+  { id:'CAL-11', g:'CAL', title:'Kronoloji Olay Detayı', route:'/calis/kronoloji/olay', note:'Seçili tarihsel olayın neden-sonuç cam kartı.', links:['CAL-10','CAL-12'],
+    render:()=>({ bar:appBar('Amasya Genelgesi', {back:'CAL-10', sub:'22 Haziran 1919'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill">İhtilal Bildirgesi</span>
+          <div class="g-title">Kurtuluşun Yöntemi İlk Kez Belirlendi</div>
+          <p class="g-sub">"Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır" maddesiyle ulusal egemenliğe ilk vurgu yapılmıştır.</p>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('CAL-12')">Kronoloji Quizini Çöz</button>
+      </div>` }) },
+  { id:'CAL-11b', g:'CAL', title:'Kronoloji Test Listesi', route:'/calis/kronoloji/testler', note:'Dönem bazlı kronoloji sıralama paketleri.', links:['CAL-12','CAL-10'],
+    render:()=>({ bar:appBar('Kronoloji Testleri', {back:'CAL-10'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Kongreler ve Genelgeler','10 sıralama · %90','%90'],['Kurtuluş Savaşı Cepheleri','12 sıralama · %80','%80'],['Atatürk İnkılapları (1923–38)','15 sıralama · Yeni','Başla']].map(([t,s,b])=>rowItem(t,s,'CAL-12',b,IC.book)).join('')}
+      </div>` }) },
+  { id:'CAL-12', g:'CAL', title:'Kronoloji Sıralama Quizi', route:'/calis/kronoloji/quiz', note:'Olayları kronolojik sıraya dizme cam kartları.', links:['CAL-11b','CAL-10'],
+    render:()=>({ bar:appBar('Sıralama · 3/10', {back:'CAL-11b'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card"><div class="g-micro">Eskiden Yeniye Sırala</div><div class="g-h2 mt-1">Hangi olay daha önce gerçekleşti?</div></div>
+        <div class="space-y-2">
+          ${['1 · Amasya Genelgesi (Haziran 1919)','2 · Erzurum Kongresi (Temmuz 1919)','3 · Sivas Kongresi (Eylül 1919)'].map(x=>`<div class="g-row"><div class="text-xs font-bold flex-1">${x}</div><span class="g-pill g-pill-ok">Doğru</span></div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('CAL-11b')">Sonraki Soru →</button>
+      </div>` }) },
+  { id:'CAL-13', g:'CAL', title:'Bilgi Kartları (Flashcards)', route:'/calis/kartlar', note:'Yüksek kontrastlı çevrilebilir buzlu cam kart ve 3 aralıklı tekrar değerlendirme butonu.', links:['CAL-01','CAL-03'],
+    render:()=>({ bar:appBar('Bilgi Kartları · 7/32', {back:'CAL-01'}), dock:'', body:`
+      <div class="space-y-3.5 pt-2">
+        <div class="g-prog"><span style="width:22%"></span></div>
+        <div class="g-card py-8 text-center space-y-3">
+          <span class="g-pill">Vatandaşlık · İdare Hukuku</span>
+          <div class="g-title">Büyükşehir Belediyeleri ne ile kurulur?</div>
+          <div class="g-card-soft text-xs font-bold" style="color:var(--accent);">Cevap: Kanun ile kurulur (Normal belediyeler Cumhurbaşkanı kararı ile).</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button class="g-btn g-btn-danger text-xs" onclick="go('CAL-01')">Zor (1g)</button>
+          <button class="g-btn g-btn-glass text-xs" onclick="go('CAL-01')">İyi (4g)</button>
+          <button class="g-btn g-btn-pri text-xs" onclick="go('CAL-01')">Kolay (9g)</button>
+        </div>
+      </div>` }) },
+  { id:'CAL-14', g:'CAL', title:'Güncel Bilgiler', route:'/calis/guncel', note:'2025–2026 güncel kültür, bilim ve uluslararası gelişmeler akışı.', links:['CAL-15','CAL-01'],
+    render:()=>({ bar:appBar('Güncel Bilgiler', {back:'CAL-01', sub:'2026 KPSS Seçkisi'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['UNESCO 2026 Yeni Miras Listesi','Kültür & Sanat · 3 dk okuma','Yeni'],['TÜBİTAK Kutup Araştırma Üssü','Bilim & Teknoloji · Önemli','Önemli'],['2026 Spor ve Olimpiyat Başlıkları','Spor · 12 madde','Güncel']].map(([t,s,b])=>rowItem(t,s,'CAL-15',b,IC.spark)).join('')}
+      </div>` }) },
+  { id:'CAL-15', g:'CAL', title:'Güncel Bilgi Detayı', route:'/calis/guncel/detay', note:'Kısa hap özet + mini kontrol sorusu.', links:['CAL-14','SOR-03'],
+    render:()=>({ bar:appBar('Güncel Özet', {back:'CAL-14'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill">Kültür & Sanat · 2026</span>
+          <div class="g-title">UNESCO Dünya Mirası Güncel Listesi</div>
+          <p class="g-sub">Türkiye'nin kalıcı listedeki varlık sayısı ve son eklenen ahşap hipostil camiler sınavda yüksek olasılıklıdır.</p>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-03')">Güncel Mini Test Çöz</button>
+      </div>` }) },
+  { id:'CAL-16', g:'CAL', title:'Çalışma Planım (Haftalık)', route:'/calis/plan', note:'Haftalık hedef çubukları ve gün gün çalışma program cam kartları.', links:['CAL-17','BUG-01'],
+    render:()=>({ bar:appBar('Haftalık Planım', {back:'BUG-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <div class="flex justify-between text-xs font-bold"><span>Bu Hafta: 5 / 7 Gün</span><span style="color:var(--accent);">%71</span></div>
+          <div class="g-prog"><span style="width:71%"></span></div>
+        </div>
+        <div class="space-y-2">
+          ${[['Pazartesi · Tarih + 40 Soru','Tamamlandı','OK'],['Salı · Coğrafya + Harita','Tamamlandı','OK'],['Çarşamba · Yer Şekilleri + Karma','Bugün','Aktif'],['Perşembe · Vatandaşlık + Deneme','Planlı','Yarın']].map(([t,s,b])=>rowItem(t,s,'CAL-17',b,IC.book)).join('')}
+        </div>
+      </div>` }) },
+  { id:'CAL-17', g:'CAL', title:'Plan Düzenle', route:'/calis/plan/duzenle', note:'Haftalık gün/saat ve ders ağırlığı ayarı.', links:['CAL-16'],
+    render:()=>({ bar:appBar('Planı Özelleştir', {back:'CAL-16'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">Çalışma Günleri</div>
+          <div class="grid grid-cols-7 gap-1 text-center">${['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map((g,i)=>`<div class="py-2 rounded-xl text-xs font-bold ${i<6?'text-white':''}" style="${i<6?'background:var(--accent);':'background:var(--glass-soft);'}">${g}</div>`).join('')}</div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Günlük Soru Hedefi</span><strong class="tnum">60 Soru</strong></div>
+          <button class="g-btn g-btn-pri" onclick="go('CAL-16')">Planı Güncelle</button>
+        </div>
+      </div>` }) },
+  { id:'CAL-18', g:'CAL', title:'ÖSYM Çıkmış Analizi (K221)', route:'/calis/osym-analiz', note:'2014–2026 (2.462 soru, 54 konu, 3 düzey). Sol sütun sabit cam sıcaklık matrisi; herkese ücretsiz.', links:['CAL-03','SOR-02','CAL-01'],
+    render:()=>({ bar:appBar('ÖSYM Çıkmış Analizi', {back:'CAL-01', sub:'2014–2026 · 2.462 Soru · Ücretsiz'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-tabs">
+          <button class="g-tab active">Lisans</button>
+          <button class="g-tab">Ön Lisans</button>
+          <button class="g-tab">Ortaöğretim</button>
+        </div>
+        <div class="g-card p-3 space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-extrabold">Coğrafya Konu Isı Matrisi</span><span class="g-pill g-pill-ok">Ücretsiz</span></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-[11px] tnum border-collapse">
+              <thead><tr class="opacity-65"><th class="text-left py-1.5 pr-2">Konu</th><th class="px-1.5">22</th><th class="px-1.5">23</th><th class="px-1.5">24</th><th class="px-1.5">25</th><th class="px-1.5">Ort</th></tr></thead>
+              <tbody>
+                ${[['Yer Şekilleri',[4,5,4,4],'4.3'],['Ekonomik Coğ.',[5,6,5,6],'5.5'],['Nüfus & Yerl.',[3,2,3,2],'2.5'],['İklim & Bitki',[3,3,2,3],'2.8']].map(([k,arr,o])=>`
+                  <tr class="border-t border-black/5 cursor-pointer" onclick="go('CAL-03')">
+                    <td class="py-2 pr-2 font-bold">${k}</td>
+                    ${arr.map(v=>`<td class="px-1 text-center"><span class="inline-block w-6 py-0.5 rounded-md font-extrabold" style="background:rgba(21,94,239,${0.08+v*0.09});color:${v>=5?'#FFF':'var(--ink)'};">${v}</span></td>`).join('')}
+                    <td class="px-1.5 text-center font-black" style="color:var(--accent);">${o}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-02')">En Çok Çıkanlardan Test Çöz</button>
+      </div>` }) },
+
+  // ===================== SOR (22) =====================
+  { id:'SOR-01', g:'SOR', title:'Soru & Deneme Merkezi', route:'/soru', note:'Konu testleri, KPSS denemeleri, Hata Defteri, Reels ve İstatistiklere tek cam kokpit.', links:['SOR-02','SOR-06','SOR-07','SOR-08','SOR-12','SOR-15','SOR-18'],
+    render:(ctx)=>({ bar:appBar('Soru Çöz', {sub:'Bugün 34 / 60 · %78 Doğruluk', bell:true}), dock:dockHtml('SOR'), body:`
+      ${roleBanner(ctx)}
+      <div class="space-y-3">
+        <div class="g-prism">
+          <span class="g-prism-chip mb-2">Önerilen Oturum</span>
+          <div class="text-lg font-extrabold">Zayıf Kazanım Karma Testi</div>
+          <p class="text-xs opacity-90 mt-1">Son 7 günde zorlandığın 15 sorudan akıllı seçim.</p>
+          <button class="g-prism-cta mt-3 w-full" onclick="go('SOR-03')">Hemen Başla (15 Soru)</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="g-card g-card-clickable" onclick="go('SOR-02')"><div class="text-[13px] font-extrabold">Konu Testleri</div><div class="text-[11px] opacity-70 mt-0.5">5 ders · 180+ test</div></div>
+          <div class="g-card g-card-clickable" onclick="go('SOR-08')"><div class="text-[13px] font-extrabold">Deneme Sınavı</div><div class="text-[11px] opacity-70 mt-0.5">120 soru · 130 dk</div></div>
+          <div class="g-card g-card-clickable" onclick="go('SOR-12')"><div class="text-[13px] font-extrabold">Hata Defteri</div><div class="text-[11px] opacity-70 mt-0.5">28 bekleyen soru</div></div>
+          <div class="g-card g-card-clickable" onclick="go('SOR-06')"><div class="text-[13px] font-extrabold">Soru Reels</div><div class="text-[11px] opacity-70 mt-0.5">Kaydır-çöz hızlı akış</div></div>
+        </div>
+        ${rowItem('Kişisel Test Oluştur','Ders, zorluk ve süre seç','SOR-07','Özel',IC.spark)}
+        ${rowItem('Soru İstatistiklerim','Ders bazlı net ve hız analizi','SOR-15','%78',IC.check)}
+      </div>` }) },
+  { id:'SOR-02', g:'SOR', title:'Konu Testleri Listesi', route:'/soru/konu-testleri', note:'Ders ve konu filtreli test paketleri.', links:['SOR-02b','SOR-03','SOR-01'],
+    render:()=>({ bar:appBar('Konu Testleri', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="flex gap-1.5 overflow-x-auto pb-1">${['Coğrafya','Tarih','Türkçe','Matematik','Vatandaşlık'].map((d,i)=>`<span class="g-pill ${i===0?'':'g-pill-glass'} shrink-0">${d}</span>`).join('')}</div>
+        ${[['Yer Şekilleri · Test 1','15 soru · En iyi 13/15','%87'],['Yer Şekilleri · Test 2','15 soru · Devam ediyor','7/15'],['İklim ve Bitki · Test 1','15 soru · Yeni','Başla'],['Ekonomik Coğrafya · Karma','20 soru · ÖSYM Tarzı','Yeni']].map(([t,s,b])=>rowItem(t,s,'SOR-02b',b,IC.check)).join('')}
+      </div>` }) },
+  { id:'SOR-02b', g:'SOR', title:'Test Hazırlık Özeti', route:'/soru/konu-testleri/ozet', note:'Başlamadan önce süre, soru sayısı ve çözüm modu seçimi.', links:['SOR-03','SOR-02'],
+    render:()=>({ bar:appBar('Test Özeti', {back:'SOR-02'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <span class="g-pill">Coğrafya · Yer Şekilleri</span>
+          <div class="g-title">Test 2 · Dağlar & Ovalar</div>
+          <div class="grid grid-cols-3 gap-2 pt-1">${statBox('15','Soru')}${statBox('18 dk','Önerilen')}${statBox('Orta','Zorluk')}</div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Anında Çözüm Göster</span><span class="g-pill g-pill-ok">Açık</span></div>
+          <button class="g-btn g-btn-pri" onclick="go('SOR-03')">Testi Başlat</button>
+        </div>
+      </div>` }) },
+  { id:'SOR-03', g:'SOR', title:'Soru Çözme Ekranı (K29)', route:'/soru/coz', note:'K29 sakin sınav kuralı: yüksek okunaklı nötr cam kart, sıfır parlak aksiyon gürültüsü, net A–E şıkları.', links:['SOR-04','SOR-05','SOR-17','SOR-01'],
+    render:()=>({ bar:appBar('Soru 4 / 15', {back:'SOR-01', sub:'08:14 · Coğrafya'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prog"><span style="width:27%"></span></div>
+        <div class="g-card space-y-2">
+          <div class="flex justify-between text-[11px] opacity-65"><span>Kazanım: Kırıklı Dağlar</span><button onclick="go('SOR-17')" class="underline">Bildir</button></div>
+          <p class="text-[13.5px] font-semibold leading-relaxed">Aşağıdaki dağlardan hangisi Ege Bölgesi dışında yer almasına rağmen <strong>kırılma (horst-graben)</strong> hareketleriyle oluşmuştur?</p>
+        </div>
+        <div class="space-y-2">
+          ${[['A','Kaz Dağları',false],['B','Bozdağlar',false],['C','Nur (Amanos) Dağları',true],['D','Kaçkar Dağları',false],['E','Bolkar Dağları',false]].map(([k,t,sel])=>`
+            <div class="g-row" style="${sel?'border-color:var(--accent);background:var(--accent-soft);':''}" onclick="go('SOR-04')">
+              <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold" style="${sel?'background:var(--accent);color:#FFF;':'background:var(--glass-soft);'}">${k}</span>
+              <span class="text-[13px] font-semibold flex-1">${t}</span>
+            </div>`).join('')}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="g-btn g-btn-glass" onclick="go('SOR-04')">Çözümü Gör</button>
+          <button class="g-btn g-btn-glass" onclick="go('SOR-05')">Testi Bitir</button>
+        </div>
+      </div>` }) },
+  { id:'SOR-04', g:'SOR', title:'Soru Çözümü & Açıklama (K29)', route:'/soru/cozum', note:'K29 sakin çözüm anlatımı, doğru-yanlış vurgusu ve Hata Defterine tek dokunuş ekleme.', links:['SOR-03','SOR-05','SOR-12'],
+    render:()=>({ bar:appBar('Çözüm · Soru 4', {back:'SOR-03'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill g-pill-ok">Doğru Cevap: C</span>
+          <div class="g-h2">Nur (Amanos) Dağları</div>
+          <p class="g-sub">Hatay'da uzanan Nur (Amanos) Dağları, Ege Bölgesi dışındaki en belirgin horst örneğidir. Kaçkar ve Bolkar kıvrım dağlarıdır.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="g-btn g-btn-glass" onclick="go('SOR-12')">Deftere Kaydet</button>
+          <button class="g-btn g-btn-glass" onclick="go('SOR-05')">Sonuç Özeti</button>
+        </div>
+      </div>` }) },
+  { id:'SOR-05', g:'SOR', title:'Test Sonuç Özeti', route:'/soru/sonuc', note:'Doğru/yanlış/boş kırılımı, net skoru ve yanlışları tekrar çözme düğmesi.', links:['SOR-12','SOR-03','SOR-01'],
+    render:()=>({ bar:appBar('Test Tamamlandı', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-3.5">
+        <div class="g-prism text-center">
+          <span class="g-prism-chip mb-2">Coğrafya · Test 2</span>
+          <div class="text-4xl font-black tnum">12,50 <span class="text-base font-bold">net</span></div>
+          <div class="text-xs opacity-90 mt-1">13 Doğru · 2 Yanlış · 0 Boş · Süre 11:24</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">${statBox('%87','Başarı')}${statBox('45 sn','Ort. Hız')}${statBox('+65','XP')}</div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-12')">2 Yanlış Soruyu İncele</button>
+        <button class="g-btn g-btn-glass" onclick="go('SOR-01')">Soru Merkezine Dön</button>
+      </div>` }) },
+  { id:'SOR-06', g:'SOR', title:'Soru Reels (K29)', route:'/soru/reels', note:'Tam ekran dikey kaydırmalı hızlı soru akışı; K29 sakin tipografi ve şeffaf cam şıklar.', links:['SOR-04','SOR-01'],
+    render:()=>({ bar:appBar('Soru Reels', {back:'SOR-01', sub:'Tarih · Hızlı Akış'}), dock:'', body:`
+      <div class="space-y-3 pt-1">
+        <div class="g-card py-5 space-y-3">
+          <div class="flex justify-between items-center"><span class="g-pill">İnkılap Tarihi</span><span class="text-[11px] opacity-65">Yukarı kaydır ↑</span></div>
+          <div class="text-[14.5px] font-bold leading-snug">TBMM'yi uluslararası alanda tanıyan ilk antlaşma hangisidir?</div>
+          <div class="space-y-1.5">
+            ${['A · Gümrü Antlaşması (Doğru)','B · Moskova Antlaşması','C · Kars Antlaşması','D · Ankara Antlaşması'].map((o,i)=>`<div class="g-card-soft text-xs font-semibold" style="${i===0?'border-color:var(--ok);background:var(--ok-soft);':''}" onclick="go('SOR-04')">${o}</div>`).join('')}
+          </div>
+        </div>
+        <button class="g-btn g-btn-glass" onclick="go('SOR-04')">Kısa Çözüm Kartı</button>
+      </div>` }) },
+  { id:'SOR-07', g:'SOR', title:'Kişisel Test Oluşturucu', route:'/soru/olustur', note:'Ders, kazanım, soru sayısı ve süre seçerek özel cam test üret.', links:['SOR-03','SOR-01'],
+    render:()=>({ bar:appBar('Özel Test Oluştur', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-3">
+          <div><div class="g-micro mb-1.5">Dersler</div><div class="flex flex-wrap gap-1.5">${['Tarih','Coğrafya','Vatandaşlık','Türkçe'].map((d,i)=>`<span class="g-pill ${i<2?'':'g-pill-glass'}">${d}</span>`).join('')}</div></div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Soru Sayısı</span><strong class="tnum">20 Soru</strong></div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Kaynak</span><strong>Sadece Yanlışlarım + Yeni</strong></div>
+          <button class="g-btn g-btn-pri" onclick="go('SOR-03')">Testi Üret ve Başla</button>
+        </div>
+      </div>` }) },
+  { id:'SOR-08', g:'SOR', title:'Deneme Sınavları Listesi', route:'/soru/denemeler', note:'Tam 120 soruluk GY-GK ve branş denemeleri kataloğu.', links:['SOR-09','SOR-11','SOR-01'],
+    render:()=>({ bar:appBar('Deneme Sınavları', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-tabs"><button class="g-tab active">Genel (120)</button><button class="g-tab">Branş</button><button class="g-tab">Geçmiş</button></div>
+        ${[['2026 Türkiye Geneli #4','120 soru · 130 dk · Canlı Sıralama','Yeni'],['KPSS Lisans Karma #3','120 soru · 89,25 Net','Analiz'],['Tarih Branş Denemesi #7','27 soru · 25 dk','Başla']].map(([t,s,b])=>rowItem(t,s,b==='Analiz'?'SOR-11':'SOR-09',b,IC.check)).join('')}
+      </div>` }) },
+  { id:'SOR-09', g:'SOR', title:'Deneme Giriş & Kurallar', route:'/soru/deneme/giris', note:'130 dakikalık gerçek sınav protokolü ve optik form bilgisi.', links:['SOR-10','SOR-08'],
+    render:()=>({ bar:appBar('Deneme #4', {back:'SOR-08'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism">
+          <span class="g-prism-chip mb-2">ÖSYM Standart Süre</span>
+          <div class="text-xl font-extrabold">Türkiye Geneli Deneme #4</div>
+          <div class="text-xs opacity-90 mt-1">60 Genel Yetenek + 60 Genel Kültür · 130 Dakika</div>
+        </div>
+        <div class="g-card space-y-2 text-xs">
+          <div>• 4 yanlış 1 doğruyu götürür.</div>
+          <div>• Optik form çekmecesiyle boş sorulara anında dönebilirsin.</div>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-10')">Sınavı Başlat</button>
+      </div>` }) },
+  { id:'SOR-10', g:'SOR', title:'Aktif Deneme Sınavı', route:'/soru/deneme/aktif', note:'Gerçek sınav akışı + üstte optik numaratör ve geri sayım.', links:['SOR-11','SOR-09'],
+    render:()=>({ bar:appBar('Deneme #4 · 42/120', {back:'SOR-09', sub:'Kalan 01:28:15'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="flex gap-1 overflow-x-auto pb-1">${[40,41,42,43,44,45,46].map(n=>`<span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 tnum" style="${n===42?'background:var(--accent);color:#FFF;':'background:var(--glass);border:1px solid var(--glass-rim);'}">${n}</span>`).join('')}</div>
+        <div class="g-card space-y-2">
+          <div class="g-micro">Genel Kültür · Tarih (Soru 42)</div>
+          <p class="text-[13px] font-semibold leading-relaxed">Osmanlı Devleti'nde ilk kez bütçe denkliğini sağlamak amacıyla yapılan mali düzenleme hangi sadrazam döneminde gerçekleşmiştir?</p>
+        </div>
+        <div class="space-y-1.5">${['A · Tarhuncu Ahmet Paşa','B · Köprülü Mehmet Paşa','C · Sokullu Mehmet Paşa','D · Alemdar Mustafa Paşa','E · Kuyucu Murat Paşa'].map((o,i)=>`<div class="g-row py-2.5" style="${i===0?'border-color:var(--accent);background:var(--accent-soft);':''}" onclick="go('SOR-11')"><span class="text-xs font-semibold">${o}</span></div>`).join('')}</div>
+        <button class="g-btn g-btn-glass" onclick="go('SOR-11')">Optik Form & Sınavı Bitir</button>
+      </div>` }) },
+  { id:'SOR-11', g:'SOR', title:'Deneme Analiz Karnesi', route:'/soru/deneme/analiz', note:'P3 tahmini puanı, GY-GK ders net tablosu ve Türkiye yüzdelik dilimi.', links:['SOR-12','SOR-15','SOR-08'],
+    render:()=>({ bar:appBar('Deneme Karnesi', {back:'SOR-08'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism text-center">
+          <span class="g-prism-chip mb-2">Tahmini KPSS P3</span>
+          <div class="text-4xl font-black tnum">89,42</div>
+          <div class="text-xs opacity-90 mt-1">93,75 Toplam Net · İlk %4,2 Dilim</div>
+        </div>
+        <div class="g-card space-y-2 text-xs">
+          ${[['Türkçe','24D · 4Y','23,00'],['Matematik','21D · 2Y','20,50'],['Tarih','23D · 3Y','22,25'],['Coğrafya','16D · 2Y','15,50'],['Vatandaşlık','13D · 2Y','12,50']].map(([d,s,n])=>`
+            <div class="flex justify-between items-center py-1 border-b border-black/5 last:border-0"><span class="font-bold">${d}</span><span class="opacity-65 tnum">${s}</span><strong class="tnum" style="color:var(--accent);">${n}</strong></div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-12')">Yanlışları Hata Defterinde Aç</button>
+      </div>` }) },
+  { id:'SOR-12', g:'SOR', title:'Hata Defteri', route:'/soru/hata-defteri', note:'Yanlış ve boş bırakılan soruların ders bazlı aralıklı tekrar kuyruğu.', links:['SOR-13','SOR-03','SOR-01'],
+    render:()=>({ bar:appBar('Hata Defteri', {back:'SOR-01', sub:'28 Aktif Soru'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card flex justify-between items-center">
+          <div><div class="g-h2">Tekrar Kuyruğu</div><div class="g-sub">12 soru bugün tekrar edilmeli</div></div>
+          <button class="g-pill" onclick="go('SOR-03')">12'sini Çöz</button>
+        </div>
+        ${[['Coğrafya · Kırıklı Dağlar','2 kez yanlış · Bugün tekrar','Tekrar'],['Tarih · Islahat Fermanı','1 kez yanlış · 2 gün önce','İncele'],['Matematik · İşçi Problemleri','3 kez yanlış · Kritik','Kritik']].map(([t,s,b])=>rowItem(t,s,'SOR-13',b,IC.book)).join('')}
+      </div>` }) },
+  { id:'SOR-13', g:'SOR', title:'Hata Kartı Detayı', route:'/soru/hata-defteri/detay', note:'Hatalı seçimin, doğru çözüm ve kişisel notun yan yana.', links:['SOR-12','SOR-03'],
+    render:()=>({ bar:appBar('Hata İncele', {back:'SOR-12'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill g-pill-bad">Senin Cevabın: B · Doğru: A</span>
+          <div class="g-h2">Tarhuncu Ahmet Paşa Bütçesi</div>
+          <p class="g-sub">17. yüzyılda ilk kez denk bütçe çalışması Tarhuncu Ahmet Paşa tarafından IV. Mehmet döneminde yapılmıştır.</p>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('SOR-12')">Öğrendim · Defterden Kaldır</button>
+      </div>` }) },
+  { id:'SOR-14', g:'SOR', title:'Favori / Kaydedilen Sorular', route:'/soru/favoriler', note:'Yıldızlanan özgün ve çıkmış benzeri sorular.', links:['SOR-04','SOR-01'],
+    render:()=>({ bar:appBar('Kaydedilen Sorular', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Vatandaşlık · Yönetmelik Hiyerarşisi','Kaydedildi · 2 gün önce'],['Coğrafya · Fön Rüzgarları Harita','Kaydedildi · 5 gün önce'],['Türkçe · Paragraf Yapı Sorusu','Kaydedildi · 1 hafta önce']].map(([t,s])=>rowItem(t,s,'SOR-04','★',IC.spark)).join('')}
+      </div>` }) },
+  { id:'SOR-15', g:'SOR', title:'Soru & Net İstatistikleri', route:'/soru/istatistik', note:'Son 30 gün doğruluk eğrisi ve ders başarı barları.', links:['SOR-16','SOR-11','SOR-01'],
+    render:()=>({ bar:appBar('Performans Analizi', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="grid grid-cols-3 gap-2">${statBox('1.840','Toplam')}${statBox('%78','Doğruluk')}${statBox('41 sn','Ort. Süre')}</div>
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">Ders Başarı Oranı</div>
+          ${[['Türkçe',84],['Tarih',81],['Coğrafya',79],['Vatandaşlık',74],['Matematik',68]].map(([d,p])=>`
+            <div class="space-y-1"><div class="flex justify-between text-xs font-bold"><span>${d}</span><span class="tnum">%${p}</span></div><div class="g-prog"><span style="width:${p}%"></span></div></div>`).join('')}
+        </div>
+        <button class="g-btn g-btn-glass" onclick="go('SOR-16')">Kazanım Bazlı Zayıf Noktalar →</button>
+      </div>` }) },
+  { id:'SOR-16', g:'SOR', title:'Zayıf Kazanım Haritası', route:'/soru/zayif-konular', note:'En düşük doğruluklu 5 alt kazanım ve tek tıkla hedef test.', links:['SOR-03','SOR-15'],
+    render:()=>({ bar:appBar('Zayıf Kazanımlar', {back:'SOR-15'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Matematik · Hareket Problemleri','%48 doğruluk · 25 soru','%48'],['Vatandaşlık · İdare Hukuku','%54 doğruluk · 32 soru','%54'],['Coğrafya · Maden Rezervleri','%59 doğruluk · 18 soru','%59']].map(([t,s,b])=>rowItem(t,s,'SOR-03',b,IC.check)).join('')}
+      </div>` }) },
+  { id:'SOR-17', g:'SOR', title:'Soru Hata Bildirimi', route:'/soru/bildir', note:'Soru içeriği veya cevap anahtarı için hızlı geri bildirim.', links:['SOR-03'],
+    render:()=>({ bar:appBar('Soru Bildir', {back:'SOR-03'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">Sorun Türünü Seç</div>
+          ${['Cevap anahtarı hatalı','Yazım / ifade belirsizliği','Müfredat dışı bilgi','Görsel yüklenmiyor'].map((r,i)=>`<div class="g-card-soft text-xs font-semibold" style="${i===0?'border-color:var(--accent);':''}">${r}</div>`).join('')}
+          <button class="g-btn g-btn-pri" onclick="go('SOR-03')">Bildirimi Gönder</button>
+        </div>
+      </div>` }) },
+  { id:'SOR-18', g:'SOR', title:'Günlük Görevler & Seri', route:'/soru/gorevler', note:'Günlük mikro hedefler ve seri koruma durumu.', links:['SOR-19','BUG-01'],
+    render:()=>({ bar:appBar('Günlük Görevler', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism"><div class="text-lg font-extrabold">🔥 12 Günlük Seri Aktif</div><div class="text-xs opacity-90 mt-1">Bugünkü 3 görevden 2'si tamamlandı.</div></div>
+        ${rowItem('20 Soru Çöz','Tamamlandı · +40 XP','SOR-03','Bitti',IC.check)}
+        ${rowItem('10 Bilgi Kartı Tekrarla','Tamamlandı · +20 XP','CAL-13','Bitti',IC.spark)}
+        ${rowItem('1 Harita Quizi Bitir','Devam ediyor · +35 XP','CAL-09','Başla',IC.map)}
+      </div>` }) },
+  { id:'SOR-19', g:'SOR', title:'Liderlik & Haftalık Lig', route:'/soru/lig', note:'İsteğe bağlı sakin çalışma ligi (ayarlardan gizlenebilir).', links:['SOR-18','PRF-01'],
+    render:()=>({ bar:appBar('Haftalık Çalışma Ligi', {back:'SOR-18'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['1 · Zeynep K.','1.420 XP · 18g seri'],['2 · Ahmet T.','1.290 XP · 14g seri'],['3 · Elif Y. (Sen)','1.185 XP · 12g seri'],['4 · Mert A.','1.090 XP · 9g seri']].map(([n,s],i)=>`
+          <div class="g-row" style="${i===2?'border-color:var(--accent);background:var(--accent-soft);':''}"><div class="flex-1"><div class="text-xs font-extrabold">${n}</div><div class="text-[11px] opacity-70 tnum">${s}</div></div></div>`).join('')}
+      </div>` }) },
+  { id:'SOR-20', g:'SOR', title:'Çıkmış Benzeri Paketler', route:'/soru/cikmis-benzeri', note:'2018–2025 ÖSYM tarzı analiz edilmiş seçki paketleri.', links:['SOR-03','CAL-18'],
+    render:()=>({ bar:appBar('ÖSYM Tarzı Seçkiler', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['2025 KPSS Benzeri Karma','60 soru · GY-GK','Başla'],['2024 Zorlayıcı Paragraflar','25 soru · Türkçe','Başla'],['2023–25 Tarih Kritik Sorular','30 soru · Tarih','Başla']].map(([t,s,b])=>rowItem(t,s,'SOR-03',b,IC.spark)).join('')}
+      </div>` }) },
+  { id:'SOR-21', g:'SOR', title:'Soru Arama & Etiketler', route:'/soru/ara', note:'Anahtar kelimeyle soru bankasında anında tarama.', links:['SOR-04','SOR-01'],
+    render:()=>({ bar:appBar('Soru Ara', {back:'SOR-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card-soft text-xs font-semibold">🔍 "Amasya Genelgesi" · 14 soru bulundu</div>
+        ${rowItem('Amasya Genelgesi ulusal egemenlik maddesi','Tarih · Kolay','SOR-04','Gör',IC.book)}
+        ${rowItem('Amasya Görüşmeleri temsilci eşleştirmesi','Tarih · Orta','SOR-04','Gör',IC.book)}
+      </div>` }) },
+
+  // ===================== ATA (13) =====================
+  { id:'ATA-01', g:'ATA', title:'Atama & Kariyer Merkezi', route:'/atama', note:'Sana özel doğrulanmış ilan sayısı, başvuru takibi, taban puan ve tercih simülatörü tek kristal merkezde.', links:['ATA-02','ATA-05','ATA-06','ATA-07','ATA-08','ATA-09','PRF-08'],
+    render:(ctx)=>({ bar:appBar('Atama', {sub:'İktisat · P3 Hedef 88,5', bell:true}), dock:dockHtml('ATA'), body:`
+      ${roleBanner(ctx)}
+      <div class="space-y-3.5">
+        <div class="g-prism">
+          <div class="flex justify-between items-center mb-2">
+            <span class="g-prism-chip">K232 İlan Motoru</span>
+            <button class="g-prism-chip" onclick="go('PRF-08')">İlan Profilim</button>
+          </div>
+          <div class="text-xl font-extrabold">14 İlan Sana Birebir Uygun</div>
+          <p class="text-xs opacity-90 mt-1">Bölüm (İktisat), yaş, P3 puanı ve 4001 şartları doğrulandı.</p>
+          <button class="g-prism-cta mt-3 w-full" onclick="go('ATA-02')">Sana Özel İlanları Aç →</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="g-card g-card-clickable" onclick="go('ATA-05')"><div class="text-[13px] font-extrabold">Başvurularım</div><div class="text-[11px] opacity-70 mt-0.5">3 aktif takip</div></div>
+          <div class="g-card g-card-clickable" onclick="go('ATA-06')"><div class="text-[13px] font-extrabold">Taban Puanlar</div><div class="text-[11px] opacity-70 mt-0.5">2024–2025 arşivi</div></div>
+          <div class="g-card g-card-clickable" onclick="go('ATA-07')"><div class="text-[13px] font-extrabold">Puan Hesapla</div><div class="text-[11px] opacity-70 mt-0.5">P3 · P93 · P94</div></div>
+          <div class="g-card g-card-clickable" onclick="go('ATA-08')"><div class="text-[13px] font-extrabold">Tercih Robotu</div><div class="text-[11px] opacity-70 mt-0.5">30 kadro simülasyonu</div></div>
+        </div>
+        ${rowItem('Atama & Tercih Takvimi','Merkezi yerleştirme ve açıktan alımlar','ATA-09','2026',IC.brief)}
+        ${rowItem('Nitelik Kodu Rehberi (4001, 4421...)','Kod anlamı ve eşleşen bölümler','ATA-10','Ara',IC.book)}
+      </div>` }) },
+  { id:'ATA-02', g:'ATA', title:'Kamu İlanları v2 (K232)', route:'/atama/ilanlar', note:'3 sekme (Yeni / Sana Özel / Akademik), uygunluk rozetleri ve akordeon filtre bağlantısı.', links:['ATA-03','ATA-04','PRF-08','ATA-01'],
+    render:()=>({ bar:appBar('Kamu İlanları', {back:'ATA-01', rightHtml:`<button class="g-orb-btn" onclick="go('ATA-03')" aria-label="Filtre">${IC.gear}</button>`}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-tabs"><button class="g-tab">Yeni (42)</button><button class="g-tab active">Sana Özel (14)</button><button class="g-tab">Akademik</button></div>
+        ${[
+          ['Hazine ve Maliye Bakanlığı','250 Uzman Yardımcısı · Ankara · P3 ≥ 80','Son 4 gün','%100 Uygun'],
+          ['SGK Merkez Teşkilatı','120 Büro Personeli · 4001 Lisans · 28 İl','Son 9 gün','%100 Uygun'],
+          ['TCMB Veri Analisti Alımı','35 Kadro · İktisat / İstatistik · YDS 70','Son 12 gün','Şartı İncele']
+        ].map(([k,s,d,u])=>`
+          <div class="g-card g-card-clickable space-y-2" onclick="go('ATA-04')">
+            <div class="flex justify-between items-center"><span class="g-pill ${u.includes('100')?'g-pill-ok':'g-pill-warn'}">${u}</span><span class="text-[11px] font-bold tnum" style="color:var(--bad);">${d}</span></div>
+            <div class="text-[14px] font-extrabold leading-snug">${k}</div>
+            <div class="text-[11.5px] opacity-75">${s}</div>
+          </div>`).join('')}
+      </div>` }) },
+  { id:'ATA-03', g:'ATA', title:'İlan Filtreleri (Akordeon)', route:'/atama/ilanlar/filtre', note:'K232 sayaçlı akordeon filtreler: şehir, kurum, puan türü, KPSS barajı ve başvuru şekli.', links:['ATA-02'],
+    render:()=>({ bar:appBar('İlan Filtrele', {back:'ATA-02'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['Şehir','Ankara, İstanbul, İzmir (3)','3'],['Kurum Türü','Bakanlıklar, Üniversiteler','2'],['Puan Türü','KPSS P3 · 4001 / 4421','1'],['Başvuru Durumu','Sadece Açık İlanlar','Açık']].map(([t,s,b])=>`
+          <div class="g-card flex justify-between items-center"><div><div class="text-xs font-extrabold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div><span class="g-pill">${b}</span></div>`).join('')}
+        <button class="g-btn g-btn-pri mt-2" onclick="go('ATA-02')">14 İlanı Göster</button>
+      </div>` }) },
+  { id:'ATA-04', g:'ATA', title:'İlan Ayrıntı & Doğrulama (K233)', route:'/atama/ilan/detay', note:'Doğrulanmış VE/VEYA şart matrisi, resmi metin alıntısı ve 2A başvuru zaman çizelgesi.', links:['ATA-04b','ATA-05','ATA-02'],
+    render:()=>({ bar:appBar('İlan Detayı', {back:'ATA-02', sub:'Resmi Gazete Doğrulandı'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <div class="flex justify-between"><span class="g-pill g-pill-ok">✓ 4 / 4 Şart Uygun</span><span class="text-[11px] font-bold" style="color:var(--bad);">Son 4 Gün</span></div>
+          <div class="g-title">Hazine ve Maliye Uzman Yrd.</div>
+          <div class="g-sub">250 Kadro · Ankara · Kariyer Kapısı Online Başvuru</div>
+        </div>
+        <div class="g-card space-y-2">
+          <div class="g-h2">Doğrulanmış Şartlar (VE / VEYA)</div>
+          <div class="text-xs space-y-1.5">
+            <div class="g-card-soft flex justify-between"><span>Bölüm: İktisat VEYA Maliye</span><span class="g-pill g-pill-ok">Uygun</span></div>
+            <div class="g-card-soft flex justify-between"><span>KPSS P3 ≥ 80 (VE)</span><span class="g-pill g-pill-ok">88,5</span></div>
+            <div class="g-card-soft flex justify-between"><span>Yaş: 35 yaşını doldurmamış</span><span class="g-pill g-pill-ok">Uygun</span></div>
+          </div>
+          <div class="text-[11px] italic opacity-75 pt-1">"Kaynak alıntı: Madde 4/b — İİBF ve SBF iktisat mezunları başvurabilir."</div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button class="g-btn g-btn-glass" onclick="go('ATA-04b')">Tam Resmi Metin</button>
+          <button class="g-btn g-btn-pri" onclick="go('ATA-05')">Takibe Al</button>
+        </div>
+      </div>` }) },
+  { id:'ATA-04b', g:'ATA', title:'Tam İlan Metni (HTML/PDF)', route:'/atama/ilan/tam-metin', note:'Resmi duyurunun kesintisiz okuyucu modu ve belge indirme.', links:['ATA-04'],
+    render:()=>({ bar:appBar('Resmi İlan Metni', {back:'ATA-04', sub:'Resmi Gazete · PDF'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="paper-sheet space-y-2 text-xs leading-relaxed">
+          <div class="font-extrabold text-sm">T.C. HAZİNE VE MALİYE BAKANLIĞI GİRİŞ SINAVI DUYURUSU</div>
+          <p><strong>1. GENEL BİLGİLER:</strong> Bakanlığımız merkez teşkilatında görevlendirilmek üzere 250 adet Uzman Yardımcısı alınacaktır.</p>
+          <p><strong>2. BAŞVURU ŞARTLARI:</strong> 657 sayılı DMK m.48 şartlarını taşımak, 2025/2026 KPSS P3 puan türünden en az 80 puan almış olmak.</p>
+          <p><strong>3. BAŞVURU ŞEKLİ:</strong> e-Devlet Kariyer Kapısı üzerinden 18–28 tarihleri arasında dijital olarak yapılacaktır.</p>
+        </div>
+        <button class="g-btn g-btn-glass" onclick="go('ATA-04')">Özete Dön</button>
+      </div>` }) },
+  { id:'ATA-05', g:'ATA', title:'Başvurularım & Takip', route:'/atama/basvurularim', note:'Takibe alınan ve başvurulan ilanların aşama ve belge kontrol listesi.', links:['ATA-11b','ATA-04','ATA-01'],
+    render:()=>({ bar:appBar('Başvurularım', {back:'ATA-01', sub:'3 Aktif Süreç'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['Hazine ve Maliye Uzman Yrd.','Belgeler %80 hazır · Son 4 gün','Hazırlanıyor'],['SGK Büro Personeli','Kariyer Kapısı gönderildi · Sonuç bekleniyor','Başvuruldu'],['Adalet Bakanlığı Zabıt Katibi','Mülakat tarihi açıklandı','Mülakat']].map(([t,s,b])=>rowItem(t,s,'ATA-11b',b,IC.brief)).join('')}
+      </div>` }) },
+  { id:'ATA-06', g:'ATA', title:'Taban Puanlar Arşivi', route:'/atama/taban-puanlar', note:'Kurum, şehir ve nitelik koduna göre son 4 yerleştirmedeki en düşük puanlar.', links:['ATA-08','ATA-01'],
+    render:()=>({ bar:appBar('Taban Puanlar', {back:'ATA-01', sub:'2024/2 – 2025/2'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card-soft text-xs font-semibold">🔍 İktisat (4421) · Lisans P3</div>
+        ${[['TCDD · Memur · Ankara','2025/2 · 12 Kadro','86,42'],['SGK · Memur · İzmir','2025/2 · 8 Kadro','87,15'],['DSİ · Memur · Eskişehir','2025/1 · 5 Kadro','85,90'],['EÜAŞ · Memur · Bursa','2025/1 · 4 Kadro','86,88']].map(([t,s,p])=>`
+          <div class="g-row" onclick="go('ATA-08')"><div class="flex-1"><div class="text-xs font-bold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div><span class="g-pill tnum">${p}</span></div>`).join('')}
+      </div>` }) },
+  { id:'ATA-07', g:'ATA', title:'KPSS Puan Hesaplayıcı', route:'/atama/puan-hesapla', note:'GY ve GK netlerinden anlık P3, P93 ve P94 tahmini hesaplama.', links:['ATA-06','ATA-01'],
+    render:()=>({ bar:appBar('Puan Hesapla', {back:'ATA-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism text-center">
+          <div class="g-prism-chip mb-2">Tahmini KPSS P3</div>
+          <div class="text-4xl font-black tnum">88,74</div>
+          <div class="text-xs opacity-90 mt-1">GY: 44,5 Net · GK: 48,0 Net</div>
+        </div>
+        <div class="g-card space-y-2 text-xs">
+          <div class="g-card-soft flex justify-between"><span>Genel Yetenek (46D / 6Y)</span><strong class="tnum">44,50 Net</strong></div>
+          <div class="g-card-soft flex justify-between"><span>Genel Kültür (50D / 8Y)</span><strong class="tnum">48,00 Net</strong></div>
+          <button class="g-btn g-btn-pri mt-1" onclick="go('ATA-06')">Bu Puanla Gelen Kadrolar</button>
+        </div>
+      </div>` }) },
+  { id:'ATA-08', g:'ATA', title:'Tercih Robotu & Simülatör', route:'/atama/tercih-robotu', note:'30 tercihe kadar olasılık rozetli (Yüksek / Orta / Sürpriz) tercih listesi.', links:['ATA-06','ATA-01'],
+    render:()=>({ bar:appBar('Tercih Robotu', {back:'ATA-01', sub:'Puan 88,74 · 8/30 Kadro'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['1 · TCDD Ankara · 4421','Taban 86,42 · +2,32 fark','Yüksek','g-pill-ok'],['2 · SGK İzmir · 4421','Taban 87,15 · +1,59 fark','Yüksek','g-pill-ok'],['3 · DHMİ Antalya · 4001','Taban 89,10 · -0,36 fark','Sınırda','g-pill-warn']].map(([t,s,b,c])=>`
+          <div class="g-card flex justify-between items-center gap-2"><div><div class="text-xs font-extrabold">${t}</div><div class="text-[11px] opacity-70 tnum">${s}</div></div><span class="g-pill ${c}">${b}</span></div>`).join('')}
+        <button class="g-btn g-btn-pri" onclick="go('ATA-06')">Yeni Kadro Ekle</button>
+      </div>` }) },
+  { id:'ATA-09', g:'ATA', title:'Atama & Yerleştirme Takvimi', route:'/atama/takvim', note:'Merkezi yerleştirmeler ve büyük bakanlık alım dönemleri.', links:['ATA-02','BUG-03'],
+    render:()=>({ bar:appBar('Atama Takvimi', {back:'ATA-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['KPSS-2026/1 Merkezi Tercih','Temmuz 2026 · ÖSYM AİS'],['Sağlık Bakanlığı Sözleşmeli Alım','Mayıs 2026 · Tahmini'],['KPSS-2026/2 Merkezi Tercih','Aralık 2026 · ÖSYM AİS']].map(([t,s])=>rowItem(t,s,'ATA-02','Takip',IC.brief)).join('')}
+      </div>` }) },
+  { id:'ATA-10', g:'ATA', title:'Nitelik Kodu Rehberi', route:'/atama/nitelik-kodlari', note:'4001, 4421, 7225 gibi kodların net açıklaması.', links:['ATA-02','ATA-01'],
+    render:()=>({ bar:appBar('Nitelik Kodları', {back:'ATA-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['4001','Herhangi bir lisans programından mezun olmak.'],['4421','Ekonomi, İktisat, İş İdaresi ve İktisat lisans mezunları.'],['7225','Güvenlik tahkikatının olumlu sonuçlanması.']].map(([k,a])=>`
+          <div class="g-card space-y-1"><span class="g-pill mono">${k}</span><div class="text-xs leading-relaxed">${a}</div></div>`).join('')}
+      </div>` }) },
+  { id:'ATA-11', g:'ATA', title:'Mülakat & Evrak Rehberi', route:'/atama/mulakat', note:'Atama sonrası istenen evraklar ve sözlü sınav hazırlık rehberi.', links:['ATA-05','ATA-01'],
+    render:()=>({ bar:appBar('Evrak & Mülakat', {back:'ATA-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card space-y-2">
+          <div class="g-h2">Hazır Evrak Kontrolü</div>
+          ${['e-Devlet Mezuniyet Belgesi ✓','KPSS Sonuç Belgesi ✓','Adli Sicil & Askerlik Durum ✓','Sağlık Kurulu Raporu (Bekliyor)'].map(x=>`<div class="g-card-soft text-xs font-semibold">${x}</div>`).join('')}
+        </div>
+      </div>` }) },
+  { id:'ATA-11b', g:'ATA', title:'Başvuru Düzenle & Notlar', route:'/atama/basvurularim/duzenle', note:'Kişisel başvuru durumu, mülakat tarihi ve özel evrak hatırlatması düzenleme.', links:['ATA-05','ATA-04'],
+    render:()=>({ bar:appBar('Başvuruyu Düzenle', {back:'ATA-05'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">Hazine ve Maliye Uzman Yrd.</div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Aşama</span><strong style="color:var(--accent);">Belgeler Hazırlanıyor</strong></div>
+          <div class="g-card-soft flex justify-between text-xs"><span>Hatırlatma</span><strong>Son 2 gün sabah 09:00</strong></div>
+          <div class="g-card-soft text-xs"><strong>Not:</strong> YDS sonuç belgesini PDF olarak Kariyer Kapısı'na ekle.</div>
+          <button class="g-btn g-btn-pri" onclick="go('ATA-05')">Değişiklikleri Kaydet</button>
+        </div>
+      </div>` }) },
+
+  // ===================== PRF (9) =====================
+  { id:'PRF-01', g:'PRF', title:'Profil Merkezi', route:'/profil', note:'Kullanıcı kristal kimlik kartı, Premium durumu, İlan Profilim (PRF-08) ve Ayarlar erişimi.', links:['PRF-02','PRF-03','PRF-04','PRF-08','ODE-01','AYR-01'],
+    render:(ctx)=>({ bar:appBar('Profil', {rightHtml:`<button class="g-orb-btn" onclick="go('AYR-01')" aria-label="Ayarlar">${IC.gear}</button>`}), dock:dockHtml('PRF'), body:`
+      <div class="space-y-3.5">
+        <div class="g-prism flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-black" style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.38);">EY</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-base font-extrabold truncate">${ctx.role==='guest'?'Misafir Kullanıcı':'Elif Yılmaz'}</div>
+            <div class="text-xs opacity-90">KPSS Lisans · İktisat · Hedef 88,5</div>
+            <span class="g-prism-chip mt-1.5">${ctx.role==='premium'?'✦ Premium Aktif':(ctx.role==='free'?'Ücretsiz Plan':'Misafir')}</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">${statBox('12g','Seri')}${statBox('1.840','Soru')}${statBox('14','Uygun İlan')}</div>
+        <div class="space-y-2">
+          ${rowItem('İlan Profilim (K232)','Bölüm, puan, şehir ve şart eşleştirme','PRF-08','%95',IC.brief)}
+          ${rowItem('Rozetler & Başarımlar','14 / 24 rozet kazanıldı','PRF-03','14',IC.spark)}
+          ${rowItem('Çalışma Geçmişi & Rapor','Haftalık ve aylık çalışma dökümü','PRF-04','Gör',IC.book)}
+          ${rowItem('Profili & Hedefi Düzenle','Sınav düzeyi, hedef puan, tempo','PRF-02','',IC.user)}
+          ${rowItem('Abonelik & Planım',ctx.role==='premium'?'6 Aylık Premium aktif':'7 gün ücretsiz dene','ODE-01',ctx.role==='premium'?'Aktif':'Yükselt',IC.lock)}
+        </div>
+      </div>` }) },
+  { id:'PRF-02', g:'PRF', title:'Profil & Hedef Düzenle', route:'/profil/duzenle', note:'Ad, sınav düzeyi, hedef puan ve günlük soru hedefi güncelleme.', links:['PRF-01'],
+    render:()=>({ bar:appBar('Profili Düzenle', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-card-soft"><div class="g-micro">Ad Soyad</div><div class="text-xs font-bold mt-0.5">Elif Yılmaz</div></div>
+          <div class="g-card-soft"><div class="g-micro">Sınav Düzeyi</div><div class="text-xs font-bold mt-0.5">KPSS Lisans (B Grubu)</div></div>
+          <div class="g-card-soft"><div class="g-micro">Hedef Puan</div><div class="text-xs font-bold mt-0.5 tnum">88,5 P3</div></div>
+          <button class="g-btn g-btn-pri" onclick="go('PRF-01')">Kaydet</button>
+        </div>
+      </div>` }) },
+  { id:'PRF-03', g:'PRF', title:'Rozetler & Başarımlar', route:'/profil/rozetler', note:'Süreklilik, harita ustalığı ve deneme disiplini kristal rozetleri.', links:['PRF-01'],
+    render:()=>({ bar:appBar('Rozetlerim', {back:'PRF-01', sub:'14 / 24 Kazanıldı'}), dock:'', body:`
+      <div class="grid grid-cols-2 gap-2.5">
+        ${[['🔥 7 Gün Seri','Kazanıldı',true],['🗺️ Harita Ustası','Kazanıldı',true],['🎯 1.000 Soru','Kazanıldı',true],['🏆 30 Gün Seri','12 / 30 gün',false]].map(([t,s,ok])=>`
+          <div class="g-card text-center space-y-1.5" style="${ok?'':'opacity:0.6;'}">
+            <div class="text-lg font-extrabold">${t}</div>
+            <span class="g-pill ${ok?'g-pill-ok':'g-pill-glass'}">${s}</span>
+          </div>`).join('')}
+      </div>` }) },
+  { id:'PRF-04', g:'PRF', title:'Çalışma Geçmişi', route:'/profil/gecmis', note:'Gün gün çözülen soru, okunan not ve harcanan süre çizelgesi.', links:['PRF-05','PRF-01'],
+    render:()=>({ bar:appBar('Çalışma Geçmişi', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['Bugün · 55 dk','34 soru · 2 not · %78 doğruluk'],['Dün · 92 dk','65 soru · 1 harita quizi · %82'],['Pazartesi · 78 dk','50 soru · Tarih kronoloji · %80']].map(([t,s])=>rowItem(t,s,'PRF-05','',IC.book)).join('')}
+      </div>` }) },
+  { id:'PRF-05', g:'PRF', title:'Haftalık İlerleme Raporu', route:'/profil/rapor', note:'Paylaşılabilir haftalık özet kartı.', links:['PRF-04','PRF-01'],
+    render:()=>({ bar:appBar('Haftalık Rapor', {back:'PRF-04'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism text-center">
+          <div class="g-prism-chip mb-2">Bu Hafta</div>
+          <div class="text-3xl font-black tnum">385 Soru · 7,4 Saat</div>
+          <div class="text-xs opacity-90 mt-1">Geçen haftaya göre +%18 daha istikrarlısın.</div>
+        </div>
+        <button class="g-btn g-btn-glass" onclick="go('PRF-01')">Raporu Paylaş</button>
+      </div>` }) },
+  { id:'PRF-06', g:'PRF', title:'Hakkında & Sürüm', route:'/profil/hakkinda', note:'Uygulama sürümü, resmi veri kaynakları ve lisans bilgileri.', links:['PRF-06b','PRF-01'],
+    render:()=>({ bar:appBar('Hakkında', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card text-center space-y-2">
+          <div class="g-title">Atanırsın v2.4.0</div>
+          <p class="g-sub">Bağımsız KPSS hazırlık ve kamu ilanı takip platformu. ÖSYM veya resmi bir kamu kurumuyla bağlantılı değildir.</p>
+          <button class="g-btn g-btn-glass mt-2" onclick="go('PRF-06b')">Veri Kaynakları & Lisanslar</button>
+        </div>
+      </div>` }) },
+  { id:'PRF-06b', g:'PRF', title:'Resmi Veri Kaynakları', route:'/profil/hakkinda/kaynaklar', note:'Resmi Gazete, Kariyer Kapısı ve ÖSYM açık veri şeffaflık sayfası.', links:['PRF-06'],
+    render:()=>({ bar:appBar('Veri Kaynakları', {back:'PRF-06'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Resmi Gazete','Günlük kamu personel alım ilanları'],['Cumhurbaşkanlığı Kariyer Kapısı','Doğrulanmış başvuru bağlantıları'],['ÖSYM Açık Sınav Takvimi','Sınav ve tercih tarihleri']].map(([t,s])=>`<div class="g-card"><div class="text-xs font-extrabold">${t}</div><div class="text-[11px] opacity-70 mt-0.5">${s}</div></div>`).join('')}
+      </div>` }) },
+  { id:'PRF-07', g:'PRF', title:'Destek Sohbeti', route:'/profil/destek', note:'Uygulama içi canlı destek mesajlaşma ekranı.', links:['AYR-04','PRF-01'],
+    render:()=>({ bar:appBar('Destek Ekibi', {back:'PRF-01', sub:'Ortalama yanıt: 15 dk'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card-soft text-xs"><strong>Destek:</strong> Merhaba Elif, İlanlar v2 veya çalışma planınla ilgili nasıl yardımcı olabiliriz?</div>
+        <div class="g-card text-xs ml-8" style="background:var(--accent-soft);"><strong>Sen:</strong> 4421 kodlu ilanların bildirimini yalnızca Ankara ve İzmir için almak istiyorum.</div>
+        <div class="g-card-soft text-xs"><strong>Destek:</strong> İlan Profilim → Şehir Tercihleri adımından hemen daraltabilirsin.</div>
+        <button class="g-btn g-btn-pri" onclick="go('PRF-08')">İlan Profilime Git</button>
+      </div>` }) },
+  { id:'PRF-08', g:'PRF', title:'İlan Profilim (K232 Akordeon)', route:'/profil/ilan-profilim', note:'Akordeon kartlarla mezuniyet, KPSS puanı, YDS, yaş ve şehir kriterlerini tek yerde yönet.', links:['ATA-02','PRF-01'],
+    render:()=>({ bar:appBar('İlan Profilim', {back:'PRF-01', sub:'%95 Tamamlandı'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card space-y-2">
+          <div class="flex justify-between text-xs font-bold"><span>Eşleştirme Hassasiyeti</span><span style="color:var(--accent);">%95</span></div>
+          <div class="g-prog"><span style="width:95%"></span></div>
+        </div>
+        ${[['Eğitim & Bölüm','Lisans · İktisat (4421, 4001)','Tamam'],['KPSS Puanları','P3: 88,5 (Tahmini) · 2026','Tamam'],['Yabancı Dil (YDS/YÖKDİL)','Henüz eklenmedi','Ekle'],['Şehir & Kurum Tercihi','Ankara, İzmir, Eskişehir','3 İl']].map(([t,s,b])=>`
+          <div class="g-card flex justify-between items-center"><div><div class="text-xs font-extrabold">${t}</div><div class="text-[11px] opacity-70">${s}</div></div><span class="g-pill">${b}</span></div>`).join('')}
+        <button class="g-btn g-btn-pri" onclick="go('ATA-02')">Eşleşen 14 İlanı Gör</button>
+      </div>` }) },
+
+  // ===================== ODE (3) =====================
+  { id:'ODE-01', g:'ODE', title:'Premium Ödeme Duvarı (K186)', route:'/premium', note:'K186 şeffaf fiyatlandırma: Aylık ₺149 (7 gün ücretsiz dene), 6 Aylık ₺699; koyu manipülasyon yok.', links:['ODE-02','ODE-03','PRF-01'],
+    render:()=>({ bar:appBar('Atanırsın Premium', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-prism">
+          <span class="g-prism-chip mb-2">7 Gün Ücretsiz Dene</span>
+          <div class="text-xl font-extrabold">Sınırsız Soru, Deneme ve İlan Alarmı</div>
+          <p class="text-xs opacity-90 mt-1">ÖSYM Çıkmış Analizi herkes için her zaman ücretsizdir. Premium tüm test ve yapay zekâ eşleştirmesini açar.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="g-card space-y-1">
+            <div class="g-micro">Aylık</div>
+            <div class="text-xl font-black tnum">₺149<span class="text-xs font-semibold opacity-65">/ay</span></div>
+            <div class="text-[11px] opacity-70">7 gün ücretsiz</div>
+          </div>
+          <div class="g-card space-y-1" style="border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);">
+            <div class="flex justify-between"><span class="g-micro">6 Aylık</span><span class="g-pill">-%22</span></div>
+            <div class="text-xl font-black tnum" style="color:var(--accent);">₺699</div>
+            <div class="text-[11px] opacity-70">Aylık ₺116,50</div>
+          </div>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('ODE-02')">7 Gün Ücretsiz Başlat</button>
+        <button class="g-btn g-btn-glass" onclick="go('ODE-03')">Satın Alımı Geri Yükle</button>
+      </div>` }) },
+  { id:'ODE-02', g:'ODE', title:'Abonelik Onay & Hoş Geldin', route:'/premium/onay', note:'Başarılı aktivasyon sonrası açılan özelliklerin özeti.', links:['BUG-01','ODE-03'],
+    render:()=>({ bar:appBar('Premium Aktif', {back:'BUG-01'}), dock:'', body:`
+      <div class="pt-6 space-y-3">
+        <div class="g-prism text-center">
+          <div class="g-prism-chip mb-2">✓ Aktivasyon Tamam</div>
+          <div class="text-xl font-extrabold">Premium'a Hoş Geldin!</div>
+          <p class="text-xs opacity-90 mt-1">7 günlük ücretsiz denemen başladı. İstediğin an Google Play'den tek dokunuşla iptal edebilirsin.</p>
+          <button class="g-prism-cta mt-4 w-full" onclick="go('BUG-01')">Çalışmaya Başla</button>
+        </div>
+      </div>` }) },
+  { id:'ODE-03', g:'ODE', title:'Abonelik Yönetimi', route:'/premium/yonet', note:'Mevcut plan, yenileme tarihi ve mağaza abonelik yönetimi.', links:['ODE-01','PRF-01'],
+    render:()=>({ bar:appBar('Planım', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2">
+          <span class="g-pill g-pill-ok">Aktif · 6 Aylık Plan</span>
+          <div class="g-h2">₺699 / 6 Ay (Google Play)</div>
+          <div class="g-sub">Sonraki yenileme: 13 Haziran 2027</div>
+          <button class="g-btn g-btn-glass mt-2" onclick="go('ODE-01')">Planı Değiştir / Yönet</button>
+        </div>
+      </div>` }) },
+
+  // ===================== AYR (6) =====================
+  { id:'AYR-01', g:'AYR', title:'Ayarlar Merkezi', route:'/ayarlar', note:'Görünüm, bildirimler, gizlilik, destek ve hesap yönetimi.', links:['AYR-02','AYR-03','AYR-04','AYR-05','AYR-06','PRF-01'],
+    render:()=>({ bar:appBar('Ayarlar', {back:'PRF-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${rowItem('Görünüm & Tema','Açık / Koyu / OLED · 6 Kristal Palet · Yazı','AYR-02','Mavi',IC.spark)}
+        ${rowItem('Bildirim Tercihleri','İlan alarmları, seri ve sessiz saatler','AYR-03','Açık',IC.bell)}
+        ${rowItem('Yardım & Destek','SSS ve canlı sohbet','AYR-04','',IC.book)}
+        ${rowItem('Hesap & Güvenlik','Şifre, oturumlar ve hesap silme','AYR-05','',IC.lock)}
+        ${rowItem('KVKK & Yasal Metinler','Gizlilik politikası ve kullanım şartları','AYR-06','',IC.book)}
+      </div>` }) },
+  { id:'AYR-02', g:'AYR', title:'Görünüm & Tema Ayarları', route:'/ayarlar/gorunum', note:'Açık, Koyu, OLED mod, 6 palet ve %100/%120 erişilebilirlik ölçeği.', links:['AYR-01'],
+    render:()=>({ bar:appBar('Görünüm', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <div class="g-h2">Tema Modu</div>
+          <div class="g-tabs"><button class="g-tab active">Açık</button><button class="g-tab">Koyu</button><button class="g-tab">OLED</button></div>
+          <div class="g-h2 pt-2">Kristal Palet</div>
+          <div class="flex flex-wrap gap-1.5">${PALETTES.map(p=>`<span class="g-pill ${p.id==='mavi_beyaz'?'':'g-pill-glass'}">${p.name.split(' (')[0]}</span>`).join('')}</div>
+          <div class="g-card-soft flex justify-between text-xs mt-1"><span>Kağıt Not Modu (K21)</span><strong>Her Zaman Korunur</strong></div>
+        </div>
+      </div>` }) },
+  { id:'AYR-03', g:'AYR', title:'Bildirim Ayarları', route:'/ayarlar/bildirimler', note:'Kategori bazlı bildirim anahtarları ve gece sessiz saat aralığı.', links:['AYR-01'],
+    render:()=>({ bar:appBar('Bildirimler', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Sana Özel Kamu İlanları','Açık'],['Başvuru Son 3 Gün Uyarısı','Açık'],['Günlük Çalışma Hatırlatması (20:30)','Açık'],['Sessiz Saatler (23:00 – 08:00)','Aktif']].map(([t,s])=>`
+          <div class="g-card flex justify-between items-center"><span class="text-xs font-bold">${t}</span><span class="g-pill g-pill-ok">${s}</span></div>`).join('')}
+      </div>` }) },
+  { id:'AYR-04', g:'AYR', title:'Yardım & SSS', route:'/ayarlar/yardim', note:'Sık sorulan sorular ve doğrudan destek sohbetine geçiş.', links:['PRF-07','AYR-01'],
+    render:()=>({ bar:appBar('Yardım Merkezi', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${['ÖSYM Çıkmış Analizi ücretsiz mi?','İlan eşleştirme kriterleri nasıl güncellenir?','Aboneliğimi nasıl iptal edebilirim?'].map(q=>`<div class="g-card text-xs font-bold">${q}</div>`).join('')}
+        <button class="g-btn g-btn-pri" onclick="go('PRF-07')">Destek Ekibine Yaz</button>
+      </div>` }) },
+  { id:'AYR-05', g:'AYR', title:'Hesap & Veri Yönetimi', route:'/ayarlar/hesap', note:'Şifre değiştirme, veri dışa aktarma ve kalıcı hesap silme akışı.', links:['GIR-02','AYR-01'],
+    render:()=>({ bar:appBar('Hesap Güvenliği', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card space-y-2">
+          <div class="g-card-soft flex justify-between text-xs"><span>E-posta</span><strong>elif.yilmaz@ornek.com</strong></div>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-04')">Şifremi Değiştir</button>
+          <button class="g-btn g-btn-glass" onclick="go('GIR-02')">Çıkış Yap</button>
+          <button class="g-btn g-btn-danger" onclick="go('ORT-02')">Hesabımı Kalıcı Sil</button>
+        </div>
+      </div>` }) },
+  { id:'AYR-06', g:'AYR', title:'KVKK & Gizlilik Politikası', route:'/ayarlar/yasal', note:'Açık rıza, aydınlatma metni ve çerez tercihleri.', links:['AYR-01'],
+    render:()=>({ bar:appBar('KVKK & Yasal', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        <div class="g-card space-y-2 text-xs leading-relaxed">
+          <div class="g-h2">KVKK Aydınlatma Metni</div>
+          <p class="opacity-80">Çalışma verilerin ve ilan profilin yalnızca sana kişisel plan ve uygun kamu ilanı sunmak amacıyla işlenir; üçüncü taraflarla paylaşılmaz.</p>
+        </div>
+      </div>` }) },
+
+  // ===================== ORT (6) =====================
+  { id:'ORT-01', g:'ORT', title:'Bildirim Merkezi', route:'/bildirimler', note:'İlan, sınav takvimi ve çalışma hatırlatmalarının gruplanmış cam gelen kutusu.', links:['ATA-04','BUG-01'],
+    render:()=>({ bar:appBar('Bildirimler', {back:'BUG-01', sub:'3 Okunmamış'}), dock:'', body:`
+      <div class="space-y-2">
+        ${[['Yeni Uygun İlan: Hazine ve Maliye','%100 uygun · 250 kadro · 12 dk önce','ATA-04'],['12 Günlük Serin Güvende','Bugünkü ilk görevini tamamladın · 2 saat önce','BUG-01'],['KPSS 2026 Takvimi Güncellendi','Başvuru tarihleri eklendi · Dün','BUG-03']].map(([t,s,to])=>rowItem(t,s,to,'',IC.bell)).join('')}
+      </div>` }) },
+  { id:'ORT-02', g:'ORT', title:'Onay Diyaloğu (Modal)', route:'/modal/onay', note:'Yıkıcı işlemler için buzlu cam arka planlı sakin onay penceresi.', links:['AYR-05','BUG-01'],
+    render:()=>({ bar:appBar('Onay Penceresi', {back:'AYR-05'}), dock:'', body:`
+      <div class="pt-12">
+        <div class="g-card text-center space-y-3 py-6">
+          <div class="g-h2">Hesabını Silmek İstiyor musun?</div>
+          <p class="g-sub">Çalışma geçmişin, hata defterin ve kayıtlı başvuruların 30 gün içinde kalıcı olarak silinir.</p>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button class="g-btn g-btn-glass" onclick="go('AYR-05')">Vazgeç</button>
+            <button class="g-btn g-btn-danger" onclick="go('GIR-01')">Evet, Sil</button>
+          </div>
+        </div>
+      </div>` }) },
+  { id:'ORT-04', g:'ORT', title:'Boş Durum Şablonu', route:'/ortak/bos', note:'Henüz içerik yokken net sonraki adımı gösteren cam boş durum kartı.', links:['ATA-02','SOR-03'],
+    render:()=>({ bar:appBar('Kayıtlı İlanlar', {back:'ATA-01'}), dock:'', body:`
+      <div class="pt-10">
+        <div class="g-card text-center py-8 space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl flex items-center justify-center" style="background:var(--accent-soft);color:var(--accent);">${IC.brief}</div>
+          <div class="g-h2">Henüz Takip Ettiğin İlan Yok</div>
+          <p class="g-sub">Sana özel filtrelenmiş kamu ilanlarını inceleyip tek dokunuşla takibe alabilirsin.</p>
+          <button class="g-btn g-btn-pri" onclick="go('ATA-02')">İlanları Keşfet</button>
+        </div>
+      </div>` }) },
+  { id:'ORT-05', g:'ORT', title:'Yükleme İskeleti (Shimmer)', route:'/ortak/yukleniyor', note:'Cam kart şeklini koruyan sakin parıltılı yükleme iskeletleri.', links:['BUG-01'],
+    render:()=>({ bar:appBar('Yükleniyor…', {back:'BUG-01'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card h-32 animate-pulse" style="opacity:0.65;"></div>
+        <div class="grid grid-cols-3 gap-2"><div class="g-card h-16 animate-pulse"></div><div class="g-card h-16 animate-pulse"></div><div class="g-card h-16 animate-pulse"></div></div>
+        <div class="g-card h-20 animate-pulse"></div>
+        <div class="g-card h-20 animate-pulse"></div>
+      </div>` }) },
+  { id:'ORT-06', g:'ORT', title:'Çevrimdışı Önbellek Yöneticisi', route:'/ortak/cevrimdisi', note:'İndirilen ders notu ve harita paketlerinin boyut yönetimi.', links:['CAL-04','AYR-01'],
+    render:()=>({ bar:appBar('Çevrimdışı Paketler', {back:'AYR-01'}), dock:'', body:`
+      <div class="space-y-2.5">
+        ${[['Coğrafya Notları + Harita Atlası','14,2 MB · Güncel','Hazır'],['Tarih Notları + Kronoloji','9,8 MB · Güncel','Hazır'],['Vatandaşlık Özet Kartları','4,1 MB · İndir','İndir']].map(([t,s,b])=>rowItem(t,s,'CAL-04',b,IC.book)).join('')}
+      </div>` }) },
+  { id:'ORT-07', g:'ORT', title:'Paylaşım Kartı Önizleme', route:'/ortak/paylas', note:'Sınav geri sayımı veya deneme başarısını şık kristal hikaye kartıyla paylaş.', links:['PRF-05','BUG-01'],
+    render:()=>({ bar:appBar('Kartı Paylaş', {back:'PRF-05'}), dock:'', body:`
+      <div class="space-y-3 pt-2">
+        <div class="g-prism text-center py-8 space-y-2">
+          <span class="g-prism-chip">ATANIRSIN · KPSS 2026</span>
+          <div class="text-4xl font-black tnum pt-2">12 Gün Seri 🔥</div>
+          <div class="text-xs opacity-90">Bu hafta 385 soru · %81 doğruluk</div>
+          <div class="text-[11px] opacity-75 pt-2">Hedefime 186 gün kaldı.</div>
+        </div>
+        <button class="g-btn g-btn-pri" onclick="go('PRF-05')">Görsel Olarak Kaydet</button>
+      </div>` }) },
+
+  // ===================== DIS (3) =====================
+  { id:'DIS-01', g:'DIS', title:'Ana Ekran Widget Önizleme', route:'/dis/widget', note:'iOS/Android ana ekranında buzlu cam geri sayım ve günlük hedef widgetı.', links:['BUG-01'],
+    render:()=>({ bar:appBar('Ana Ekran Widget', {back:'BUG-01'}), dock:'', body:`
+      <div class="space-y-3 pt-4">
+        <div class="g-prism space-y-2">
+          <div class="flex justify-between text-[11px] font-bold opacity-85"><span>ATANIRSIN WIDGET</span><span>🔥 12g</span></div>
+          <div class="flex items-baseline justify-between"><span class="text-3xl font-black tnum">186 gün</span><span class="text-xs font-bold">34/60 soru</span></div>
+          <div class="text-[11px] opacity-90">Sıradaki: Yer Şekilleri Notu</div>
+        </div>
+        <div class="g-card text-xs opacity-80">Ana ekranına uzun basarak Atanırsın 2x2 veya 4x2 kristal geri sayım widgetını ekleyebilirsin.</div>
+      </div>` }) },
+  { id:'DIS-02', g:'DIS', title:'Anlık Bildirim Önizleme (Push)', route:'/dis/bildirim', note:'Kilit ekranında görünen sade, aksiyon odaklı ilan ve çalışma bildirimi.', links:['ATA-04','BUG-01'],
+    render:()=>({ bar:appBar('Kilit Ekranı Bildirimi', {back:'ORT-01'}), dock:'', body:`
+      <div class="space-y-3 pt-6">
+        <div class="g-card flex gap-3 items-start g-card-clickable" onclick="go('ATA-04')">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-black text-white shrink-0" style="background:linear-gradient(135deg,var(--accent),var(--accent-deep));">A</div>
+          <div class="flex-1">
+            <div class="flex justify-between"><strong class="text-xs">Atanırsın · Sana Özel İlan</strong><span class="text-[10px] opacity-60">şimdi</span></div>
+            <div class="text-xs mt-0.5 opacity-85">Hazine ve Maliye Bakanlığı 250 Uzman Yrd. ilanı yayımlandı. 4/4 şartın uygun!</div>
+          </div>
+        </div>
+      </div>` }) },
+  { id:'DIS-03', g:'DIS', title:'Dış Bağlantı (Kariyer Kapısı)', route:'/dis/tarayici', note:'Resmi başvuru sitesine geçerken güvenli uygulama içi tarayıcı çerçevesi.', links:['ATA-04'],
+    render:()=>({ bar:appBar('isealimkariyerkapisi.cbiko.gov.tr', {back:'ATA-04', sub:'Güvenli HTTPS Bağlantısı'}), dock:'', body:`
+      <div class="space-y-3">
+        <div class="g-card space-y-2.5">
+          <span class="g-pill g-pill-ok">🔒 Resmi Kamu Alan Adı</span>
+          <div class="g-h2">Kariyer Kapısı Başvuru Portalı</div>
+          <p class="g-sub">Başvurunu e-Devlet şifrenle resmi portalda tamamladıktan sonra Atanırsın'a dönüp durumunu "Başvuruldu" olarak işaretleyebilirsin.</p>
+          <button class="g-btn g-btn-pri" onclick="go('ATA-05')">Başvurdum Olarak İşaretle</button>
+        </div>
+      </div>` }) }
+];
+
+// ================= STUDIO CONTROLLER =================
+const STATE = { currentId: 'BUG-01', view: 'phone', theme: 'light', palette: 'mavi_beyaz', role: 'premium', scale: '100', group: 'ALL', q: '', galGroup: 'ALL', galQ: '' };
+
+function getScreen(id) { return SCREENS.find(s => s.id === id) || SCREENS[0]; }
+function go(id) {
+  if (!SCREENS.some(s => s.id === id)) return;
+  STATE.currentId = id;
+  if (STATE.view !== 'phone') setView('phone');
+  renderPhone();
+  renderSidebar();
+}
+function setView(v) {
+  STATE.view = v;
+  ['phone','gallery','system'].forEach(k => document.getElementById('view-'+k).classList.toggle('hidden', k !== v));
+  document.querySelectorAll('#viewSwitch button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  if (v === 'gallery') renderGallery();
+  if (v === 'system') renderSystem();
+}
+function applySurfaceAttrs(el) {
+  el.dataset.theme = STATE.theme;
+  el.dataset.palette = STATE.palette;
+  el.dataset.scale = STATE.scale;
+}
+function renderPhone() {
+  const s = getScreen(STATE.currentId);
+  const surf = document.getElementById('phoneSurface');
+  applySurfaceAttrs(surf);
+  const out = s.render({ role: STATE.role, theme: STATE.theme, palette: STATE.palette });
+  document.getElementById('phoneAppBar').innerHTML = out.bar || '';
+  document.getElementById('phoneBody').innerHTML = out.body || '';
+  document.getElementById('phoneDock').innerHTML = out.dock || '';
+  document.getElementById('phoneBody').scrollTop = 0;
+
+  const idx = SCREENS.findIndex(x => x.id === s.id);
+  document.getElementById('counterLabel').textContent = `${idx + 1} / ${SCREENS.length}`;
+  document.getElementById('metaId').textContent = s.id;
+  document.getElementById('metaGroup').textContent = (GROUPS.find(g => g.id === s.g) || {}).label || s.g;
+  document.getElementById('metaTitle').textContent = s.title;
+  document.getElementById('metaRoute').textContent = s.route;
+  document.getElementById('metaNote').textContent = s.note;
+  document.getElementById('metaLinks').innerHTML = (s.links || []).map(l => {
+    const t = getScreen(l);
+    return `<button class="st-chip" onclick="go('${l}')"><span class="mono">${l}</span> ${t.title.split(' ')[0]}</button>`;
+  }).join('');
+}
+function renderSidebar() {
+  const q = STATE.q.trim().toLowerCase();
+  const list = SCREENS.filter(s => (STATE.group === 'ALL' || s.g === STATE.group) && (!q || s.id.toLowerCase().includes(q) || s.title.toLowerCase().includes(q) || s.route.toLowerCase().includes(q)));
+  document.getElementById('listCount').textContent = list.length;
+  document.getElementById('screenList').innerHTML = list.map(s => `
+    <button onclick="go('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-xl flex items-center gap-2 text-xs transition ${s.id===STATE.currentId?'font-extrabold':''}" style="${s.id===STATE.currentId?'background:var(--primary);color:var(--primary-foreground);':'background:transparent;color:var(--foreground);'}">
+      <span class="mono text-[10.5px] opacity-80 w-12 shrink-0">${s.id}</span>
+      <span class="truncate">${s.title}</span>
+    </button>`).join('');
+}
+function renderPalettes() {
+  document.getElementById('paletteRow').innerHTML = '<span class="text-[11px] font-bold opacity-65 mr-1">Palet:</span>' + PALETTES.map(p => `
+    <button class="st-chip ${STATE.palette===p.id?'active':''}" onclick="setPalette('${p.id}')">
+      <span class="w-3 h-3 rounded-full inline-block border border-black/15" style="background:${p.primary};"></span>
+      <span>${p.name}</span>
+    </button>`).join('');
+}
+function setPalette(pid) {
+  STATE.palette = pid;
+  renderPalettes();
+  renderPhone();
+  if (STATE.view === 'gallery') renderGallery();
+}
+function renderGroupPills(elId, activeVal, fnName) {
+  document.getElementById(elId).innerHTML = GROUPS.map(g => {
+    const cnt = g.id === 'ALL' ? SCREENS.length : SCREENS.filter(s => s.g === g.id).length;
+    return `<button class="st-chip ${activeVal===g.id?'active':''}" onclick="${fnName}('${g.id}')">${g.label} <span class="opacity-65 tnum">${cnt}</span></button>`;
+  }).join('');
+}
+function setGroup(g) { STATE.group = g; renderGroupPills('groupPills', STATE.group, 'setGroup'); renderSidebar(); }
+function setGalGroup(g) { STATE.galGroup = g; renderGroupPills('galGroupPills', STATE.galGroup, 'setGalGroup'); renderGallery(); }
+
+function renderGallery() {
+  const q = STATE.galQ.trim().toLowerCase();
+  const list = SCREENS.filter(s => (STATE.galGroup === 'ALL' || s.g === STATE.galGroup) && (!q || s.id.toLowerCase().includes(q) || s.title.toLowerCase().includes(q)));
+  document.getElementById('galleryGrid').innerHTML = list.map(s => {
+    const out = s.render({ role: STATE.role, theme: STATE.theme, palette: STATE.palette });
+    return `
+      <div class="mini-wrap" onclick="go('${s.id}')">
+        <div class="mini-stage">
+          <div class="mini-scale app-surface" data-theme="${STATE.theme}" data-palette="${STATE.palette}" data-scale="${STATE.scale}">
+            <div class="phone-status"><span class="tnum">09:41</span><span>5G 100%</span></div>
+            ${out.bar || ''}
+            <div class="phone-body">${out.body || ''}</div>
+            ${out.dock || ''}
+          </div>
+        </div>
+        <div class="px-3 py-2 border-t flex items-center justify-between gap-2" style="border-color:var(--border);">
+          <span class="mono text-[11px] font-extrabold">${s.id}</span>
+          <span class="text-[11.5px] font-semibold truncate opacity-85">${s.title}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+function renderSystem() {
+  document.getElementById('sysPalettes').innerHTML = PALETTES.map(p => `
+    <div class="rounded-2xl border p-4 space-y-2 cursor-pointer" style="background:var(--background);border-color:${STATE.palette===p.id?'var(--primary)':'var(--border)'};" onclick="setPalette('${p.id}')">
+      <div class="flex items-center justify-between"><strong class="text-xs">${p.name}</strong><span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:var(--secondary);">${p.badge}</span></div>
+      <div class="flex gap-2">
+        <div class="h-8 flex-1 rounded-xl" style="background:${p.primary};"></div>
+        <div class="h-8 flex-1 rounded-xl" style="background:${p.secondary};"></div>
+        <div class="h-8 flex-1 rounded-xl border" style="background:${p.surface};border-color:var(--border);"></div>
+      </div>
+      <p class="text-[11px] opacity-75 leading-snug">${p.note}</p>
+    </div>`).join('');
+}
+
+document.querySelectorAll('#viewSwitch button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+document.querySelectorAll('#themeSwitch button').forEach(b => b.addEventListener('click', () => {
+  STATE.theme = b.dataset.theme;
+  document.querySelectorAll('#themeSwitch button').forEach(x => x.classList.toggle('active', x.dataset.theme === STATE.theme));
+  renderPhone(); if (STATE.view === 'gallery') renderGallery();
+}));
+document.querySelectorAll('#roleSwitch button').forEach(b => b.addEventListener('click', () => {
+  STATE.role = b.dataset.role;
+  document.querySelectorAll('#roleSwitch button').forEach(x => x.classList.toggle('active', x.dataset.role === STATE.role));
+  renderPhone(); if (STATE.view === 'gallery') renderGallery();
+}));
+document.querySelectorAll('#scaleSwitch button').forEach(b => b.addEventListener('click', () => {
+  STATE.scale = b.dataset.scale;
+  document.querySelectorAll('#scaleSwitch button').forEach(x => x.classList.toggle('active', x.dataset.scale === STATE.scale));
+  renderPhone(); if (STATE.view === 'gallery') renderGallery();
+}));
+document.getElementById('searchInput').addEventListener('input', e => { STATE.q = e.target.value; renderSidebar(); });
+document.getElementById('galSearch').addEventListener('input', e => { STATE.galQ = e.target.value; renderGallery(); });
+document.getElementById('prevBtn').addEventListener('click', () => {
+  const i = SCREENS.findIndex(s => s.id === STATE.currentId);
+  go(SCREENS[(i - 1 + SCREENS.length) % SCREENS.length].id);
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  const i = SCREENS.findIndex(s => s.id === STATE.currentId);
+  go(SCREENS[(i + 1) % SCREENS.length].id);
+});
+
+renderPalettes();
+renderGroupPills('groupPills', STATE.group, 'setGroup');
+renderGroupPills('galGroupPills', STATE.galGroup, 'setGalGroup');
+renderSidebar();
+renderPhone();
+</script>
+<a href="./index.html" class="vitrin-back">← Tüm 6 Tasarım</a>
+</body>
+</html>
